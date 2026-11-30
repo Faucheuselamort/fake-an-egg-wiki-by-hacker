@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
-import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, bonusSerie, type Ligne, type InfoPet } from '@/lib/valeur';
+import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, extraSerie, accumulation, type Ligne, type InfoPet } from '@/lib/valeur';
 
 // Fenêtre de trade façon jeu : 2 joueurs, des cases « + », des cartes de pets colorées par mutation.
 const MAX_CASES = 8;
@@ -54,6 +54,7 @@ export default function Trade() {
   const tb = useMemo(() => total(etat.b), [etat.b]);
   const v = verdict(ta.v, tb.v);
   const pct = ta.v > 0 ? `${Math.round(Math.abs(tb.v - ta.v) / ta.v * 100)}%` : '∞';
+  const accu = accumulation(etat.a, etat.b);
 
   const ligneEditee = edition?.id ? etat[edition.cote].find(l => l.id === edition.id) : null;
   const enregistrer = (l: Ligne) => {
@@ -86,6 +87,7 @@ export default function Trade() {
             <div className="verdict-texte">
               {v === 'gagne' ? t('trade.winTxt', { p: pct }) : v === 'perd' ? t('trade.loseTxt', { p: pct }) : v === 'juste' ? t('trade.fairTxt', { p: pct }) : t('trade.lead')}
               {ta.manque + tb.manque > 0 && <div style={{ color: '#ffb4b6' }}>{t('trade.missing', { n: ta.manque + tb.manque })}</div>}
+              {accu && <div style={{ color: '#ffe14d' }}>⚠️ {t('trade.accumulation', { cote: accu === 'a' ? `@${t('trade.you')}` : `@${t('trade.them')}` })}</div>}
             </div>
             <button className="btn petit" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopie(true); setTimeout(() => setCopie(false), 2000); } catch { } }}>{copie ? t('trade.copied') : t('trade.share')}</button>
           </div>
@@ -96,7 +98,14 @@ export default function Trade() {
           <p style={{ marginTop: 12 }}>{t('trade.formulaTxt')}</p>
           <p className="sous"><strong>{t('trade.rulesMut')} :</strong> {JEU.mutations.map(m => `${m.nom} x${m.multiplicateur}`).join(' · ')}</p>
           <p className="sous"><strong>{t('trade.traits')} :</strong> {t('trade.rulesTraits')}</p>
-          <p className="sous" style={{ margin: 0 }}><strong>{t('trade.serial')} :</strong> {t('trade.serialHelp')} (#100 ≈ x{Math.round(bonusSerie(100))}, #500 ≈ x{Math.round(bonusSerie(500))})</p>
+          <p className="sous">{t('trade.mutMarket')}</p>
+          <p className="sous" style={{ marginBottom: 6 }}><strong>{t('trade.serialTable')} :</strong></p>
+          <table className="tableau" style={{ maxWidth: 460 }}><tbody>
+            {JEU.regles.serie.paliers.map((p, k, all) => (
+              <tr key={p.de}><td className="numero" style={{ fontSize: '.9rem' }}>{k === all.length - 1 ? t('trade.serialFrom', { de: p.de }) : t('trade.serialRange', { de: p.de, a: p.a })}</td><td style={{ color: 'var(--jaune)', fontWeight: 700 }}>+ {formater(p.max)} → {formater(p.min)}</td></tr>
+            ))}
+          </tbody></table>
+          <p className="sous" style={{ margin: '10px 0 0' }}>{t('trade.prixLibre')}</p>
         </details>
       </div>
 
@@ -140,7 +149,7 @@ function CartePet({ l, onClick }: { l: Ligne; onClick?: () => void }) {
       {p && <img className="cp-image" src={imagePet(p.nom)} alt="" loading="lazy" />}
       <span className="cp-valeur">{v != null ? `${formater(v)}${t('trade.perSec')}` : '?'}</span>
       {l.traits.length > 0 && <span className="cp-traits">{l.traits.slice(0, 3).map(n => <span key={n}>{emojiTrait(n)}</span>)}{l.traits.length > 3 && <span className="cp-plus">+{l.traits.length - 3}</span>}</span>}
-      {l.serie && p && aUneSerie(p) && <span className="cp-serie">#{l.serie}</span>}
+      {l.serie && p && aUneSerie(p) && <span className="cp-serie">#{l.serie}{valeurLigne(l).prixLibre ? ' 💬' : ''}</span>}
       <span className="cp-nom">{l.mutation !== 'Normal' ? '✦' : ''}{l.pet}</span>
     </button>
   );
@@ -191,6 +200,7 @@ function Editeur({ initiale, onFermer, onValider, onSupprimer }: { initiale: Lig
               <CartePet l={l} />
               <div className="sous" style={{ textAlign: 'center' }}>{p.rarete}{p.meteo ? ` · ${p.meteo}` : ''}</div>
               {res?.valeur != null && <div className="trade-valeur" style={{ textAlign: 'center' }}><span className="sous">{res.details} =</span><br /><strong>{formater(res.valeur)}{t('trade.perSec')}</strong></div>}
+              {res?.prixLibre && <div className="sous" style={{ color: '#ffe14d', textAlign: 'center' }}>💬 {t('trade.prixLibre')}</div>}
               {!initiale && <button className="btn petit" onClick={() => setL(null)}>{t('trade.back')}</button>}
             </div>
             <div className="formulaire">
@@ -229,7 +239,7 @@ function Editeur({ initiale, onFermer, onValider, onSupprimer }: { initiale: Lig
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <span className="lbl-mini" style={{ margin: 0 }}>{t('trade.serial')}</span>
                   <input type="number" min={1} value={l.serie} onChange={e => maj({ serie: e.target.value })} placeholder="#" style={{ width: 110 }} />
-                  <span className="sous">{t('trade.serialHelp')}{Number(l.serie) > 0 ? ` → x${bonusSerie(Number(l.serie)).toFixed(1)}` : ''}</span>
+                  <span className="sous">{Number(l.serie) > 0 ? <strong style={{ color: 'var(--jaune)' }}>+ {formater(extraSerie(Number(l.serie)))}</strong> : t('trade.serialHelp')}</span>
                 </div>
               )}
               <div className="modale-actions">

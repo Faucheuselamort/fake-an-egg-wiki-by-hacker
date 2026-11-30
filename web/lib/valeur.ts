@@ -1,5 +1,5 @@
 // Calcul de la valeur d'un pet pour les trades.
-// valeur = prix du pet × mutation × (somme des traits, ou 1 s'il n'y en a pas) × bonus de numéro de série (Extinct)
+// valeur = prix du pet × mutation × (somme des traits, ou 1 s'il n'y en a pas) + bonus de n° de série (Extinct, ajouté en $)
 import JEU from '../../shared/jeu.json';
 
 export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null };
@@ -25,13 +25,18 @@ export function traitAutorise(p: InfoPet, actuels: string[], trait: string) {
   return actuels.filter(t => t !== R.traitBonus).length < R.traitsMaxLimites;
 }
 
-// #1 = x100, #1000 et plus = x1, exponentiel entre les deux
-export function bonusSerie(numero: number | null | undefined) {
-  if (!numero || numero < 1 || numero >= R.serie.seuil) return 1;
-  return Math.pow(R.serie.multiplicateurMax, (R.serie.seuil - numero) / (R.serie.seuil - 1));
+// Bonus ajouté selon le n° de série d'un Extinct (par paliers, plus le numéro est petit plus c'est cher)
+export function extraSerie(numero: number | null | undefined) {
+  if (!numero || numero < 1) return 0;
+  const paliers = R.serie.paliers;
+  const p = paliers.find(x => numero >= x.de && numero <= x.a) || (numero > paliers[paliers.length - 1].a ? { ...paliers[paliers.length - 1], de: numero, a: numero } : null);
+  if (!p) return 0;
+  if (p.a === p.de) return numero > paliers[paliers.length - 1].a ? p.min : p.max;
+  const t = (Math.log(numero) - Math.log(p.de)) / (Math.log(p.a) - Math.log(p.de));
+  return p.max - (p.max - p.min) * t;
 }
 
-export const multMutation = (nom: string) => JEU.mutations.find(m => m.nom === nom)?.multiplicateur ?? 1;
+export const multMutation = (nom: string) => { const m = JEU.mutations.find(x => x.nom === nom) as { multiplicateur: number; marche?: number } | undefined; return m?.marche ?? m?.multiplicateur ?? 1; };
 export const sommeTraits = (traits: string[]) => {
   const s = traits.reduce((n, t) => n + (JEU.traits.find(x => x.nom === t)?.multiplicateur ?? 0), 0);
   return s > 0 ? s : 1;
@@ -39,16 +44,29 @@ export const sommeTraits = (traits: string[]) => {
 
 export type Ligne = { id: string; pet: string; prixManuel: string; mutation: string; traits: string[]; serie: string; quantite: number };
 
-export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | null; details: string } {
+export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | null; details: string; prixLibre: boolean } {
   const p = trouverPet(l.pet);
   const prix = p?.prix ?? (l.prixManuel.trim() ? lireNombre(l.prixManuel) : null);
-  if (prix == null) return { valeur: null, prix: null, details: '' };
+  if (prix == null) return { valeur: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
   const tr = sommeTraits(l.traits);
-  const se = p && aUneSerie(p) ? bonusSerie(Number(l.serie) || null) : 1;
+  const extra = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;
   const q = Math.max(1, l.quantite || 1);
-  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', se !== 1 ? `×${se.toFixed(1)}` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
-  return { valeur: prix * mut * tr * se * q, prix, details: morceaux.join(' ') };
+  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extra)} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
+  // Extinct avec n° de série ET traits : le prix dépend de l'acheteur
+  const prixLibre = !!(p && aUneSerie(p) && extra && l.traits.length);
+  return { valeur: (prix * mut * tr + extra) * q, prix, details: morceaux.join(' '), prixLibre };
+}
+
+// Les joueurs préfèrent 1 gros pet : plusieurs petits pets ne valent pas forcément leur total.
+// Renvoie le côté dont la valeur est probablement surestimée, ou null.
+export function accumulation(a: Ligne[], b: Ligne[]): 'a' | 'b' | null {
+  const vals = (ls: Ligne[]) => ls.map(l => valeurLigne(l).valeur ?? 0).filter(v => v > 0);
+  const va = vals(a), vb = vals(b);
+  const min = R.accumulation.nbPetsMin;
+  if (va.length >= min && vb.length >= 1 && vb.length < va.length && Math.max(...vb) > Math.max(...va)) return 'a';
+  if (vb.length >= min && va.length >= 1 && va.length < vb.length && Math.max(...va) > Math.max(...vb)) return 'b';
+  return null;
 }
 
 // "1.5M", "2,3k", "15000", "4.2t" -> nombre
@@ -61,7 +79,8 @@ export function lireNombre(txt: string): number | null {
 export function formater(n: number): string {
   if (!isFinite(n)) return '∞';
   const u: [number, string][] = [[1e18, 'Qi'], [1e15, 'Qa'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e3, 'K']];
-  for (const [v, s] of u) if (Math.abs(n) >= v) return `$${(n / v).toFixed(n / v >= 100 ? 0 : n / v >= 10 ? 1 : 2).replace(/\.?0+$/, '')}${s}`;
+  const propre = (x: number) => { const txt = x.toFixed(x >= 100 ? 0 : x >= 10 ? 1 : 2); return txt.includes('.') ? txt.replace(/0+$/, '').replace(/\.$/, '') : txt; };
+  for (const [v, s] of u) if (Math.abs(n) >= v) return `$${propre(n / v)}${s}`;
   return `$${Math.round(n)}`;
 }
 
