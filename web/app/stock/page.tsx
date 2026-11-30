@@ -20,7 +20,7 @@ export default function Stock() {
             <table className="tableau">
               <thead><tr><th>{t('th.weather')}</th><th>{t('th.trait')}</th><th>{t('th.bonus')}</th></tr></thead>
               <tbody>
-                {JEU.meteos.map(m => (
+                {JEU.meteos.filter(m => m.trait).map(m => (
                   <tr key={m.nom}><td>{m.emoji} {langue === 'fr' ? m.nomFr : m.nom}</td><td>{m.trait}</td><td style={{ color: 'var(--jaune)', fontWeight: 700 }}>x{m.multiplicateur}</td></tr>
                 ))}
               </tbody>

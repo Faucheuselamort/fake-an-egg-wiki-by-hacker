@@ -1,5 +1,5 @@
 {
-  "_note": "Données de Fake an Egg (Slime Time Studios). Complète ce fichier au fil des mises à jour du jeu : le site et le bot le relisent tous les deux.",
+  "_note": "Données de Fake an Egg (Slime Time Studios). Complète ce fichier au fil des mises à jour du jeu : le site et le bot le relisent tous les deux. null = pas encore connu.",
   "jeu": {
     "nom": "Fake an Egg",
     "studio": "Slime Time Studios",
@@ -19,14 +19,50 @@
       "nomFr": "Sous l'eau",
       "trait": "Sea",
       "multiplicateur": 3,
-      "emoji": "🌊"
+      "emoji": "🌊",
+      "pets": [
+        {
+          "nom": "Cuttlefish",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Turtle",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Seal",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Plesiosaur",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Blood Moon",
       "nomFr": "Lune de sang",
       "trait": "Cursed",
       "multiplicateur": 3.5,
-      "emoji": "🌕"
+      "emoji": "🌕",
+      "pets": [
+        {
+          "nom": "Jackal",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Bat",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Imp",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Dullahan",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Volcano",
@@ -40,119 +76,970 @@
       "nomFr": "Pluie acide",
       "trait": "Acid",
       "multiplicateur": 4.5,
-      "emoji": "🧪"
+      "emoji": "🧪",
+      "pets": [
+        {
+          "nom": "Badger",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Fossa",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Shoebill",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Honey Badger",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Meteor Shower",
       "nomFr": "Pluie de météores",
       "trait": "Meteor",
       "multiplicateur": 5.5,
-      "emoji": "☄️"
+      "emoji": "☄️",
+      "pets": [
+        {
+          "nom": "Pterodactyl",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Pteranodon",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Azhdarchid",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Quetzalcoatlus",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Thunderstorm",
       "nomFr": "Orage",
       "trait": "Electric",
       "multiplicateur": 6,
-      "emoji": "⛈️"
+      "emoji": "⛈️",
+      "pets": [
+        {
+          "nom": "Emu",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Cattle Dog",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Great Dane",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Dingo",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Tornado",
       "nomFr": "Tornade",
       "trait": "Tornado",
       "multiplicateur": 6.5,
-      "emoji": "🌪️"
+      "emoji": "🌪️",
+      "pets": [
+        {
+          "nom": "Duck",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Albatross",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Archaeopteryx",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Microraptor",
+          "rarete": "Mythic"
+        }
+      ]
     },
     {
       "nom": "Solar Eclipse",
       "nomFr": "Éclipse solaire",
       "trait": "Eclipse",
       "multiplicateur": 7,
-      "emoji": "🌑"
+      "emoji": "🌑",
+      "pets": [
+        {
+          "nom": "Moth",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Aardvark",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Anteater",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Binturong",
+          "rarete": "Mythic"
+        }
+      ]
+    },
+    {
+      "nom": "Black Hole",
+      "nomFr": "Trou noir",
+      "trait": null,
+      "multiplicateur": null,
+      "emoji": "🕳️",
+      "pets": [
+        {
+          "nom": "Isopod",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Fangtooth",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Goblin Shark",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Anglerfish",
+          "rarete": "Mythic"
+        }
+      ]
+    },
+    {
+      "nom": "Glitch",
+      "nomFr": "Glitch",
+      "trait": null,
+      "multiplicateur": null,
+      "emoji": "👾",
+      "evenement": "Admin Abuse",
+      "evenementFr": "Admin Abuse",
+      "pets": [
+        {
+          "nom": "Quokka",
+          "rarete": "Rare"
+        },
+        {
+          "nom": "Tanuki",
+          "rarete": "Epic"
+        },
+        {
+          "nom": "Yi Qi",
+          "rarete": "Legendary"
+        },
+        {
+          "nom": "Jackalope",
+          "rarete": "Mythic"
+        }
+      ]
     }
   ],
   "raretes": [
     {
       "nom": "Common",
-      "couleur": "#9CA3AF"
+      "couleur": "#8BD12A"
+    },
+    {
+      "nom": "Uncommon",
+      "couleur": "#F2E205"
     },
     {
       "nom": "Rare",
-      "couleur": "#3B82F6"
+      "couleur": "#8F93F0"
+    },
+    {
+      "nom": "Epic",
+      "couleur": "#5A4FE0"
     },
     {
       "nom": "Legendary",
-      "couleur": "#F59E0B"
+      "couleur": "#E8414F"
+    },
+    {
+      "nom": "Mythic",
+      "couleur": "rainbow"
     },
     {
       "nom": "Secret",
-      "couleur": "#111827"
+      "couleur": "#3A3A3A"
     },
     {
       "nom": "Exotic",
-      "couleur": "#EC4899"
+      "couleur": "#E83BE0"
     },
     {
       "nom": "Divine",
-      "couleur": "#FDE047"
-    }
-  ],
-  "oeufs": [
-    {
-      "nom": "Bunny Egg",
-      "rarete": "Common",
-      "prix": 30,
-      "timer": 60,
-      "noteFr": "Offert pendant le tutoriel",
-      "noteEn": "Given during the tutorial"
+      "couleur": "#F2D04B"
     },
     {
-      "nom": "Cat Egg",
-      "rarete": "",
-      "prix": 47,
-      "timer": null
+      "nom": "Celestial",
+      "couleur": "#2F8FE8"
     },
     {
-      "nom": "Chicken Egg",
-      "rarete": "",
-      "prix": null,
-      "timer": null,
-      "noteFr": "Nécessaire pour la 1re renaissance (avec 3 000 $)",
-      "noteEn": "Needed for the 1st rebirth (with $3,000)"
+      "nom": "Admin",
+      "couleur": "#2EBA3A"
     },
     {
-      "nom": "Wolf Egg",
-      "rarete": "Rare",
-      "prix": 15000,
-      "timer": 45
+      "nom": "Hacker",
+      "couleur": "#39FF6A"
     },
     {
-      "nom": "Badger Egg",
-      "rarete": "Rare",
-      "prix": 81000,
-      "timer": 40,
-      "noteFr": "Vu avec la mutation Acid Rain",
-      "noteEn": "Seen with the Acid Rain mutation"
+      "nom": "Ancient",
+      "couleur": "#D9A43B"
     },
     {
-      "nom": "Spinosaurus Egg",
-      "rarete": "Legendary",
-      "prix": 8700000,
-      "timer": 40
+      "nom": "Extinct",
+      "couleur": "#3A55C8"
     }
   ],
   "astucesFr": [
     "Ton enclos rapporte de l'argent même quand tu es déconnecté.",
-    "La 1re renaissance demande un Chicken Egg et 3 000 $.",
+    "Chaque renaissance demande de faire éclore un pet précis : le Bunny pour la 1re, le Chicken pour la 2e, etc.",
     "La météo donne un trait aux œufs : un œuf avec le bon trait rapporte beaucoup plus (jusqu'à x7 avec l'Éclipse solaire).",
+    "Compléter une catégorie de pets débloque une bat.",
     "Les Scanners servent à repérer les joueurs déguisés en œuf.",
     "La Fuse Machine fusionne tes pets en double et peut ajouter une mutation."
   ],
   "astucesEn": [
     "Your pen keeps earning money even while you are offline.",
-    "The 1st rebirth needs a Chicken Egg and $3,000.",
+    "Each rebirth requires hatching a specific pet: Bunny for the 1st, Chicken for the 2nd, and so on.",
     "Weather gives a trait to eggs: an egg with the matching trait earns much more (up to x7 with the Solar Eclipse).",
+    "Completing a pet category unlocks a bat.",
     "Scanners help you spot players disguised as eggs.",
     "The Fuse Machine merges duplicate pets and can add a mutation."
+  ],
+  "categories": [
+    {
+      "rarete": "Common",
+      "bat": "Bamboo",
+      "pets": [
+        {
+          "nom": "Bunny",
+          "prix": 30,
+          "timer": 60
+        },
+        {
+          "nom": "Cat",
+          "prix": 47
+        },
+        {
+          "nom": "Chicken"
+        },
+        {
+          "nom": "Dog"
+        },
+        {
+          "nom": "Hamster"
+        },
+        {
+          "nom": "Frog"
+        },
+        {
+          "nom": "Goldfish"
+        },
+        {
+          "nom": "Cow"
+        }
+      ]
+    },
+    {
+      "rarete": "Uncommon",
+      "bat": "Candy",
+      "pets": [
+        {
+          "nom": "Goat"
+        },
+        {
+          "nom": "Horse"
+        },
+        {
+          "nom": "Koala"
+        },
+        {
+          "nom": "Llama"
+        },
+        {
+          "nom": "Kangaroo"
+        },
+        {
+          "nom": "Zebra"
+        },
+        {
+          "nom": "Parrot"
+        },
+        {
+          "nom": "Giraffe"
+        }
+      ]
+    },
+    {
+      "rarete": "Rare",
+      "bat": "Tralalero",
+      "pets": [
+        {
+          "nom": "Hyena"
+        },
+        {
+          "nom": "Capybara"
+        },
+        {
+          "nom": "Wolf",
+          "prix": 15000,
+          "timer": 45
+        },
+        {
+          "nom": "Bull"
+        },
+        {
+          "nom": "Gorilla"
+        },
+        {
+          "nom": "Lion"
+        },
+        {
+          "nom": "Elephant"
+        },
+        {
+          "nom": "Shark"
+        }
+      ]
+    },
+    {
+      "rarete": "Epic",
+      "bat": "Soccer",
+      "pets": [
+        {
+          "nom": "Bear"
+        },
+        {
+          "nom": "Tiger"
+        },
+        {
+          "nom": "Gargoyle"
+        },
+        {
+          "nom": "Crocodile"
+        },
+        {
+          "nom": "Whale"
+        },
+        {
+          "nom": "Mammoth"
+        },
+        {
+          "nom": "Sabertooth"
+        },
+        {
+          "nom": "Velociraptor"
+        }
+      ]
+    },
+    {
+      "rarete": "Legendary",
+      "bat": "Keyboard",
+      "pets": [
+        {
+          "nom": "Stegosaurus"
+        },
+        {
+          "nom": "Kitsune"
+        },
+        {
+          "nom": "Swordfish"
+        },
+        {
+          "nom": "Triceratops"
+        },
+        {
+          "nom": "Megalodon"
+        },
+        {
+          "nom": "TRex"
+        },
+        {
+          "nom": "Spinosaurus",
+          "prix": 8700000,
+          "timer": 40
+        },
+        {
+          "nom": "Mosasaurus"
+        }
+      ]
+    },
+    {
+      "rarete": "Mythic",
+      "bat": "Backrooms",
+      "pets": [
+        {
+          "nom": "Unicorn"
+        },
+        {
+          "nom": "Griffin"
+        },
+        {
+          "nom": "Cerberus"
+        },
+        {
+          "nom": "Hydra"
+        },
+        {
+          "nom": "Pegasus"
+        },
+        {
+          "nom": "Wyvern"
+        },
+        {
+          "nom": "Crab"
+        },
+        {
+          "nom": "Lizard"
+        }
+      ]
+    },
+    {
+      "rarete": "Secret",
+      "bat": "Lucky Block",
+      "pets": [
+        {
+          "nom": "Mothman"
+        },
+        {
+          "nom": "Chupacabra"
+        },
+        {
+          "nom": "Chimera"
+        },
+        {
+          "nom": "Minotaur"
+        },
+        {
+          "nom": "Manticore"
+        },
+        {
+          "nom": "Fenrir"
+        },
+        {
+          "nom": "Stymphalian"
+        },
+        {
+          "nom": "Kookaburra"
+        }
+      ]
+    },
+    {
+      "rarete": "Exotic",
+      "bat": "Verity",
+      "pets": [
+        {
+          "nom": "Raiju"
+        },
+        {
+          "nom": "Qilin"
+        },
+        {
+          "nom": "Garuda"
+        },
+        {
+          "nom": "Thunderbird"
+        },
+        {
+          "nom": "Simurgh"
+        },
+        {
+          "nom": "Phoenix"
+        },
+        {
+          "nom": "Akita"
+        },
+        {
+          "nom": "Dragonfly"
+        }
+      ]
+    },
+    {
+      "rarete": "Divine",
+      "bat": "Angel",
+      "pets": [
+        {
+          "nom": "Lindworm"
+        },
+        {
+          "nom": "Roc"
+        },
+        {
+          "nom": "Sphinx"
+        },
+        {
+          "nom": "Gallimimus"
+        },
+        {
+          "nom": "Kraken"
+        },
+        {
+          "nom": "Octopus"
+        },
+        {
+          "nom": "Leviathan"
+        },
+        {
+          "nom": "Dragon"
+        }
+      ]
+    },
+    {
+      "rarete": "Celestial",
+      "bat": "Cosmic",
+      "pets": [
+        {
+          "nom": "Secretary"
+        },
+        {
+          "nom": "Bunyip"
+        },
+        {
+          "nom": "Kappa"
+        },
+        {
+          "nom": "Mantis Shrimp"
+        },
+        {
+          "nom": "Nautilus"
+        },
+        {
+          "nom": "Sea Turtle"
+        },
+        {
+          "nom": "Caladrius"
+        },
+        {
+          "nom": "Peafowl"
+        }
+      ]
+    },
+    {
+      "rarete": "Admin",
+      "bat": "Hacker",
+      "pets": [
+        {
+          "nom": "Amphiptere"
+        },
+        {
+          "nom": "Axolotl"
+        },
+        {
+          "nom": "Blobfish"
+        },
+        {
+          "nom": "Caterpillar"
+        },
+        {
+          "nom": "Inferno Lion"
+        },
+        {
+          "nom": "Red Panda"
+        },
+        {
+          "nom": "Shadow Panther"
+        },
+        {
+          "nom": "Thunder Roc"
+        }
+      ]
+    },
+    {
+      "rarete": "Hacker",
+      "bat": null,
+      "pets": [
+        {
+          "nom": "Centipede"
+        },
+        {
+          "nom": "Echo Wraith"
+        },
+        {
+          "nom": "Green Dragon"
+        },
+        {
+          "nom": "Neon Specter"
+        },
+        {
+          "nom": "Plasma Eel"
+        },
+        {
+          "nom": "Praying Mantis"
+        },
+        {
+          "nom": "Prism Beetle"
+        },
+        {
+          "nom": "Rift Hound"
+        }
+      ]
+    },
+    {
+      "rarete": "Ancient",
+      "bat": null,
+      "pets": [
+        {
+          "nom": "Moss Golem"
+        },
+        {
+          "nom": "Quarry Golem"
+        },
+        {
+          "nom": "Geo Tortoise"
+        },
+        {
+          "nom": "Vine Ent"
+        },
+        {
+          "nom": "Sand Sphinx"
+        },
+        {
+          "nom": "Onyx Golem"
+        },
+        {
+          "nom": "Bloom Mantis"
+        },
+        {
+          "nom": "Guardian"
+        }
+      ]
+    },
+    {
+      "rarete": "Extinct",
+      "bat": null,
+      "pets": [
+        {
+          "nom": "Toxic Hydra"
+        },
+        {
+          "nom": "Glacier Wyrm"
+        },
+        {
+          "nom": "Colossus"
+        },
+        {
+          "nom": "Solar Phoenix"
+        },
+        {
+          "nom": "Storm Serpent"
+        },
+        {
+          "nom": "Titan Scorpion"
+        },
+        {
+          "nom": "Celestial Stag"
+        },
+        {
+          "nom": "Behemoth"
+        }
+      ]
+    }
+  ],
+  "batDepart": "Basic",
+  "traits": [
+    {
+      "nom": "Disco",
+      "multiplicateur": 2,
+      "source": "Dance Party",
+      "emoji": "🪩"
+    },
+    {
+      "nom": "Haunted",
+      "multiplicateur": 2,
+      "evenement": "Halloween",
+      "evenementFr": "Halloween",
+      "emoji": "🎃"
+    },
+    {
+      "nom": "Mr Egg",
+      "multiplicateur": 2,
+      "evenement": "Mr Egg Lab event",
+      "evenementFr": "Événement Mr Egg Lab",
+      "emoji": "🥚"
+    },
+    {
+      "nom": "UFO",
+      "multiplicateur": 2.5,
+      "evenement": "Admin Abuse",
+      "evenementFr": "Admin Abuse",
+      "emoji": "🛸"
+    },
+    {
+      "nom": "Sea",
+      "multiplicateur": 3,
+      "source": "Underwater",
+      "emoji": "🌊"
+    },
+    {
+      "nom": "Cursed",
+      "multiplicateur": 3.5,
+      "source": "Blood Moon",
+      "emoji": "🌕"
+    },
+    {
+      "nom": "Volcano",
+      "multiplicateur": 4,
+      "source": "Volcano",
+      "emoji": "🌋"
+    },
+    {
+      "nom": "Acid",
+      "multiplicateur": 4.5,
+      "source": "Acid Rain",
+      "emoji": "🧪"
+    },
+    {
+      "nom": "Meteor",
+      "multiplicateur": 5.5,
+      "source": "Meteor Shower",
+      "emoji": "☄️"
+    },
+    {
+      "nom": "Electric",
+      "multiplicateur": 6,
+      "source": "Thunderstorm",
+      "emoji": "⚡"
+    },
+    {
+      "nom": "Tornado",
+      "multiplicateur": 6.5,
+      "source": "Tornado",
+      "emoji": "🌪️"
+    },
+    {
+      "nom": "Eclipse",
+      "multiplicateur": 7,
+      "source": "Solar Eclipse",
+      "emoji": "🌑"
+    }
+  ],
+  "rebirths": [
+    {
+      "niveau": 1,
+      "pet": "Bunny",
+      "rarete": "Common",
+      "prix": null
+    },
+    {
+      "niveau": 2,
+      "pet": "Chicken",
+      "rarete": "Common",
+      "prix": null
+    },
+    {
+      "niveau": 3,
+      "pet": "Cow",
+      "rarete": "Common",
+      "prix": null
+    },
+    {
+      "niveau": 4,
+      "pet": "Horse",
+      "rarete": "Uncommon",
+      "prix": null
+    },
+    {
+      "niveau": 5,
+      "pet": "Koala",
+      "rarete": "Uncommon",
+      "prix": null
+    },
+    {
+      "niveau": 6,
+      "pet": "Kangaroo",
+      "rarete": "Uncommon",
+      "prix": null
+    },
+    {
+      "niveau": 7,
+      "pet": "Zebra",
+      "rarete": "Uncommon",
+      "prix": null
+    },
+    {
+      "niveau": 8,
+      "pet": "Giraffe",
+      "rarete": "Uncommon",
+      "prix": null
+    },
+    {
+      "niveau": 9,
+      "pet": "Capybara",
+      "rarete": "Rare",
+      "prix": null
+    },
+    {
+      "niveau": 10,
+      "pet": "Wolf",
+      "rarete": "Rare",
+      "prix": null
+    },
+    {
+      "niveau": 11,
+      "pet": "Gorilla",
+      "rarete": "Rare",
+      "prix": null
+    },
+    {
+      "niveau": 12,
+      "pet": "Lion",
+      "rarete": "Rare",
+      "prix": null
+    },
+    {
+      "niveau": 13,
+      "pet": "Shark",
+      "rarete": "Rare",
+      "prix": null
+    },
+    {
+      "niveau": 14,
+      "pet": "Tiger",
+      "rarete": "Epic",
+      "prix": null
+    },
+    {
+      "niveau": 15,
+      "pet": "Crocodile",
+      "rarete": "Epic",
+      "prix": null
+    },
+    {
+      "niveau": 16,
+      "pet": "Mammoth",
+      "rarete": "Epic",
+      "prix": null
+    },
+    {
+      "niveau": 17,
+      "pet": "Sabertooth",
+      "rarete": "Epic",
+      "prix": null
+    },
+    {
+      "niveau": 18,
+      "pet": "Kitsune",
+      "rarete": "Legendary",
+      "prix": null
+    },
+    {
+      "niveau": 19,
+      "pet": "Triceratops",
+      "rarete": "Legendary",
+      "prix": null
+    },
+    {
+      "niveau": 20,
+      "pet": "Megalodon",
+      "rarete": "Legendary",
+      "prix": null
+    },
+    {
+      "niveau": 21,
+      "pet": "TRex",
+      "rarete": "Legendary",
+      "prix": null
+    },
+    {
+      "niveau": 22,
+      "pet": "Unicorn",
+      "rarete": "Mythic",
+      "prix": null
+    },
+    {
+      "niveau": 23,
+      "pet": "Griffin",
+      "rarete": "Mythic",
+      "prix": null
+    },
+    {
+      "niveau": 24,
+      "pet": "Cerberus",
+      "rarete": "Mythic",
+      "prix": null
+    },
+    {
+      "niveau": 25,
+      "pet": "Hydra",
+      "rarete": "Mythic",
+      "prix": null
+    },
+    {
+      "niveau": 26,
+      "pet": "Fenrir",
+      "rarete": "Secret",
+      "prix": null
+    },
+    {
+      "niveau": 27,
+      "pet": "Phoenix",
+      "rarete": "Exotic",
+      "prix": null
+    },
+    {
+      "niveau": 28,
+      "pet": "Dragon",
+      "rarete": "Divine",
+      "prix": null
+    },
+    {
+      "niveau": 29,
+      "pet": "Secretary",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 30,
+      "pet": "Kappa",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 31,
+      "pet": "Mantis Shrimp",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 32,
+      "pet": "Nautilus",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 33,
+      "pet": "Caladrius",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 34,
+      "pet": "Peafowl",
+      "rarete": "Celestial",
+      "prix": null
+    },
+    {
+      "niveau": 35,
+      "pet": "Amphiptere",
+      "rarete": "Admin",
+      "prix": null
+    }
   ]
 }

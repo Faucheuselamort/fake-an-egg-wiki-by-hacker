@@ -1,15 +1,39 @@
 'use client';
+import { useMemo, useState } from 'react';
 import { useT, useLangue } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
 
-const couleur = (r: string) => JEU.raretes.find(x => x.nom === r)?.couleur || '#2a3d2c';
-const prix = (n: number | null) => (n == null ? '—' : `$${n >= 1e6 ? `${(n / 1e6).toLocaleString()}M` : n >= 1e3 ? `${(n / 1e3).toLocaleString()}K` : n}`);
+type Pet = { nom: string; prix?: number; timer?: number };
+
+// Pastille de rareté aux couleurs du jeu
+const RAINBOW = 'linear-gradient(90deg,#ff4d4d,#ffb84d,#f5ff4d,#4dff88,#4dc3ff,#b84dff)';
+const CLAIRS = ['Common', 'Uncommon', 'Divine', 'Hacker', 'Ancient', 'Mythic'];
+function styleRarete(r: string): React.CSSProperties {
+  const c = JEU.raretes.find(x => x.nom === r)?.couleur || '#2a3d2c';
+  return { background: c === 'rainbow' ? RAINBOW : c, color: CLAIRS.includes(r) ? '#021004' : '#fff', border: r === 'Secret' ? '1px solid #8a8a8a' : 0 };
+}
+function Rarete({ r }: { r: string }) {
+  return <span className="pastille" style={styleRarete(r)}>{r}</span>;
+}
+const prix = (n?: number | null) => (n == null ? null : `$${n >= 1e6 ? `${(n / 1e6).toLocaleString()}M` : n >= 1e3 ? `${(n / 1e3).toLocaleString()}K` : n}`);
+
+const TOUS_PETS = [
+  ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
+  ...JEU.meteos.flatMap(m => (m.pets || []).map(p => ({ nom: p.nom, rarete: p.rarete, meteo: m.nom }))),
+];
 
 export default function Wiki() {
   const t = useT();
   const { langue } = useLangue();
   const fr = langue === 'fr';
-  const astuces = fr ? JEU.astucesFr : JEU.astucesEn;
+  const [q, setQ] = useState('');
+  const [filtre, setFiltre] = useState<string>('');
+  const nomMeteo = (nom: string) => { const m = JEU.meteos.find(x => x.nom === nom); return m ? (fr ? m.nomFr : m.nom) : nom; };
+
+  const recherche = q.trim().toLowerCase();
+  const resultats = useMemo(() => TOUS_PETS.filter(p => p.nom.toLowerCase().includes(recherche)), [recherche]);
+  const totalPets = TOUS_PETS.length;
+
   return (
     <section className="section">
       <div className="conteneur">
@@ -19,50 +43,166 @@ export default function Wiki() {
           {t('wiki.lead', { jeu: JEU.jeu.nom, studio: JEU.jeu.studio })}{' '}
           <a href={JEU.jeu.lienRoblox} style={{ color: 'var(--jaune)' }}>{t('wiki.play')}</a>
         </p>
-        <nav className="wiki-nav">
-          <a href="#eggs">🥚 {t('wiki.eggs')}</a>
+        <nav className="wiki-nav wiki-nav-colle">
+          <a href="#pets">🐾 {t('wiki.pets')}</a>
           <a href="#weather">🌪️ {t('wiki.weather')}</a>
+          <a href="#traits">✨ {t('wiki.traits')}</a>
+          <a href="#rebirths">♻️ {t('wiki.rebirths')}</a>
+          <a href="#bats">🏏 {t('wiki.bats')}</a>
           <a href="#tips">💡 {t('wiki.tips')}</a>
         </nav>
 
-        <div className="grille" style={{ gap: 20 }}>
-          <div className="carte ancre" id="eggs" style={{ overflowX: 'auto' }}>
-            <h2 style={{ fontSize: '1.4rem' }}>🥚 {t('wiki.eggs')}</h2>
+        {/* ---------- PETS ---------- */}
+        <div className="ancre bloc-wiki" id="pets">
+          <h2>🐾 {t('wiki.pets')}</h2>
+          <p className="sous">{t('wiki.petsLead', { n: totalPets, c: JEU.categories.length })}</p>
+          <div className="filtres">
+            <input type="text" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wiki.search')} aria-label={t('wiki.search')} />
+            <div className="puces-filtre">
+              <button type="button" aria-pressed={filtre === ''} onClick={() => setFiltre('')}>{t('wiki.all')}</button>
+              {JEU.categories.map(c => <button key={c.rarete} type="button" aria-pressed={filtre === c.rarete} onClick={() => setFiltre(c.rarete)}>{c.rarete}</button>)}
+              <button type="button" aria-pressed={filtre === 'meteo'} onClick={() => setFiltre('meteo')}>{t('wiki.weatherPets')}</button>
+            </div>
+          </div>
+
+          {recherche ? (
+            resultats.length ? (
+              <div className="grille-pets">
+                {resultats.map(p => (
+                  <div key={p.nom} className="tuile-pet">
+                    <strong>{p.nom}</strong>
+                    <Rarete r={p.rarete} />
+                    {p.meteo ? <span className="sous">{t('wiki.from', { m: nomMeteo(p.meteo) })}</span> : null}
+                  </div>
+                ))}
+              </div>
+            ) : <p className="vide">{t('wiki.noResult')}</p>
+          ) : filtre === 'meteo' ? (
+            <MeteosPets fr={fr} />
+          ) : (
+            <div className="grille deux">
+              {JEU.categories.filter(c => !filtre || c.rarete === filtre).map(c => (
+                <div key={c.rarete} className="carte categorie">
+                  <div className="bandeau-rarete" style={styleRarete(c.rarete)}>
+                    <span>{c.rarete}</span>
+                    <span className="bat-badge">{c.bat ? `🏏 ${c.bat}` : t('wiki.noBat')}</span>
+                  </div>
+                  <div className="grille-pets">
+                    {c.pets.map((p: Pet) => (
+                      <div key={p.nom} className="tuile-pet">
+                        <strong>{p.nom}</strong>
+                        {(p.prix != null || p.timer != null) && <span className="sous">{[prix(p.prix), p.timer ? `${p.timer}s` : null].filter(Boolean).join(' · ')}</span>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* ---------- MÉTÉOS ---------- */}
+        <div className="ancre bloc-wiki" id="weather">
+          <h2>🌪️ {t('wiki.weather')}</h2>
+          <p className="sous">{t('wiki.weatherPetsLead')} {t('wiki.weatherNote')}</p>
+          <MeteosPets fr={fr} />
+        </div>
+
+        {/* ---------- TRAITS ---------- */}
+        <div className="ancre bloc-wiki" id="traits">
+          <h2>✨ {t('wiki.traits')}</h2>
+          <p className="sous">{t('wiki.traitsLead')}</p>
+          <div className="carte" style={{ overflowX: 'auto' }}>
             <table className="tableau">
-              <thead><tr><th>{t('th.egg')}</th><th>{t('th.rarity')}</th><th>{t('th.price')}</th><th>{t('th.timer')}</th><th>{t('th.note')}</th></tr></thead>
+              <thead><tr><th>{t('th.trait')}</th><th>{t('th.multi')}</th><th>{t('wiki.howToGet')}</th></tr></thead>
               <tbody>
-                {JEU.oeufs.map(o => (
-                  <tr key={o.nom}>
-                    <td style={{ fontWeight: 600 }}>{o.nom}</td>
-                    <td>{o.rarete ? <span className="pastille" style={{ background: couleur(o.rarete), color: ['Divine', 'Common'].includes(o.rarete) ? '#021004' : 'white', border: o.rarete === 'Secret' ? '1px solid #39ff6a' : 0 }}>{o.rarete}</span> : '—'}</td>
-                    <td>{prix(o.prix)}</td>
-                    <td>{o.timer ? `${o.timer}s` : '—'}</td>
-                    <td style={{ color: 'var(--doux)' }}>{(fr ? (o as { noteFr?: string }).noteFr : (o as { noteEn?: string }).noteEn) || ''}</td>
+                {JEU.traits.map(tr => (
+                  <tr key={tr.nom}>
+                    <td style={{ fontWeight: 600 }}>{tr.emoji} {tr.nom}</td>
+                    <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>x{tr.multiplicateur}</td>
+                    <td style={{ color: 'var(--doux)' }}>
+                      {'source' in tr && tr.source ? t('wiki.duringWeather', { m: nomMeteo(tr.source) })
+                        : <><span className="pastille evenement">{t('wiki.event')}</span> {fr ? (tr as { evenementFr?: string }).evenementFr : (tr as { evenement?: string }).evenement}</>}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            <p className="maj">{t('wiki.rarities', { r: JEU.raretes.map(r => r.nom).join(', ') })}</p>
           </div>
+        </div>
 
-          <div className="grille g2">
-            <div className="carte ancre" id="weather">
-              <h2 style={{ fontSize: '1.4rem' }}>🌪️ {t('wiki.weather')}</h2>
-              <ul className="items">
-                {JEU.meteos.map(m => <li key={m.nom}><span>{m.emoji} {fr ? m.nomFr : m.nom} <span style={{ color: 'var(--doux)' }}>· {m.trait}</span></span><span>x{m.multiplicateur}</span></li>)}
-              </ul>
-              <p className="maj">{t('wiki.weatherNote')}</p>
-            </div>
-            <div className="carte ancre" id="tips">
-              <h2 style={{ fontSize: '1.4rem' }}>💡 {t('wiki.tips')}</h2>
-              <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 8 }}>
-                {astuces.map(a => <li key={a}>{a}</li>)}
-              </ul>
-              <p className="maj">{t('wiki.help')}</p>
-            </div>
+        {/* ---------- RENAISSANCES ---------- */}
+        <div className="ancre bloc-wiki" id="rebirths">
+          <h2>♻️ {t('wiki.rebirths')}</h2>
+          <p className="sous">{t('wiki.rebirthsLead')}</p>
+          <div className="carte" style={{ overflowX: 'auto' }}>
+            <table className="tableau">
+              <thead><tr><th>{t('th.level')}</th><th>{t('th.petToHatch')}</th><th>{t('th.rarity')}</th><th>{t('th.cost')}</th></tr></thead>
+              <tbody>
+                {JEU.rebirths.map(r => (
+                  <tr key={r.niveau}>
+                    <td className="numero" style={{ fontSize: '.9rem' }}>{r.niveau - 1} → {r.niveau}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet}</td>
+                    <td><Rarete r={r.rarete} /></td>
+                    <td style={{ color: 'var(--doux)' }}>{prix(r.prix as number | null) ?? '?'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* ---------- BATS ---------- */}
+        <div className="ancre bloc-wiki" id="bats">
+          <h2>🏏 {t('wiki.bats')}</h2>
+          <p className="sous">{t('wiki.batsLead')}</p>
+          <div className="grille-pets">
+            <div className="tuile-pet"><strong>🏏 {JEU.batDepart}</strong><span className="sous">{t('wiki.startBat')}</span></div>
+            {JEU.categories.filter(c => c.bat).map(c => (
+              <div key={c.bat} className="tuile-pet"><strong>🏏 {c.bat}</strong><Rarete r={c.rarete} /></div>
+            ))}
+          </div>
+        </div>
+
+        {/* ---------- ASTUCES ---------- */}
+        <div className="ancre bloc-wiki" id="tips">
+          <h2>💡 {t('wiki.tips')}</h2>
+          <div className="carte">
+            <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 8 }}>
+              {(fr ? JEU.astucesFr : JEU.astucesEn).map(a => <li key={a}>{a}</li>)}
+            </ul>
+            <p className="maj">{t('wiki.help')}</p>
           </div>
         </div>
       </div>
     </section>
+  );
+}
+
+function MeteosPets({ fr }: { fr: boolean }) {
+  const t = useT();
+  return (
+    <div className="grille deux">
+      {JEU.meteos.map(m => (
+        <div key={m.nom} className="carte">
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
+            <span style={{ fontSize: '1.6rem' }}>{m.emoji}</span>
+            <div>
+              <strong style={{ fontFamily: 'var(--titre)', fontSize: '1.05rem' }}>{fr ? m.nomFr : m.nom}</strong>
+              <div className="sous">
+                {m.trait ? <>{t('th.trait')} {m.trait}</> : m.nom === 'Black Hole' ? t('wiki.noTrait') : t('wiki.unknownTrait')}
+                {m.evenement ? <> · <span className="pastille evenement">{fr ? m.evenementFr : m.evenement}</span></> : null}
+              </div>
+            </div>
+            {m.multiplicateur ? <span className="multi" style={{ marginLeft: 'auto' }}>x{m.multiplicateur}</span> : null}
+          </div>
+          {m.pets?.length ? (
+            <div className="grille-pets quatre">
+              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><strong>{p.nom}</strong><Rarete r={p.rarete} /></div>)}
+            </div>
+          ) : <p className="vide" style={{ margin: 0 }}>{t('wiki.petsUnknown')}</p>}
+        </div>
+      ))}
+    </div>
   );
 }
