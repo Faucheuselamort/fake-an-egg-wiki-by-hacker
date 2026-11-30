@@ -49,7 +49,7 @@ export function Meteo({ etat }: { etat: Etat | null }) {
   let sous = t('live.calmSub');
   if (!calme) {
     const fin = etat?.meteo?.fin ? Math.round((new Date(etat.meteo.fin).getTime() - Date.now()) / 1000) : null;
-    sous = `${t('live.trait')} ${info?.trait || '?'} · ${fin === null ? depuis(etat?.meteo?.maj) : fin <= 0 ? t('live.endingSoon') : t('live.left', { n: Math.ceil(fin / 60) })}`;
+    sous = `${info?.trait ? `${t('live.trait')} ${info.trait} · ` : ''}${fin === null ? depuis(etat?.meteo?.maj) : fin <= 0 ? t('live.endingSoon') : t('live.left', { n: Math.ceil(fin / 60) })}`;
   }
   return (
     <div className="meteo-actu">
@@ -58,7 +58,7 @@ export function Meteo({ etat }: { etat: Etat | null }) {
         <strong>{etat === null ? t('live.loading') : calme ? t('live.calm') : info ? (langue === 'fr' ? info.nomFr : info.nom) : nom}</strong>
         <span style={{ color: 'var(--doux)', fontSize: '.88rem' }}>{sous}</span>
       </div>
-      {!calme && info ? <span className="multi">x{info.multiplicateur}</span> : null}
+      {!calme && info?.multiplicateur ? <span className="multi">x{info.multiplicateur}</span> : null}
     </div>
   );
 }

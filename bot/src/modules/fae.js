@@ -14,6 +14,8 @@ const SHOPS = {
 };
 const PALIERS = [5000, 10000];
 
+const traitTxt = m => (m?.trait ? `${m.trait} x${m.multiplicateur}` : 'pas de trait connu');
+const petsTxt = m => (m?.pets?.length ? `\nPets : ${m.pets.map(p => p.nom).join(', ')}` : '');
 const infoMeteo = nom => JEU.meteos.find(m => m.nom.toLowerCase() === String(nom || '').toLowerCase());
 const estCalme = nom => !nom || /^(clear|aucune|none|normal|calme)$/i.test(nom);
 
@@ -90,7 +92,7 @@ async function posterMeteo(client, valeur) {
       content: roles.map(r => `<@&${r}>`).join(' ') || undefined,
       embeds: [embed(conf, {
         titre: `${info?.emoji || '🌦️'} Météo : ${info ? `${info.nomFr} (${info.nom})` : nom}`,
-        description: info ? `Trait **${info.trait}** · les œufs avec ce trait rapportent **x${info.multiplicateur}** !${fin}` : `Nouvelle météo en cours.${fin}`,
+        description: (info?.trait ? `Trait **${info.trait}** · les œufs avec ce trait rapportent **x${info.multiplicateur}** !` : 'Nouvelle météo en cours.') + petsTxt(info) + fin,
       })],
       allowedMentions: { roles },
     }).catch(err => console.error('[fae météo]', g.name, err.message));
@@ -193,10 +195,10 @@ const executer = {
   async meteo(i, conf) {
     const { data } = await db().from('fae_etat').select('*').eq('cle', 'meteo').maybeSingle();
     const nom = data?.valeur?.nom; const info = infoMeteo(nom);
-    const actuelle = estCalme(nom) ? '☀️ Pas de météo spéciale en ce moment.' : `${info?.emoji || '🌦️'} **${info?.nomFr || nom}** en cours${info ? ` · trait ${info.trait} x${info.multiplicateur}` : ''}${data?.valeur?.fin ? ` · fin <t:${Math.floor(new Date(data.valeur.fin) / 1000)}:R>` : ''}`;
+    const actuelle = estCalme(nom) ? '☀️ Pas de météo spéciale en ce moment.' : `${info?.emoji || '🌦️'} **${info?.nomFr || nom}** en cours${info ? ` · ${traitTxt(info)}` : ''}${data?.valeur?.fin ? ` · fin <t:${Math.floor(new Date(data.valeur.fin) / 1000)}:R>` : ''}`;
     return repondre(i, { embeds: [embed(conf, {
       titre: '🌦️ Météo Fake an Egg', description: actuelle,
-      champs: [{ nom: 'Toutes les météos', valeur: JEU.meteos.map(m => `${m.emoji} ${m.nomFr} — ${m.trait} **x${m.multiplicateur}**`).join('\n') }],
+      champs: [{ nom: 'Toutes les météos', valeur: JEU.meteos.map(m => `${m.emoji} ${m.nomFr} — ${m.trait ? `${m.trait} **x${m.multiplicateur}**` : '*pas de trait connu*'}${m.evenementFr ? ` (${m.evenementFr})` : ''}`).join('\n') }],
     })] });
   },
   async fae(i, conf) {

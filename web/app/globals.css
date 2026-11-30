@@ -223,3 +223,33 @@ code { color: var(--jaune); background: #0c1f0e; }
   .logo .texte-logo { display: none; }
   .entete .conteneur { gap: 8px; }
 }
+
+/* ================= Wiki ================= */
+.bloc-wiki { margin-top: 40px; }
+.bloc-wiki > h2 { font-size: 1.6rem; margin-bottom: 4px; }
+.bloc-wiki > .sous { color: var(--doux); margin-bottom: 16px; max-width: 52em; }
+.wiki-nav-colle { position: sticky; top: 64px; z-index: 10; padding: 10px 0; background: linear-gradient(var(--fond) 70%, transparent); }
+.filtres { display: grid; gap: 10px; margin-bottom: 16px; }
+.filtres input { max-width: 360px; font-family: var(--titre); }
+.puces-filtre { display: flex; flex-wrap: wrap; gap: 6px; }
+.puces-filtre button { font: 600 .8rem var(--titre); padding: 5px 10px; border-radius: 99px; border: 1px solid var(--bord); background: transparent; color: var(--doux); cursor: pointer; }
+.puces-filtre button[aria-pressed='true'], .puces-filtre button:hover { color: #021004; background: var(--jaune); border-color: var(--jaune); }
+.categorie { padding: 0; overflow: hidden; }
+.bandeau-rarete { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; font: 700 1.05rem var(--titre); text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.categorie .grille-pets { padding: 14px; }
+.bat-badge { font-size: .78rem; font-weight: 600; background: rgba(0,0,0,.35); color: #fff; padding: 3px 9px; border-radius: 99px; text-shadow: none; }
+.grille-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.grille-pets.quatre { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+.tuile-pet { display: grid; gap: 4px; justify-items: start; padding: 10px 12px; border-radius: 8px; background: var(--fond-2); border: 1px solid var(--bord); }
+.tuile-pet strong { font-size: .95rem; }
+.tuile-pet .sous { color: var(--doux); font-size: .78rem; }
+.pastille.evenement { background: #1d1035; color: #d6b8ff; border: 1px solid #5b3d99; }
+.bloc-wiki.ancre { scroll-margin-top: 130px; }
+.wiki-nav-colle { background: var(--fond); border-bottom: 1px solid var(--bord); }
+.tuile-pet { align-content: start; }
+.tuile-pet .pastille { align-self: start; }
+@media (max-width: 760px) {
+  .wiki-nav-colle { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+  .wiki-nav-colle a { flex: none; }
+}
+.tuile-pet strong { overflow-wrap: anywhere; }

@@ -6,9 +6,9 @@ import CONFIG from '../site.config.json';
 import JEU from '../../shared/jeu.json';
 
 const CARTES: { href: string; icone: string; titre: Cle; texte: Cle }[] = [
-  { href: '/wiki/#eggs', icone: '🥚', titre: 'home.cardEggs', texte: 'home.cardEggsTxt' },
+  { href: '/wiki/#pets', icone: '🐾', titre: 'home.cardEggs', texte: 'home.cardEggsTxt' },
   { href: '/wiki/#weather', icone: '🌪️', titre: 'home.cardWeather', texte: 'home.cardWeatherTxt' },
-  { href: '/#guide', icone: '📘', titre: 'home.cardGuide', texte: 'home.cardGuideTxt' },
+  { href: '/wiki/#rebirths', icone: '♻️', titre: 'home.cardGuide', texte: 'home.cardGuideTxt' },
   { href: '/stock/', icone: '📡', titre: 'home.cardStock', texte: 'home.cardStockTxt' },
 ];
 const BASES: [Cle, Cle][] = [['home.b1t', 'home.b1'], ['home.b2t', 'home.b2'], ['home.b3t', 'home.b3'], ['home.b4t', 'home.b4']];
@@ -24,7 +24,7 @@ export default function Accueil() {
             <span className="glitch" data-texte={t('home.title1')}>{t('home.title1')}</span><br />
             <span className="vert">{t('home.title2')}</span>
           </h1>
-          <p className="terminal-ligne"><b>$</b> ./wiki --eggs {JEU.oeufs.length} --weathers {JEU.meteos.length} --max-bonus x{Math.max(...JEU.meteos.map(m => m.multiplicateur))}</p>
+          <p className="terminal-ligne"><b>$</b> ./wiki --pets {JEU.categories.reduce((n, c) => n + c.pets.length, 0) + JEU.meteos.reduce((n, m) => n + (m.pets?.length || 0), 0)} --traits {JEU.traits.length} --rebirths {JEU.rebirths.length} --max-bonus x{Math.max(...JEU.traits.map(m => m.multiplicateur))}</p>
           <p className="chapo">{t('home.lead')}</p>
           <div className="actions">
             <Link className="btn principal" href="/wiki/">{t('home.ctaWiki')}</Link>
