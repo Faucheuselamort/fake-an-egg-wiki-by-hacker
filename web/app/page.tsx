@@ -9,6 +9,7 @@ const CARTES: { href: string; icone: string; titre: Cle; texte: Cle }[] = [
   { href: '/wiki/#pets', icone: '🐾', titre: 'home.cardEggs', texte: 'home.cardEggsTxt' },
   { href: '/wiki/#weather', icone: '🌪️', titre: 'home.cardWeather', texte: 'home.cardWeatherTxt' },
   { href: '/wiki/#rebirths', icone: '♻️', titre: 'home.cardGuide', texte: 'home.cardGuideTxt' },
+  { href: '/trade/', icone: '⚖️', titre: 'home.cardTrade', texte: 'home.cardTradeTxt' },
   { href: '/stock/', icone: '📡', titre: 'home.cardStock', texte: 'home.cardStockTxt' },
 ];
 const BASES: [Cle, Cle][] = [['home.b1t', 'home.b1'], ['home.b2t', 'home.b2'], ['home.b3t', 'home.b3'], ['home.b4t', 'home.b4']];
@@ -38,7 +39,7 @@ export default function Accueil() {
       <section className="section">
         <div className="conteneur">
           <h2>{t('home.explore')}</h2>
-          <div className="grille g4">
+          <div className="grille g3">
             {CARTES.map((c, k) => (
               <Link key={c.href} href={c.href} className="carte fonction">
                 <div className="numero">0{k + 1}</div>

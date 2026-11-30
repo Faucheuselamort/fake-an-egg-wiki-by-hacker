@@ -1041,5 +1041,56 @@
       "rarete": "Admin",
       "prix": null
     }
-  ]
+  ],
+  "mutations": [
+    {
+      "nom": "Normal",
+      "multiplicateur": 1,
+      "couleur": "#9aa59b"
+    },
+    {
+      "nom": "Gold",
+      "multiplicateur": 2,
+      "couleur": "#F2C230"
+    },
+    {
+      "nom": "Diamond",
+      "multiplicateur": 3,
+      "couleur": "#7FE3F5"
+    },
+    {
+      "nom": "Rainbow",
+      "multiplicateur": 5,
+      "couleur": "rainbow"
+    },
+    {
+      "nom": "Inverted",
+      "multiplicateur": 7,
+      "couleur": "#B04DFF"
+    },
+    {
+      "nom": "Hacked",
+      "multiplicateur": 8.5,
+      "couleur": "#39FF6A"
+    }
+  ],
+  "regles": {
+    "_aide": "Règles du calculateur de trade. raretesLimitees = traits limités (Haunted en plus). sansMutation = catégories qui ne peuvent pas avoir de mutation.",
+    "raretesLimitees": [
+      "Admin",
+      "Hacker",
+      "Ancient",
+      "Extinct"
+    ],
+    "traitsMaxLimites": 3,
+    "traitBonus": "Haunted",
+    "sansMutation": [
+      "Halloween"
+    ],
+    "serie": {
+      "rarete": "Extinct",
+      "seuil": 1000,
+      "multiplicateurMax": 100
+    }
+  }
 }

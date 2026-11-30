@@ -253,3 +253,27 @@ code { color: var(--jaune); background: #0c1f0e; }
   .wiki-nav-colle a { flex: none; }
 }
 .tuile-pet strong { overflow-wrap: anywhere; }
+
+/* ================= Trade ================= */
+.trade-cotes { align-items: start; gap: 20px; }
+.trade-cote { display: grid; gap: 12px; }
+.trade-tete { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.trade-ligne { gap: 10px; }
+.trade-ligne-haut { display: flex; gap: 8px; align-items: center; }
+.trade-ligne-haut input[type=text] { flex: 1; font-family: var(--titre); }
+.trade-qte { width: 70px !important; flex: none; }
+.lbl-mini { font: 600 .78rem var(--titre); text-transform: uppercase; letter-spacing: .06em; color: var(--doux); margin-bottom: 6px; }
+.puces-filtre button:disabled { opacity: .3; cursor: not-allowed; background: transparent; color: var(--doux); border-color: var(--bord); }
+.trade-valeur { text-align: right; font-family: var(--titre); }
+.trade-valeur strong { color: var(--jaune); font-size: 1.1rem; text-shadow: var(--lueur); }
+.verdict { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; margin-top: 20px; border-width: 2px; }
+.verdict-mot { font: 700 2rem var(--titre); letter-spacing: .04em; color: var(--doux); }
+.verdict.gagne { border-color: var(--vert); box-shadow: 0 0 30px rgba(57,255,106,.25); }
+.verdict.gagne .verdict-mot { color: var(--vert); text-shadow: var(--lueur); }
+.verdict.perd { border-color: var(--rouge); box-shadow: 0 0 30px rgba(255,77,109,.2); }
+.verdict.perd .verdict-mot { color: var(--rouge); text-shadow: 0 0 18px rgba(255,77,109,.5); }
+.verdict.juste { border-color: #f2d04b; }
+.verdict.juste .verdict-mot { color: #f2d04b; }
+.verdict-chiffres { display: flex; gap: 12px; align-items: baseline; font: 700 1.3rem var(--titre); }
+.verdict-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 760px) { .verdict { grid-template-columns: 1fr; gap: 10px; } }
