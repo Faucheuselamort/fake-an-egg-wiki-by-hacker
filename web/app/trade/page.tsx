@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
-import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, extraSerie, accumulation, type Ligne, type InfoPet } from '@/lib/valeur';
+import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, extraSerie, accumulation, effetLeaderboard, parPet, type Ligne, type InfoPet } from '@/lib/valeur';
 
 // Fenêtre de trade façon jeu : 2 joueurs, des cases « + », des cartes de pets colorées par mutation.
 const MAX_CASES = 8;
@@ -54,7 +54,8 @@ export default function Trade() {
   const tb = useMemo(() => total(etat.b), [etat.b]);
   const v = verdict(ta.v, tb.v);
   const pct = ta.v > 0 ? `${Math.round(Math.abs(tb.v - ta.v) / ta.v * 100)}%` : '∞';
-  const accu = accumulation(etat.a, etat.b);
+  const lb = effetLeaderboard(etat.a, etat.b, v);
+  const accu = lb ? null : accumulation(etat.a, etat.b);
 
   const ligneEditee = edition?.id ? etat[edition.cote].find(l => l.id === edition.id) : null;
   const enregistrer = (l: Ligne) => {
@@ -83,10 +84,11 @@ export default function Trade() {
           </div>
 
           <div className={`fenetre-verdict ${v || ''}`}>
-            <div className="gros-bouton">{v === 'gagne' ? t('trade.win') : v === 'perd' ? t('trade.lose') : v === 'juste' ? t('trade.fair') : t('trade.selecting')}</div>
+            <div className="gros-bouton">{v === 'gagne' ? t('trade.win') : v === 'perd' ? t('trade.lose') : v === 'juste' ? t('trade.fair') : t('trade.selecting')}{lb && <span className="sous-bouton">{t(lb === 'moins' ? 'trade.lbCourtMoins' : 'trade.lbCourtMieux')}</span>}</div>
             <div className="verdict-texte">
               {v === 'gagne' ? t('trade.winTxt', { p: pct }) : v === 'perd' ? t('trade.loseTxt', { p: pct }) : v === 'juste' ? t('trade.fairTxt', { p: pct }) : t('trade.lead')}
               {ta.manque + tb.manque > 0 && <div style={{ color: '#ffb4b6' }}>{t('trade.missing', { n: ta.manque + tb.manque })}</div>}
+              {lb && <div className={`note-lb ${lb}`}>🏆 {t(lb === 'moins' ? 'trade.lbMoins' : 'trade.lbMieux', { a: formater(parPet(etat.a)), b: formater(parPet(etat.b)) })}</div>}
               {accu && <div style={{ color: '#ffe14d' }}>⚠️ {t('trade.accumulation', { cote: accu === 'a' ? `@${t('trade.you')}` : `@${t('trade.them')}` })}</div>}
             </div>
             <button className="btn petit" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopie(true); setTimeout(() => setCopie(false), 2000); } catch { } }}>{copie ? t('trade.copied') : t('trade.share')}</button>
@@ -98,7 +100,6 @@ export default function Trade() {
           <p style={{ marginTop: 12 }}>{t('trade.formulaTxt')}</p>
           <p className="sous"><strong>{t('trade.rulesMut')} :</strong> {JEU.mutations.map(m => `${m.nom} x${m.multiplicateur}`).join(' · ')}</p>
           <p className="sous"><strong>{t('trade.traits')} :</strong> {t('trade.rulesTraits')}</p>
-          <p className="sous">{t('trade.mutMarket')}</p>
           <p className="sous" style={{ marginBottom: 6 }}><strong>{t('trade.serialTable')} :</strong></p>
           <table className="tableau" style={{ maxWidth: 460 }}><tbody>
             {JEU.regles.serie.paliers.map((p, k, all) => (
