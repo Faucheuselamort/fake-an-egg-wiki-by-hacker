@@ -350,3 +350,4 @@ code { color: var(--jaune); background: #0c1f0e; }
 .carte-pet.mut-hacked::after { background: repeating-linear-gradient(0deg, rgba(57,255,106,.28) 0 2px, transparent 2px 5px), linear-gradient(rgba(57,255,106,.25), rgba(0,80,20,.35)); }
 .carte-pet.mut-hacked .cp-image { filter: saturate(.6) sepia(.4) hue-rotate(60deg) brightness(1.05); }
 .vignette-pet { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: center top; border-radius: 6px; border: 2px solid #000; }
+.valeur-pet { font: 700 .85rem var(--titre); color: var(--jaune); }

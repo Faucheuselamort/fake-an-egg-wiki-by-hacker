@@ -2,8 +2,10 @@
 import { useMemo, useState } from 'react';
 import { useT, useLangue } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
+import { formater } from '@/lib/valeur';
 
-type Pet = { nom: string; prix?: number; timer?: number };
+type Pet = { nom: string; prix?: number; timer?: number; valeur?: number };
+const parSec = (v?: number) => (v != null ? `${formater(v)}/s` : null);
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const imagePet = (n: string) => `${BASE}/pets/${n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
 const Vignette = ({ nom }: { nom: string }) => <img className="vignette-pet" src={imagePet(nom)} alt="" loading="lazy" />;
@@ -96,7 +98,7 @@ export default function Wiki() {
                       <div key={p.nom} className="tuile-pet">
                         <Vignette nom={p.nom} />
                         <strong>{p.nom}</strong>
-                        {(p.prix != null || p.timer != null) && <span className="sous">{[prix(p.prix), p.timer ? `${p.timer}s` : null].filter(Boolean).join(' · ')}</span>}
+                        {p.valeur != null && <span className="valeur-pet">{parSec(p.valeur)}</span>}
                       </div>
                     ))}
                   </div>
@@ -203,7 +205,7 @@ function MeteosPets({ fr }: { fr: boolean }) {
           </div>
           {m.pets?.length ? (
             <div className="grille-pets quatre">
-              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><Vignette nom={p.nom} /><strong>{p.nom}</strong><Rarete r={p.rarete} /></div>)}
+              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><Vignette nom={p.nom} /><strong>{p.nom}</strong><Rarete r={p.rarete} />{'valeur' in p && <span className="valeur-pet">{parSec((p as { valeur?: number }).valeur)}</span>}</div>)}
             </div>
           ) : <p className="vide" style={{ margin: 0 }}>{t('wiki.petsUnknown')}</p>}
         </div>

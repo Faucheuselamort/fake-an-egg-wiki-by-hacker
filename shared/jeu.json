@@ -23,19 +23,23 @@
       "pets": [
         {
           "nom": "Cuttlefish",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Turtle",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Seal",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Plesiosaur",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -48,19 +52,23 @@
       "pets": [
         {
           "nom": "Jackal",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Bat",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Imp",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Dullahan",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -80,19 +88,23 @@
       "pets": [
         {
           "nom": "Badger",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Fossa",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Shoebill",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Honey Badger",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -105,19 +117,23 @@
       "pets": [
         {
           "nom": "Pterodactyl",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Pteranodon",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Azhdarchid",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Quetzalcoatlus",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -130,19 +146,23 @@
       "pets": [
         {
           "nom": "Emu",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Cattle Dog",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Great Dane",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Dingo",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -155,19 +175,23 @@
       "pets": [
         {
           "nom": "Duck",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Albatross",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Archaeopteryx",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Microraptor",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -180,19 +204,23 @@
       "pets": [
         {
           "nom": "Moth",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Aardvark",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Anteater",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Binturong",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -205,19 +233,23 @@
       "pets": [
         {
           "nom": "Isopod",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Fangtooth",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Goblin Shark",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Anglerfish",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     },
@@ -232,19 +264,23 @@
       "pets": [
         {
           "nom": "Quokka",
-          "rarete": "Rare"
+          "rarete": "Rare",
+          "valeur": 490
         },
         {
           "nom": "Tanuki",
-          "rarete": "Epic"
+          "rarete": "Epic",
+          "valeur": 2300
         },
         {
           "nom": "Yi Qi",
-          "rarete": "Legendary"
+          "rarete": "Legendary",
+          "valeur": 11800
         },
         {
           "nom": "Jackalope",
-          "rarete": "Mythic"
+          "rarete": "Mythic",
+          "valeur": 57500
         }
       ]
     }
@@ -331,29 +367,37 @@
         {
           "nom": "Bunny",
           "prix": 30,
-          "timer": 60
+          "timer": 60,
+          "valeur": 3
         },
         {
           "nom": "Cat",
-          "prix": 47
+          "prix": 47,
+          "valeur": 4
         },
         {
-          "nom": "Chicken"
+          "nom": "Chicken",
+          "valeur": 5
         },
         {
-          "nom": "Dog"
+          "nom": "Dog",
+          "valeur": 6
         },
         {
-          "nom": "Hamster"
+          "nom": "Hamster",
+          "valeur": 7
         },
         {
-          "nom": "Frog"
+          "nom": "Frog",
+          "valeur": 9
         },
         {
-          "nom": "Goldfish"
+          "nom": "Goldfish",
+          "valeur": 11
         },
         {
-          "nom": "Cow"
+          "nom": "Cow",
+          "valeur": 13
         }
       ]
     },
@@ -362,28 +406,36 @@
       "bat": "Candy",
       "pets": [
         {
-          "nom": "Goat"
+          "nom": "Goat",
+          "valeur": 16
         },
         {
-          "nom": "Horse"
+          "nom": "Horse",
+          "valeur": 19
         },
         {
-          "nom": "Koala"
+          "nom": "Koala",
+          "valeur": 27
         },
         {
-          "nom": "Llama"
+          "nom": "Llama",
+          "valeur": 33
         },
         {
-          "nom": "Kangaroo"
+          "nom": "Kangaroo",
+          "valeur": 39
         },
         {
-          "nom": "Zebra"
+          "nom": "Zebra",
+          "valeur": 55
         },
         {
-          "nom": "Parrot"
+          "nom": "Parrot",
+          "valeur": 67
         },
         {
-          "nom": "Giraffe"
+          "nom": "Giraffe",
+          "valeur": 80
         }
       ]
     },
@@ -392,30 +444,38 @@
       "bat": "Tralalero",
       "pets": [
         {
-          "nom": "Hyena"
+          "nom": "Hyena",
+          "valeur": 100
         },
         {
-          "nom": "Capybara"
+          "nom": "Capybara",
+          "valeur": 120
         },
         {
           "nom": "Wolf",
           "prix": 15000,
-          "timer": 45
+          "timer": 45,
+          "valeur": 170
         },
         {
-          "nom": "Bull"
+          "nom": "Bull",
+          "valeur": 200
         },
         {
-          "nom": "Gorilla"
+          "nom": "Gorilla",
+          "valeur": 240
         },
         {
-          "nom": "Lion"
+          "nom": "Lion",
+          "valeur": 340
         },
         {
-          "nom": "Elephant"
+          "nom": "Elephant",
+          "valeur": 410
         },
         {
-          "nom": "Shark"
+          "nom": "Shark",
+          "valeur": 490
         }
       ]
     },
@@ -424,28 +484,36 @@
       "bat": "Soccer",
       "pets": [
         {
-          "nom": "Bear"
+          "nom": "Bear",
+          "valeur": 600
         },
         {
-          "nom": "Tiger"
+          "nom": "Tiger",
+          "valeur": 710
         },
         {
-          "nom": "Gargoyle"
+          "nom": "Gargoyle",
+          "valeur": 850
         },
         {
-          "nom": "Crocodile"
+          "nom": "Crocodile",
+          "valeur": 1000
         },
         {
-          "nom": "Whale"
+          "nom": "Whale",
+          "valeur": 1200
         },
         {
-          "nom": "Mammoth"
+          "nom": "Mammoth",
+          "valeur": 1500
         },
         {
-          "nom": "Sabertooth"
+          "nom": "Sabertooth",
+          "valeur": 2100
         },
         {
-          "nom": "Velociraptor"
+          "nom": "Velociraptor",
+          "valeur": 2300
         }
       ]
     },
@@ -454,30 +522,38 @@
       "bat": "Keyboard",
       "pets": [
         {
-          "nom": "Stegosaurus"
+          "nom": "Stegosaurus",
+          "valeur": 2600
         },
         {
-          "nom": "Kitsune"
+          "nom": "Kitsune",
+          "valeur": 3100
         },
         {
-          "nom": "Swordfish"
+          "nom": "Swordfish",
+          "valeur": 3700
         },
         {
-          "nom": "Triceratops"
+          "nom": "Triceratops",
+          "valeur": 4400
         },
         {
-          "nom": "Megalodon"
+          "nom": "Megalodon",
+          "valeur": 6300
         },
         {
-          "nom": "TRex"
+          "nom": "TRex",
+          "valeur": 9100
         },
         {
           "nom": "Spinosaurus",
           "prix": 8700000,
-          "timer": 40
+          "timer": 40,
+          "valeur": 10500
         },
         {
-          "nom": "Mosasaurus"
+          "nom": "Mosasaurus",
+          "valeur": 11800
         }
       ]
     },
@@ -486,28 +562,36 @@
       "bat": "Backrooms",
       "pets": [
         {
-          "nom": "Unicorn"
+          "nom": "Unicorn",
+          "valeur": 13000
         },
         {
-          "nom": "Griffin"
+          "nom": "Griffin",
+          "valeur": 19000
         },
         {
-          "nom": "Cerberus"
+          "nom": "Cerberus",
+          "valeur": 27000
         },
         {
-          "nom": "Hydra"
+          "nom": "Hydra",
+          "valeur": 39000
         },
         {
-          "nom": "Pegasus"
+          "nom": "Pegasus",
+          "valeur": 46000
         },
         {
-          "nom": "Wyvern"
+          "nom": "Wyvern",
+          "valeur": 52000
         },
         {
-          "nom": "Crab"
+          "nom": "Crab",
+          "valeur": 55000
         },
         {
-          "nom": "Lizard"
+          "nom": "Lizard",
+          "valeur": 57500
         }
       ]
     },
@@ -516,28 +600,36 @@
       "bat": "Lucky Block",
       "pets": [
         {
-          "nom": "Mothman"
+          "nom": "Mothman",
+          "valeur": 60000
         },
         {
-          "nom": "Chupacabra"
+          "nom": "Chupacabra",
+          "valeur": 72000
         },
         {
-          "nom": "Chimera"
+          "nom": "Chimera",
+          "valeur": 86000
         },
         {
-          "nom": "Minotaur"
+          "nom": "Minotaur",
+          "valeur": 100000
         },
         {
-          "nom": "Manticore"
+          "nom": "Manticore",
+          "valeur": 120000
         },
         {
-          "nom": "Fenrir"
+          "nom": "Fenrir",
+          "valeur": 150000
         },
         {
-          "nom": "Stymphalian"
+          "nom": "Stymphalian",
+          "valeur": 165000
         },
         {
-          "nom": "Kookaburra"
+          "nom": "Kookaburra",
+          "valeur": 180000
         }
       ]
     },
@@ -546,28 +638,36 @@
       "bat": "Verity",
       "pets": [
         {
-          "nom": "Raiju"
+          "nom": "Raiju",
+          "valeur": 180000
         },
         {
-          "nom": "Qilin"
+          "nom": "Qilin",
+          "valeur": 210000
         },
         {
-          "nom": "Garuda"
+          "nom": "Garuda",
+          "valeur": 260000
         },
         {
-          "nom": "Thunderbird"
+          "nom": "Thunderbird",
+          "valeur": 310000
         },
         {
-          "nom": "Simurgh"
+          "nom": "Simurgh",
+          "valeur": 370000
         },
         {
-          "nom": "Phoenix"
+          "nom": "Phoenix",
+          "valeur": 450000
         },
         {
-          "nom": "Akita"
+          "nom": "Akita",
+          "valeur": 470000
         },
         {
-          "nom": "Dragonfly"
+          "nom": "Dragonfly",
+          "valeur": 510000
         }
       ]
     },
@@ -576,28 +676,36 @@
       "bat": "Angel",
       "pets": [
         {
-          "nom": "Lindworm"
+          "nom": "Lindworm",
+          "valeur": 530000
         },
         {
-          "nom": "Roc"
+          "nom": "Roc",
+          "valeur": 640000
         },
         {
-          "nom": "Sphinx"
+          "nom": "Sphinx",
+          "valeur": 770000
         },
         {
-          "nom": "Gallimimus"
+          "nom": "Gallimimus",
+          "valeur": 860000
         },
         {
-          "nom": "Kraken"
+          "nom": "Kraken",
+          "valeur": 920000
         },
         {
-          "nom": "Octopus"
+          "nom": "Octopus",
+          "valeur": 950000
         },
         {
-          "nom": "Leviathan"
+          "nom": "Leviathan",
+          "valeur": 1100000
         },
         {
-          "nom": "Dragon"
+          "nom": "Dragon",
+          "valeur": 1300000
         }
       ]
     },
@@ -606,28 +714,36 @@
       "bat": "Cosmic",
       "pets": [
         {
-          "nom": "Secretary"
+          "nom": "Secretary",
+          "valeur": 1400000
         },
         {
-          "nom": "Bunyip"
+          "nom": "Bunyip",
+          "valeur": 1600000
         },
         {
-          "nom": "Kappa"
+          "nom": "Kappa",
+          "valeur": 1900000
         },
         {
-          "nom": "Mantis Shrimp"
+          "nom": "Mantis Shrimp",
+          "valeur": 2200000
         },
         {
-          "nom": "Nautilus"
+          "nom": "Nautilus",
+          "valeur": 2500000
         },
         {
-          "nom": "Sea Turtle"
+          "nom": "Sea Turtle",
+          "valeur": 2600000
         },
         {
-          "nom": "Caladrius"
+          "nom": "Caladrius",
+          "valeur": 2800000
         },
         {
-          "nom": "Peafowl"
+          "nom": "Peafowl",
+          "valeur": 2900000
         }
       ]
     },
@@ -636,28 +752,36 @@
       "bat": "Hacker",
       "pets": [
         {
-          "nom": "Amphiptere"
+          "nom": "Amphiptere",
+          "valeur": 4500000
         },
         {
-          "nom": "Axolotl"
+          "nom": "Axolotl",
+          "valeur": 6000000
         },
         {
-          "nom": "Blobfish"
+          "nom": "Blobfish",
+          "valeur": 6000000
         },
         {
-          "nom": "Caterpillar"
+          "nom": "Caterpillar",
+          "valeur": 6000000
         },
         {
-          "nom": "Inferno Lion"
+          "nom": "Inferno Lion",
+          "valeur": 6000000
         },
         {
-          "nom": "Red Panda"
+          "nom": "Red Panda",
+          "valeur": 6000000
         },
         {
-          "nom": "Shadow Panther"
+          "nom": "Shadow Panther",
+          "valeur": 6000000
         },
         {
-          "nom": "Thunder Roc"
+          "nom": "Thunder Roc",
+          "valeur": 6000000
         }
       ]
     },
@@ -666,28 +790,36 @@
       "bat": null,
       "pets": [
         {
-          "nom": "Centipede"
+          "nom": "Centipede",
+          "valeur": 10000000
         },
         {
-          "nom": "Echo Wraith"
+          "nom": "Echo Wraith",
+          "valeur": 10000000
         },
         {
-          "nom": "Green Dragon"
+          "nom": "Green Dragon",
+          "valeur": 10000000
         },
         {
-          "nom": "Neon Specter"
+          "nom": "Neon Specter",
+          "valeur": 10000000
         },
         {
-          "nom": "Plasma Eel"
+          "nom": "Plasma Eel",
+          "valeur": 10000000
         },
         {
-          "nom": "Praying Mantis"
+          "nom": "Praying Mantis",
+          "valeur": 10000000
         },
         {
-          "nom": "Prism Beetle"
+          "nom": "Prism Beetle",
+          "valeur": 10000000
         },
         {
-          "nom": "Rift Hound"
+          "nom": "Rift Hound",
+          "valeur": 10000000
         }
       ]
     },
@@ -696,28 +828,36 @@
       "bat": null,
       "pets": [
         {
-          "nom": "Moss Golem"
+          "nom": "Moss Golem",
+          "valeur": 16000000
         },
         {
-          "nom": "Quarry Golem"
+          "nom": "Quarry Golem",
+          "valeur": 18000000
         },
         {
-          "nom": "Geo Tortoise"
+          "nom": "Geo Tortoise",
+          "valeur": 20000000
         },
         {
-          "nom": "Vine Ent"
+          "nom": "Vine Ent",
+          "valeur": 22000000
         },
         {
-          "nom": "Sand Sphinx"
+          "nom": "Sand Sphinx",
+          "valeur": 24000000
         },
         {
-          "nom": "Onyx Golem"
+          "nom": "Onyx Golem",
+          "valeur": 26000000
         },
         {
-          "nom": "Bloom Mantis"
+          "nom": "Bloom Mantis",
+          "valeur": 28000000
         },
         {
-          "nom": "Guardian"
+          "nom": "Guardian",
+          "valeur": 30000000
         }
       ]
     },
@@ -726,28 +866,36 @@
       "bat": null,
       "pets": [
         {
-          "nom": "Toxic Hydra"
+          "nom": "Toxic Hydra",
+          "valeur": 50000000
         },
         {
-          "nom": "Glacier Wyrm"
+          "nom": "Glacier Wyrm",
+          "valeur": 55000000
         },
         {
-          "nom": "Colossus"
+          "nom": "Colossus",
+          "valeur": 60000000
         },
         {
-          "nom": "Solar Phoenix"
+          "nom": "Solar Phoenix",
+          "valeur": 65000000
         },
         {
-          "nom": "Storm Serpent"
+          "nom": "Storm Serpent",
+          "valeur": 70000000
         },
         {
-          "nom": "Titan Scorpion"
+          "nom": "Titan Scorpion",
+          "valeur": 80000000
         },
         {
-          "nom": "Celestial Stag"
+          "nom": "Celestial Stag",
+          "valeur": 90000000
         },
         {
-          "nom": "Behemoth"
+          "nom": "Behemoth",
+          "valeur": 100000000
         }
       ]
     }
@@ -1122,5 +1270,6 @@
       "nbPetsMin": 3
     },
     "_mutationsMarche": "Pour donner aux mutations une valeur de marché différente du multiplicateur du jeu, ajoute \"marche\": 9 (par exemple) à une mutation dans la liste mutations. Sans ça, le multiplicateur du jeu est utilisé."
-  }
+  },
+  "_valeurs": "« valeur » = revenu de base du pet en $/s, relevé dans l'Index du jeu le 1er décembre 2026 (pet Normal, sans trait). « prix » / « timer » = infos de l'œuf."
 }
