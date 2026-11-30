@@ -1,0 +1,111 @@
+'use client';
+// Site en anglais par défaut, traduit en français (bouton EN/FR, choix mémorisé).
+import { createContext, useContext, useEffect, useState } from 'react';
+
+export type Langue = 'en' | 'fr';
+
+const TEXTES = {
+  en: {
+    'nav.stock': 'Stock & Weather', 'nav.wiki': 'Wiki', 'nav.eggs': 'Eggs', 'nav.weather': 'Weather', 'nav.guide': 'Guide',
+    'nav.dashboard': 'Dashboard', 'nav.staff': 'Staff login', 'nav.logout': 'Log out',
+    'home.tag': 'Unofficial wiki · Roblox',
+    'home.title1': 'Fake an Egg', 'home.title2': 'Wiki',
+    'home.lead': 'Eggs, weather multipliers, tips and the live shop stock & weather. Everything you need to climb the Top Earners board.',
+    'home.ctaStock': 'Live stock & weather', 'home.ctaWiki': 'Open the wiki', 'home.ctaDiscord': 'Join the Discord', 'home.ctaPlay': 'Play on Roblox',
+    'home.explore': 'Explore the wiki',
+    'home.cardEggs': 'Eggs', 'home.cardEggsTxt': 'Every known egg with rarity, price and hatch timer.',
+    'home.cardWeather': 'Weather', 'home.cardWeatherTxt': 'All 9 special weathers, their trait and multiplier.',
+    'home.cardGuide': 'Beginner guide', 'home.cardGuideTxt': 'How the game works: pen, disguise, rebirth, fusing.',
+    'home.cardStock': 'Live stock', 'home.cardStockTxt': 'Egg shop, gear shop and current weather, updated in real time.',
+    'home.basics': 'The basics',
+    'home.b1t': 'Hatch & earn', 'home.b1': 'Buy eggs, hatch them and place your pets in your pen: they earn money every second, even while you are offline.',
+    'home.b2t': 'Fake an egg', 'home.b2': 'Disguise yourself as an egg to sneak into other players\' bases and steal their pets. Use a Scanner to spot fakers.',
+    'home.b3t': 'Ride the weather', 'home.b3': 'Special weathers give a trait to eggs. Eggs with the matching trait earn up to x7 more.',
+    'home.b4t': 'Rebirth & fuse', 'home.b4': 'Rebirth to unlock more, and use the Fuse Machine to merge duplicate pets and roll a mutation.',
+    'live.badge': 'Live', 'live.loading': 'Loading…', 'live.calm': 'No special weather', 'live.calmSub': 'Keep an eye here, it changes fast.',
+    'live.trait': 'Trait', 'live.eggShop': 'Egg shop', 'live.gearShop': 'Gear shop', 'live.unknown': 'Stock not known yet.',
+    'live.updated': 'Updated', 'live.adminEgg': 'Admin egg counter', 'live.hatches': 'hatches',
+    'live.ago.s': '{n}s ago', 'live.ago.m': '{n} min ago', 'live.ago.h': '{n}h ago', 'live.left': '{n} min left', 'live.endingSoon': 'ending soon',
+    'stock.title': 'Live stock & weather', 'stock.lead': 'This page refreshes by itself every 10 seconds.',
+    'stock.multi': 'Weather multipliers', 'stock.multiLead': 'During a weather, eggs with the matching trait earn more.',
+    'th.weather': 'Weather', 'th.trait': 'Trait', 'th.bonus': 'Bonus', 'th.egg': 'Egg', 'th.rarity': 'Rarity', 'th.price': 'Price', 'th.timer': 'Timer', 'th.note': 'Note',
+    'wiki.title': 'Fake an Egg Wiki',
+    'wiki.lead': '{jeu} is a Roblox game by {studio}: hatch eggs, let your pets earn money in your pen, and disguise yourself as an egg to steal other players\' pets.',
+    'wiki.play': 'Play on Roblox →', 'wiki.eggs': 'Eggs', 'wiki.weather': 'Weather', 'wiki.tips': 'Tips',
+    'wiki.rarities': 'Known rarities: {r}. The Index has 83 species.', 'wiki.weatherNote': 'Weathers happen on their own or can be bought at the Weather Machine.',
+    'wiki.help': 'Missing info? Tell us on the Discord and we will add it.',
+    'foot.disclaimer': 'Fan-made wiki, not affiliated with Slime Time Studios or Roblox.',
+  },
+  fr: {
+    'nav.stock': 'Stock & météo', 'nav.wiki': 'Wiki', 'nav.eggs': 'Œufs', 'nav.weather': 'Météo', 'nav.guide': 'Guide',
+    'nav.dashboard': 'Dashboard', 'nav.staff': 'Connexion staff', 'nav.logout': 'Déconnexion',
+    'home.tag': 'Wiki non officiel · Roblox',
+    'home.title1': 'Fake an Egg', 'home.title2': 'Wiki',
+    'home.lead': 'Œufs, multiplicateurs des météos, astuces, et le stock des shops et la météo en direct. Tout pour grimper dans le classement Top Earners.',
+    'home.ctaStock': 'Stock & météo en direct', 'home.ctaWiki': 'Ouvrir le wiki', 'home.ctaDiscord': 'Rejoindre le Discord', 'home.ctaPlay': 'Jouer sur Roblox',
+    'home.explore': 'Explorer le wiki',
+    'home.cardEggs': 'Œufs', 'home.cardEggsTxt': 'Tous les œufs connus avec rareté, prix et temps d\'éclosion.',
+    'home.cardWeather': 'Météo', 'home.cardWeatherTxt': 'Les 9 météos spéciales, leur trait et leur multiplicateur.',
+    'home.cardGuide': 'Guide débutant', 'home.cardGuideTxt': 'Comment marche le jeu : enclos, déguisement, renaissance, fusion.',
+    'home.cardStock': 'Stock en direct', 'home.cardStockTxt': 'Shop d\'œufs, shop de gear et météo actuelle, en temps réel.',
+    'home.basics': 'Les bases',
+    'home.b1t': 'Éclore et gagner', 'home.b1': 'Achète des œufs, fais-les éclore et place tes pets dans ton enclos : ils rapportent de l\'argent chaque seconde, même déconnecté.',
+    'home.b2t': 'Se faire passer pour un œuf', 'home.b2': 'Déguise-toi en œuf pour entrer chez les autres et voler leurs pets. Le Scanner sert à repérer les faux œufs.',
+    'home.b3t': 'Profiter de la météo', 'home.b3': 'Les météos spéciales donnent un trait aux œufs. Un œuf avec le bon trait rapporte jusqu\'à x7.',
+    'home.b4t': 'Renaissance et fusion', 'home.b4': 'Fais une renaissance pour débloquer plus, et utilise la Fuse Machine pour fusionner tes pets en double et tenter une mutation.',
+    'live.badge': 'En direct', 'live.loading': 'Chargement…', 'live.calm': 'Pas de météo spéciale', 'live.calmSub': 'Garde un œil ici, ça change vite.',
+    'live.trait': 'Trait', 'live.eggShop': 'Shop d\'œufs', 'live.gearShop': 'Shop de gear', 'live.unknown': 'Stock pas encore connu.',
+    'live.updated': 'Mis à jour', 'live.adminEgg': 'Compteur admin egg', 'live.hatches': 'hatch',
+    'live.ago.s': 'il y a {n} s', 'live.ago.m': 'il y a {n} min', 'live.ago.h': 'il y a {n} h', 'live.left': 'encore {n} min', 'live.endingSoon': 'bientôt terminée',
+    'stock.title': 'Stock & météo en direct', 'stock.lead': 'La page se met à jour toute seule toutes les 10 secondes.',
+    'stock.multi': 'Multiplicateurs des météos', 'stock.multiLead': 'Pendant une météo, les œufs avec le trait correspondant rapportent plus.',
+    'th.weather': 'Météo', 'th.trait': 'Trait', 'th.bonus': 'Bonus', 'th.egg': 'Œuf', 'th.rarity': 'Rareté', 'th.price': 'Prix', 'th.timer': 'Timer', 'th.note': 'Note',
+    'wiki.title': 'Wiki Fake an Egg',
+    'wiki.lead': '{jeu} est un jeu Roblox de {studio} : fais éclore des œufs, laisse tes pets rapporter de l\'argent dans ton enclos, et déguise-toi en œuf pour voler les pets des autres.',
+    'wiki.play': 'Jouer sur Roblox →', 'wiki.eggs': 'Œufs', 'wiki.weather': 'Météos', 'wiki.tips': 'Astuces',
+    'wiki.rarities': 'Raretés connues : {r}. L\'Index compte 83 espèces.', 'wiki.weatherNote': 'Les météos arrivent toutes seules ou s\'achètent à la Weather Machine.',
+    'wiki.help': 'Une info manque ? Dis-le sur le Discord et on l\'ajoute.',
+    'foot.disclaimer': 'Wiki de fans, non affilié à Slime Time Studios ni à Roblox.',
+  },
+} as const;
+
+export type Cle = keyof typeof TEXTES.en;
+
+const Ctx = createContext<{ langue: Langue; setLangue: (l: Langue) => void }>({ langue: 'en', setLangue: () => {} });
+
+export function LangueProvider({ children }: { children: React.ReactNode }) {
+  const [langue, setL] = useState<Langue>('en');
+  useEffect(() => {
+    let l: Langue | null = null;
+    try { l = localStorage.getItem('langue') as Langue | null; } catch { }
+    if (l === 'en' || l === 'fr') setL(l);
+  }, []);
+  useEffect(() => { document.documentElement.lang = langue; }, [langue]);
+  const setLangue = (l: Langue) => { setL(l); try { localStorage.setItem('langue', l); } catch { } };
+  return <Ctx.Provider value={{ langue, setLangue }}>{children}</Ctx.Provider>;
+}
+
+export function useLangue() { return useContext(Ctx); }
+
+export function useT() {
+  const { langue } = useContext(Ctx);
+  return (cle: Cle, vars: Record<string, string | number> = {}) =>
+    String(TEXTES[langue][cle] ?? TEXTES.en[cle]).replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
+}
+
+// Choisit le champ traduit d'une donnée du jeu (ex. nomFr / nom)
+export function useNomJeu() {
+  const { langue } = useContext(Ctx);
+  return <T extends Record<string, unknown>>(o: T, champ: string) => String((langue === 'fr' ? o[`${champ}Fr`] : o[`${champ}En`]) ?? o[champ] ?? '');
+}
+
+export function BoutonLangue() {
+  const { langue, setLangue } = useLangue();
+  return (
+    <div className="langue" role="group" aria-label="Language">
+      {(['en', 'fr'] as const).map(l => (
+        <button key={l} type="button" aria-pressed={langue === l} onClick={() => setLangue(l)}>{l.toUpperCase()}</button>
+      ))}
+    </div>
+  );
+}

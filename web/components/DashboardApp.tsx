@@ -10,6 +10,7 @@ import Formulaire, { BoutonAction, Ctx } from './Formulaire';
 import PublierTickets from './PublierTickets';
 import SaisieFae from './SaisieFae';
 import EnvoyerMessage from './EnvoyerMessage';
+import CommandesBot from './CommandesBot';
 
 type BotGuild = { guild_id: string; nom: string; icone: string | null; membres: number; salons: Ctx['salons']; categories: Ctx['categories']; roles: Ctx['roles'] };
 type Conf = Record<string, Record<string, unknown>>;
@@ -92,12 +93,14 @@ export default function DashboardApp() {
     { href: `${base}&v=accueil`, label: 'Vue d\'ensemble', emoji: '🏠', groupe: '', id: 'accueil' },
     { href: `${base}&v=sanctions`, label: 'Sanctions', emoji: '📋', groupe: '', id: 'sanctions' },
     { href: `${base}&v=messages`, label: 'Envoyer un message', emoji: '✉️', groupe: '', id: 'messages' },
+    { href: `${base}&v=commandes`, label: 'Commandes du bot', emoji: '⌨️', groupe: '', id: 'commandes' },
     ...MODULES.map(m => ({ href: `${base}&v=${m.id}`, label: m.nom, emoji: m.emoji, groupe: m.groupe, id: m.id, actif: m.id === 'general' || !conf ? undefined : estActif(m.id, conf[m.id]) })),
   ];
 
   let contenu: React.ReactNode = <p className="vide">Chargement…</p>;
   const mod = trouverModule(vue);
   if (vue === 'sanctions') contenu = <Sanctions g={g} />;
+  else if (vue === 'commandes') contenu = <><CommandesBot /><p style={{ marginTop: 16 }}><Link className="btn" href="/invite/">Ajouter le bot sur un autre serveur</Link></p></>;
   else if (vue === 'messages') contenu = <><Titre emoji="✉️" titre="Envoyer un message" sous="Annonces, règlement, embeds : le bot le publie pour toi." /><EnvoyerMessage ctx={ctx} /></>;
   else if (mod && conf) {
     let extra: React.ReactNode = null;

@@ -1,30 +1,35 @@
+'use client';
 import Link from 'next/link';
 import EtatLive from '@/components/EtatLive';
+import { useT, type Cle } from '@/lib/i18n';
 import CONFIG from '../site.config.json';
+import JEU from '../../shared/jeu.json';
 
-const FONCTIONS = [
-  { icone: '🥚', titre: 'Notifs Fake an Egg', texte: 'Ping à chaque refresh des shops, à chaque météo spéciale (un rôle par météo) et pour l\'admin egg à 5 000 et 10 000 hatch.' },
-  { icone: '🛡️', titre: 'Modération', texte: 'Ban, mute, warn, clear, lock… avec l\'historique de chaque membre et un mute automatique après X avertissements.' },
-  { icone: '🤖', titre: 'Automod', texte: 'Anti-spam, anti-liens, anti-invitations, anti-mentions et mots interdits, même écrits « 1d10t ».' },
-  { icone: '📜', titre: 'Logs', texte: 'Messages supprimés ou modifiés, arrivées, départs, rôles, vocal et sanctions dans un salon dédié.' },
-  { icone: '👋', titre: 'Accueil & rôles', texte: 'Bienvenue, départ, MP, autorôles, vérification par bouton et panneaux de rôles à boutons.' },
-  { icone: '🏆', titre: 'Niveaux', texte: 'XP en discutant, /rang, classement et rôles donnés automatiquement aux paliers.' },
-  { icone: '💰', titre: 'Économie', texte: '/daily, /travail, /payer et une boutique de rôles réglable depuis le dashboard.' },
-  { icone: '🎫', titre: 'Tickets & events', texte: 'Tickets avec transcription, giveaways, sondages, rappels et commandes personnalisées.' },
+const CARTES: { href: string; icone: string; titre: Cle; texte: Cle }[] = [
+  { href: '/wiki/#eggs', icone: '🥚', titre: 'home.cardEggs', texte: 'home.cardEggsTxt' },
+  { href: '/wiki/#weather', icone: '🌪️', titre: 'home.cardWeather', texte: 'home.cardWeatherTxt' },
+  { href: '/#guide', icone: '📘', titre: 'home.cardGuide', texte: 'home.cardGuideTxt' },
+  { href: '/stock/', icone: '📡', titre: 'home.cardStock', texte: 'home.cardStockTxt' },
 ];
+const BASES: [Cle, Cle][] = [['home.b1t', 'home.b1'], ['home.b2t', 'home.b2'], ['home.b3t', 'home.b3'], ['home.b4t', 'home.b4']];
 
 export default function Accueil() {
+  const t = useT();
   return (
     <>
       <section className="conteneur hero">
         <div>
-          <div className="etiquette">Communauté française · Roblox</div>
-          <h1>Ne rate plus jamais <em>une météo</em> ni un œuf rare.</h1>
-          <p className="chapo">Stock des shops et météo de Fake an Egg en direct, un wiki en français, et un bot Discord qui fait tout pour ton serveur, réglable depuis un dashboard.</p>
+          <div className="etiquette">{t('home.tag')}</div>
+          <h1 className="titre-hacker">
+            <span className="glitch" data-texte={t('home.title1')}>{t('home.title1')}</span><br />
+            <span className="vert">{t('home.title2')}</span>
+          </h1>
+          <p className="terminal-ligne"><b>$</b> ./wiki --eggs {JEU.oeufs.length} --weathers {JEU.meteos.length} --max-bonus x{Math.max(...JEU.meteos.map(m => m.multiplicateur))}</p>
+          <p className="chapo">{t('home.lead')}</p>
           <div className="actions">
-            {CONFIG.inviteServeur ? <a className="btn principal" href={CONFIG.inviteServeur}>Rejoindre le Discord</a> : null}
-            <Link className={`btn ${CONFIG.inviteServeur ? '' : 'principal'}`} href="/stock">Voir le stock en direct</Link>
-            <Link className="btn" href="/invite/">Ajouter le bot</Link>
+            <Link className="btn principal" href="/wiki/">{t('home.ctaWiki')}</Link>
+            <Link className="btn" href="/stock/">{t('home.ctaStock')}</Link>
+            {CONFIG.inviteServeur ? <a className="btn" href={CONFIG.inviteServeur}>{t('home.ctaDiscord')}</a> : <a className="btn" href={JEU.jeu.lienRoblox}>{t('home.ctaPlay')}</a>}
           </div>
         </div>
         <EtatLive compact />
@@ -32,20 +37,31 @@ export default function Accueil() {
 
       <section className="section">
         <div className="conteneur">
-          <h2>Un seul bot pour tout le serveur</h2>
-          <p className="intro">Tout ce qu'on attend d'un bot comme DraftBot, plus les alertes Fake an Egg. Chaque module s'active et se règle en quelques clics depuis le dashboard.</p>
+          <h2>{t('home.explore')}</h2>
           <div className="grille g4">
-            {FONCTIONS.map(f => (
-              <div key={f.titre} className="carte fonction">
-                <div className="icone">{f.icone}</div>
-                <h3>{f.titre}</h3>
-                <p className="sous" style={{ margin: 0 }}>{f.texte}</p>
-              </div>
+            {CARTES.map((c, k) => (
+              <Link key={c.href} href={c.href} className="carte fonction">
+                <div className="numero">0{k + 1}</div>
+                <div className="icone">{c.icone}</div>
+                <h3>{t(c.titre)}</h3>
+                <p className="sous" style={{ margin: 0 }}>{t(c.texte)}</p>
+              </Link>
             ))}
           </div>
-          <div style={{ marginTop: 28, display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-            <Link className="btn principal" href="/dashboard">Ouvrir le dashboard</Link>
-            <Link className="btn" href="/commandes">Toutes les commandes</Link>
+        </div>
+      </section>
+
+      <section className="section ancre" id="guide">
+        <div className="conteneur">
+          <h2>{t('home.basics')}</h2>
+          <div className="grille deux">
+            {BASES.map(([titre, texte], k) => (
+              <div key={titre} className="carte">
+                <div className="numero">[{k + 1}/4]</div>
+                <h3>{t(titre)}</h3>
+                <p className="sous" style={{ margin: 0 }}>{t(texte)}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
