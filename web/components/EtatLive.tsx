@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import JEU from '../../shared/jeu.json';
 import { sb } from '@/lib/supa';
+import { useT, useLangue } from '@/lib/i18n';
 
 type Item = { nom: string; quantite: number | null };
 type Etat = {
@@ -11,19 +12,16 @@ type Etat = {
   admin_egg?: { hatch?: number; maj?: string };
 };
 
-function depuis(iso?: string) {
-  if (!iso) return '';
-  const s = Math.round((Date.now() - new Date(iso).getTime()) / 1000);
-  if (s < 60) return `il y a ${Math.max(s, 0)} s`;
-  if (s < 3600) return `il y a ${Math.floor(s / 60)} min`;
-  if (s < 86400) return `il y a ${Math.floor(s / 3600)} h`;
-  return `le ${new Date(iso).toLocaleDateString('fr-FR')}`;
-}
-function dans(iso?: string | null) {
-  if (!iso) return '';
-  const s = Math.round((new Date(iso).getTime() - Date.now()) / 1000);
-  if (s <= 0) return 'bientôt terminée';
-  return s < 60 ? `encore ${s} s` : `encore ${Math.ceil(s / 60)} min`;
+function useDepuis() {
+  const t = useT();
+  return (iso?: string) => {
+    if (!iso) return '';
+    const s = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+    if (s < 60) return t('live.ago.s', { n: s });
+    if (s < 3600) return t('live.ago.m', { n: Math.floor(s / 60) });
+    if (s < 86400) return t('live.ago.h', { n: Math.floor(s / 3600) });
+    return new Date(iso).toLocaleDateString();
+  };
 }
 
 export function useEtat() {
@@ -42,47 +40,56 @@ export function useEtat() {
 }
 
 export function Meteo({ etat }: { etat: Etat | null }) {
+  const t = useT();
+  const { langue } = useLangue();
+  const depuis = useDepuis();
   const nom = etat?.meteo?.nom;
   const info = JEU.meteos.find(m => m.nom === nom);
   const calme = !nom || nom === 'Clear';
+  let sous = t('live.calmSub');
+  if (!calme) {
+    const fin = etat?.meteo?.fin ? Math.round((new Date(etat.meteo.fin).getTime() - Date.now()) / 1000) : null;
+    sous = `${t('live.trait')} ${info?.trait || '?'} · ${fin === null ? depuis(etat?.meteo?.maj) : fin <= 0 ? t('live.endingSoon') : t('live.left', { n: Math.ceil(fin / 60) })}`;
+  }
   return (
     <div className="meteo-actu">
       <span className="grosse">{calme ? '☀️' : info?.emoji || '🌦️'}</span>
       <div>
-        <strong>{etat === null ? 'Chargement…' : calme ? 'Pas de météo spéciale' : info ? info.nomFr : nom}</strong>
-        <span className="sous" style={{ color: 'var(--doux)', fontSize: '.88rem' }}>
-          {calme ? 'Garde un œil ici, ça change vite.' : `Trait ${info?.trait || '?'} · ${dans(etat?.meteo?.fin) || depuis(etat?.meteo?.maj)}`}
-        </span>
+        <strong>{etat === null ? t('live.loading') : calme ? t('live.calm') : info ? (langue === 'fr' ? info.nomFr : info.nom) : nom}</strong>
+        <span style={{ color: 'var(--doux)', fontSize: '.88rem' }}>{sous}</span>
       </div>
       {!calme && info ? <span className="multi">x{info.multiplicateur}</span> : null}
     </div>
   );
 }
 
-export function Shop({ titre, data }: { titre: string; data?: { items?: Item[]; maj?: string; prochain?: string } }) {
+export function Shop({ titre, data }: { titre: string; data?: { items?: Item[]; maj?: string } }) {
+  const t = useT();
+  const depuis = useDepuis();
   return (
     <div>
       <h3>{titre}</h3>
       {data?.items?.length ? (
         <ul className="items">{data.items.map((it, k) => <li key={k}><span>{it.nom}</span><span>{it.quantite != null ? `×${it.quantite}` : ''}</span></li>)}</ul>
-      ) : <p className="vide">Stock pas encore connu.</p>}
-      {data?.maj && data?.items?.length ? <p className="maj">Mis à jour {depuis(data.maj)}</p> : null}
+      ) : <p className="vide">{t('live.unknown')}</p>}
+      {data?.maj && data?.items?.length ? <p className="maj">{t('live.updated')} {depuis(data.maj)}</p> : null}
     </div>
   );
 }
 
 export default function EtatLive({ compact = false }: { compact?: boolean }) {
   const etat = useEtat();
+  const t = useT();
   return (
     <div className="carte live">
-      <div className="etiquette"><span className="point-live" /> En direct</div>
+      <div className="etiquette"><span className="point-live" /> {t('live.badge')}</div>
       <Meteo etat={etat} />
       <div className="grille g2" style={{ gap: 18 }}>
-        <Shop titre="🥚 Shop d'œufs" data={etat?.shop_oeufs} />
-        {!compact && <Shop titre="🛠️ Shop de gear" data={etat?.shop_gear} />}
+        <Shop titre={`🥚 ${t('live.eggShop')}`} data={etat?.shop_oeufs} />
+        {!compact && <Shop titre={`🛠️ ${t('live.gearShop')}`} data={etat?.shop_gear} />}
       </div>
       {etat?.admin_egg?.hatch != null && (
-        <p className="maj" style={{ marginTop: 14 }}>👑 Compteur admin egg : <strong style={{ color: 'var(--texte)' }}>{etat.admin_egg.hatch.toLocaleString('fr-FR')}</strong> hatch</p>
+        <p className="maj" style={{ marginTop: 14 }}>👑 {t('live.adminEgg')} : <strong style={{ color: 'var(--texte)' }}>{etat.admin_egg.hatch.toLocaleString()}</strong> {t('live.hatches')}</p>
       )}
     </div>
   );
