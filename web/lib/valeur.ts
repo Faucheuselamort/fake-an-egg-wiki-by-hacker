@@ -50,9 +50,11 @@ export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | n
   if (prix == null) return { valeur: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
   const tr = sommeTraits(l.traits);
-  const extra = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;
+  const coefSerie = (JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1;
+  const extraBase = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;
+  const extra = extraBase * (p && !peutMuter(p) ? 1 : coefSerie);
   const q = Math.max(1, l.quantite || 1);
-  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extra)} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
+  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extraBase)}${extra !== extraBase ? ` ×${coefSerie}` : ''} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
   // Extinct avec n° de série ET traits : le prix dépend de l'acheteur
   const prixLibre = !!(p && aUneSerie(p) && extra && l.traits.length);
   return { valeur: (prix * mut * tr + extra) * q, prix, details: morceaux.join(' '), prixLibre };

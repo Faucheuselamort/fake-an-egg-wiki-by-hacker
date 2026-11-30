@@ -1194,32 +1194,38 @@
     {
       "nom": "Normal",
       "multiplicateur": 1,
-      "couleur": "#9aa59b"
+      "couleur": "#9aa59b",
+      "bonusSerie": 1
     },
     {
       "nom": "Gold",
       "multiplicateur": 2,
-      "couleur": "#F2C230"
+      "couleur": "#F2C230",
+      "bonusSerie": 1.5
     },
     {
       "nom": "Diamond",
       "multiplicateur": 3,
-      "couleur": "#7FE3F5"
+      "couleur": "#7FE3F5",
+      "bonusSerie": 2
     },
     {
       "nom": "Rainbow",
       "multiplicateur": 5,
-      "couleur": "rainbow"
+      "couleur": "rainbow",
+      "bonusSerie": 2.5
     },
     {
       "nom": "Inverted",
       "multiplicateur": 7,
-      "couleur": "#B04DFF"
+      "couleur": "#B04DFF",
+      "bonusSerie": 3
     },
     {
       "nom": "Hacked",
       "multiplicateur": 8.5,
-      "couleur": "#39FF6A"
+      "couleur": "#39FF6A",
+      "bonusSerie": 3.5
     }
   ],
   "regles": {
@@ -1263,7 +1269,8 @@
           "min": 100000000.0,
           "max": 300000000.0
         }
-      ]
+      ],
+      "_aideMutation": "Le bonus de série est multiplié par le « bonusSerie » de la mutation (Gold x1.5, Diamond x2… donnés par le propriétaire du site ; Rainbow, Inverted et Hacked suivent la même progression, à ajuster)."
     },
     "accumulation": {
       "_aide": "Avertit quand un côté compte beaucoup de petits pets face à un gros : les joueurs préfèrent 1 seul pet.",

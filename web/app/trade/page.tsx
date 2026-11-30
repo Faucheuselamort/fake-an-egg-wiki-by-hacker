@@ -105,7 +105,8 @@ export default function Trade() {
               <tr key={p.de}><td className="numero" style={{ fontSize: '.9rem' }}>{k === all.length - 1 ? t('trade.serialFrom', { de: p.de }) : t('trade.serialRange', { de: p.de, a: p.a })}</td><td style={{ color: 'var(--jaune)', fontWeight: 700 }}>+ {formater(p.max)} → {formater(p.min)}</td></tr>
             ))}
           </tbody></table>
-          <p className="sous" style={{ margin: '10px 0 0' }}>{t('trade.prixLibre')}</p>
+          <p className="sous" style={{ margin: '10px 0 0' }}>{t('trade.serialMut')} {JEU.mutations.map(m => `${m.nom} ×${(m as { bonusSerie?: number }).bonusSerie ?? 1}`).join(' · ')}</p>
+          <p className="sous" style={{ margin: '6px 0 0' }}>{t('trade.prixLibre')}</p>
         </details>
       </div>
 
@@ -239,7 +240,7 @@ function Editeur({ initiale, onFermer, onValider, onSupprimer }: { initiale: Lig
                 <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                   <span className="lbl-mini" style={{ margin: 0 }}>{t('trade.serial')}</span>
                   <input type="number" min={1} value={l.serie} onChange={e => maj({ serie: e.target.value })} placeholder="#" style={{ width: 110 }} />
-                  <span className="sous">{Number(l.serie) > 0 ? <strong style={{ color: 'var(--jaune)' }}>+ {formater(extraSerie(Number(l.serie)))}</strong> : t('trade.serialHelp')}</span>
+                  <span className="sous">{Number(l.serie) > 0 ? <strong style={{ color: 'var(--jaune)' }}>+ {formater(extraSerie(Number(l.serie)) * ((JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1))}</strong> : t('trade.serialHelp')}</span>
                 </div>
               )}
               <div className="modale-actions">
