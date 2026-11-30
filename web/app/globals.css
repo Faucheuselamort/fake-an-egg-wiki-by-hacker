@@ -351,3 +351,7 @@ code { color: var(--jaune); background: #0c1f0e; }
 .carte-pet.mut-hacked .cp-image { filter: saturate(.6) sepia(.4) hue-rotate(60deg) brightness(1.05); }
 .vignette-pet { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: center top; border-radius: 6px; border: 2px solid #000; }
 .valeur-pet { font: 700 .85rem var(--titre); color: var(--jaune); }
+.sous-bouton { display: block; font: 800 .8rem var(--titre); -webkit-text-stroke: 3px #000; paint-order: stroke fill; margin-top: 2px; }
+.note-lb { margin-top: 6px; padding: 8px 10px; border-radius: 8px; font-weight: 600; }
+.note-lb.moins { background: #2a1d08; color: #ffc46b; border: 1px solid #6b4a12; }
+.note-lb.mieux { background: #0b2412; color: #8dffb0; border: 1px solid #1f6b33; }

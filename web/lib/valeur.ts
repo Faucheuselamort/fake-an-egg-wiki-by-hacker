@@ -50,9 +50,11 @@ export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | n
   if (prix == null) return { valeur: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
   const tr = sommeTraits(l.traits);
-  const extra = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;
+  const coefSerie = (JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1;
+  const extraBase = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;
+  const extra = extraBase * (p && !peutMuter(p) ? 1 : coefSerie);
   const q = Math.max(1, l.quantite || 1);
-  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extra)} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
+  const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extraBase)}${extra !== extraBase ? ` ×${coefSerie}` : ''} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
   // Extinct avec n° de série ET traits : le prix dépend de l'acheteur
   const prixLibre = !!(p && aUneSerie(p) && extra && l.traits.length);
   return { valeur: (prix * mut * tr + extra) * q, prix, details: morceaux.join(' '), prixLibre };
@@ -92,4 +94,20 @@ export function verdict(donne: number, recoit: number): 'gagne' | 'juste' | 'per
   if (ecart > 0.1) return 'gagne';
   if (ecart < -0.1) return 'perd';
   return 'juste';
+}
+
+// Leaderboard : on ne peut équiper que 16 pets, donc ce qui compte c'est la valeur PAR pet.
+// Compare la valeur moyenne par pet de chaque côté (quantité comprise).
+export function parPet(ls: Ligne[]) {
+  let total = 0, n = 0;
+  for (const l of ls) { const v = valeurLigne(l).valeur; if (v == null) continue; total += v; n += Math.max(1, l.quantite || 1); }
+  return n ? total / n : 0;
+}
+// 'mieux' = le trade améliore ton leaderboard, 'moins' = il le fait baisser, null = rien à signaler
+export function effetLeaderboard(donne: Ligne[], recoit: Ligne[], v: 'gagne' | 'juste' | 'perd' | null): 'mieux' | 'moins' | null {
+  const a = parPet(donne), b = parPet(recoit);
+  if (!a || !b || !v) return null;
+  if (v !== 'perd' && b < a * 0.9) return 'moins';
+  if (v !== 'gagne' && b > a * 1.1) return 'mieux';
+  return null;
 }
