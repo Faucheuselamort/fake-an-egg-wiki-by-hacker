@@ -1,0 +1,43 @@
+{
+  "_note": "Données de Fake an Egg (Slime Time Studios). Complète ce fichier au fil des mises à jour du jeu : le site et le bot le relisent tous les deux.",
+  "jeu": {
+    "nom": "Fake an Egg",
+    "studio": "Slime Time Studios",
+    "lienRoblox": "https://www.roblox.com/games/97289366402005",
+    "sortie": "2026-10-04"
+  },
+  "meteos": [
+    { "nom": "Dance Party",   "nomFr": "Soirée disco",       "trait": "Disco",    "multiplicateur": 2,   "emoji": "🪩" },
+    { "nom": "Underwater",    "nomFr": "Sous l'eau",         "trait": "Sea",      "multiplicateur": 3,   "emoji": "🌊" },
+    { "nom": "Blood Moon",    "nomFr": "Lune de sang",       "trait": "Cursed",   "multiplicateur": 3.5, "emoji": "🌕" },
+    { "nom": "Volcano",       "nomFr": "Volcan",             "trait": "Volcano",  "multiplicateur": 4,   "emoji": "🌋" },
+    { "nom": "Acid Rain",     "nomFr": "Pluie acide",        "trait": "Acid",     "multiplicateur": 4.5, "emoji": "🧪" },
+    { "nom": "Meteor Shower", "nomFr": "Pluie de météores",  "trait": "Meteor",   "multiplicateur": 5.5, "emoji": "☄️" },
+    { "nom": "Thunderstorm",  "nomFr": "Orage",              "trait": "Electric", "multiplicateur": 6,   "emoji": "⛈️" },
+    { "nom": "Tornado",       "nomFr": "Tornade",            "trait": "Tornado",  "multiplicateur": 6.5, "emoji": "🌪️" },
+    { "nom": "Solar Eclipse", "nomFr": "Éclipse solaire",    "trait": "Eclipse",  "multiplicateur": 7,   "emoji": "🌑" }
+  ],
+  "raretes": [
+    { "nom": "Common",    "couleur": "#9CA3AF" },
+    { "nom": "Rare",      "couleur": "#3B82F6" },
+    { "nom": "Legendary", "couleur": "#F59E0B" },
+    { "nom": "Secret",    "couleur": "#111827" },
+    { "nom": "Exotic",    "couleur": "#EC4899" },
+    { "nom": "Divine",    "couleur": "#FDE047" }
+  ],
+  "oeufs": [
+    { "nom": "Bunny Egg",       "rarete": "Common",    "prix": 30,      "timer": 60, "note": "Offert pendant le tutoriel" },
+    { "nom": "Cat Egg",         "rarete": "",          "prix": 47,      "timer": null },
+    { "nom": "Chicken Egg",     "rarete": "",          "prix": null,    "timer": null, "note": "Nécessaire pour la 1re renaissance (avec 3 000 $)" },
+    { "nom": "Wolf Egg",        "rarete": "Rare",      "prix": 15000,   "timer": 45 },
+    { "nom": "Badger Egg",      "rarete": "Rare",      "prix": 81000,   "timer": 40, "note": "Vu avec la mutation Acid Rain" },
+    { "nom": "Spinosaurus Egg", "rarete": "Legendary", "prix": 8700000, "timer": 40 }
+  ],
+  "astuces": [
+    "Ton enclos rapporte de l'argent même quand tu es déconnecté.",
+    "La 1re renaissance demande un Chicken Egg et 3 000 $.",
+    "La météo donne un trait aux œufs : un œuf avec le bon trait rapporte beaucoup plus (jusqu'à x7 avec l'Éclipse solaire).",
+    "Les Scanners servent à repérer les joueurs déguisés en œuf.",
+    "La Fuse Machine fusionne tes pets en double et peut ajouter une mutation."
+  ]
+}

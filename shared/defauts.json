@@ -1,0 +1,127 @@
+{
+  "general": {
+    "couleur": "#F5B82E",
+    "prefixe": "!"
+  },
+  "moderation": {
+    "actif": true,
+    "mpSanction": true,
+    "warnsAvantTimeout": 3,
+    "dureeTimeoutAuto": 60,
+    "rolesModerateurs": []
+  },
+  "automod": {
+    "actif": false,
+    "antiSpam": true,
+    "spamMessages": 6,
+    "spamSecondes": 5,
+    "antiLiens": false,
+    "liensAutorises": ["roblox.com", "youtube.com", "youtu.be"],
+    "antiInvites": true,
+    "antiMentions": true,
+    "mentionsMax": 5,
+    "antiMajuscules": false,
+    "motsInterdits": [],
+    "sanction": "timeout",
+    "dureeTimeout": 10,
+    "rolesIgnores": [],
+    "salonsIgnores": []
+  },
+  "logs": {
+    "actif": false,
+    "salon": "",
+    "messages": true,
+    "membres": true,
+    "moderation": true,
+    "roles": true,
+    "vocal": false
+  },
+  "bienvenue": {
+    "actif": false,
+    "salon": "",
+    "message": "🥚 Bienvenue {membre} sur **{serveur}** ! Tu es notre {nombre}e membre.",
+    "embed": true,
+    "departActif": false,
+    "salonDepart": "",
+    "messageDepart": "👋 {pseudo} a quitté le serveur.",
+    "mpActif": false,
+    "messageMp": "Bienvenue sur {serveur} ! Pense à lire le règlement."
+  },
+  "autoroles": {
+    "actif": false,
+    "roles": [],
+    "rolesBots": []
+  },
+  "verification": {
+    "actif": false,
+    "salon": "",
+    "role": "",
+    "message": "Clique sur le bouton pour accéder au serveur ✅"
+  },
+  "rolesBoutons": {
+    "actif": true,
+    "panneaux": []
+  },
+  "niveaux": {
+    "actif": false,
+    "xpMin": 15,
+    "xpMax": 25,
+    "cooldown": 60,
+    "salonAnnonce": "",
+    "message": "🎉 {membre} passe au niveau **{niveau}** !",
+    "recompenses": [],
+    "cumulerRecompenses": true,
+    "salonsSansXp": [],
+    "rolesSansXp": []
+  },
+  "economie": {
+    "actif": false,
+    "symbole": "🪙",
+    "nomMonnaie": "pièces",
+    "daily": 250,
+    "travailMin": 50,
+    "travailMax": 200,
+    "travailCooldown": 60,
+    "boutique": []
+  },
+  "tickets": {
+    "actif": false,
+    "categorie": "",
+    "rolesStaff": [],
+    "salonLogs": "",
+    "titrePanneau": "🎫 Support",
+    "messagePanneau": "Besoin d'aide ? Clique sur le bouton pour ouvrir un ticket.",
+    "messageOuverture": "Merci {membre} ! Explique ton problème, un membre du staff arrive.",
+    "maxParMembre": 1
+  },
+  "giveaways": {
+    "actif": true,
+    "rolesGestion": []
+  },
+  "sondages": {
+    "actif": true
+  },
+  "rappels": {
+    "actif": true
+  },
+  "commandesPerso": {
+    "actif": false,
+    "commandes": []
+  },
+  "fae": {
+    "actif": false,
+    "salonShops": "",
+    "roleShopOeufs": "",
+    "roleShopGear": "",
+    "intervalleOeufs": 5,
+    "intervalleGear": 5,
+    "pingsAuTimer": true,
+    "salonMeteo": "",
+    "roleMeteoToutes": "",
+    "rolesMeteo": [],
+    "salonAdminEgg": "",
+    "roleAdminEgg5000": "",
+    "roleAdminEgg10000": "",
+    "rolesStaffFae": []
+  }
+}

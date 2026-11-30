@@ -1,0 +1,28 @@
+CE QUI RESTE A FAIRE (des cles secretes : je n'ai pas le droit de les manipuler a ta place)
+La base Supabase "fake-an-egg" est deja creee et configuree.
+
+=== 1) LE BOT : 3 valeurs dans bot\.env ===
+a) Cle Supabase "service_role"
+   https://supabase.com/dashboard/project/huxmudfzpflnztmnscxe/settings/api-keys
+   -> "Legacy API keys" -> service_role -> Reveal -> copier -> ligne SUPABASE_SERVICE_ROLE_KEY=
+b) Application Discord : https://discord.com/developers/applications -> New Application ("Fake an Egg FR")
+   - General Information -> Application ID -> ligne DISCORD_CLIENT_ID=
+     (envoie-moi aussi cet ID : il n'est pas secret, je le mets sur le site pour le bouton "Ajouter le bot")
+   - Bot -> Reset Token -> copier -> ligne DISCORD_TOKEN=
+     Meme page : active "Server Members Intent" et "Message Content Intent" -> Save
+c) (optionnel) DISCORD_GUILD_ID= l'ID de ton serveur (clic droit sur le serveur > Copier l'identifiant)
+
+Puis double-clic sur LANCER-BOT.bat. Il t'inscrit tout seul comme admin du dashboard.
+
+=== 2) LA CONNEXION DISCORD DU SITE (comme sur ton Hub Fan) ===
+a) Discord Developer Portal -> ton application -> OAuth2
+   - Reset Secret -> copier le Client Secret
+   - Redirects -> Add Redirect :  https://huxmudfzpflnztmnscxe.supabase.co/auth/v1/callback  -> Save
+b) https://supabase.com/dashboard/project/huxmudfzpflnztmnscxe/auth/providers
+   -> Discord -> Enable -> colle Client ID (= Application ID) + Client Secret -> Save
+c) https://supabase.com/dashboard/project/huxmudfzpflnztmnscxe/auth/url-configuration
+   - Site URL :       https://faucheuselamort.github.io/fake-an-egg-wiki-by-hacker/
+   - Redirect URLs -> Add URL :  https://faucheuselamort.github.io/fake-an-egg-wiki-by-hacker/**
+
+=== 3) DONNER L'ACCES AU DASHBOARD A TON STAFF ===
+Sur Discord : /dashboard ajouter @membre
