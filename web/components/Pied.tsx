@@ -13,6 +13,7 @@ export default function Pied() {
         <span>{t('foot.disclaimer')}</span>
         <span style={{ display: 'flex', gap: 14, flexWrap: 'wrap' }}>
           <Link href="/wiki/">{t('nav.wiki')}</Link>
+          <Link href="/trade/">{t('nav.trade')}</Link>
           <Link href="/stock/">{t('nav.stock')}</Link>
           <a href={JEU.jeu.lienRoblox}>Roblox</a>
           {CONFIG.inviteServeur ? <a href={CONFIG.inviteServeur}>Discord</a> : null}

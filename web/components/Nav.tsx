@@ -5,6 +5,7 @@ import { useT, type Cle } from '@/lib/i18n';
 
 const LIENS: { href: string; cle: Cle }[] = [
   { href: '/wiki/', cle: 'nav.wiki' },
+  { href: '/trade/', cle: 'nav.trade' },
   { href: '/stock/', cle: 'nav.stock' },
 ];
 
