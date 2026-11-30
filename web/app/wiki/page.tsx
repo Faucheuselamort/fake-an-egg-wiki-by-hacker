@@ -4,6 +4,9 @@ import { useT, useLangue } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
 
 type Pet = { nom: string; prix?: number; timer?: number };
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+const imagePet = (n: string) => `${BASE}/pets/${n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
+const Vignette = ({ nom }: { nom: string }) => <img className="vignette-pet" src={imagePet(nom)} alt="" loading="lazy" />;
 
 // Pastille de rareté aux couleurs du jeu
 const RAINBOW = 'linear-gradient(90deg,#ff4d4d,#ffb84d,#f5ff4d,#4dff88,#4dc3ff,#b84dff)';
@@ -70,6 +73,7 @@ export default function Wiki() {
               <div className="grille-pets">
                 {resultats.map(p => (
                   <div key={p.nom} className="tuile-pet">
+                    <Vignette nom={p.nom} />
                     <strong>{p.nom}</strong>
                     <Rarete r={p.rarete} />
                     {p.meteo ? <span className="sous">{t('wiki.from', { m: nomMeteo(p.meteo) })}</span> : null}
@@ -90,6 +94,7 @@ export default function Wiki() {
                   <div className="grille-pets">
                     {c.pets.map((p: Pet) => (
                       <div key={p.nom} className="tuile-pet">
+                        <Vignette nom={p.nom} />
                         <strong>{p.nom}</strong>
                         {(p.prix != null || p.timer != null) && <span className="sous">{[prix(p.prix), p.timer ? `${p.timer}s` : null].filter(Boolean).join(' · ')}</span>}
                       </div>
@@ -198,7 +203,7 @@ function MeteosPets({ fr }: { fr: boolean }) {
           </div>
           {m.pets?.length ? (
             <div className="grille-pets quatre">
-              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><strong>{p.nom}</strong><Rarete r={p.rarete} /></div>)}
+              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><Vignette nom={p.nom} /><strong>{p.nom}</strong><Rarete r={p.rarete} /></div>)}
             </div>
           ) : <p className="vide" style={{ margin: 0 }}>{t('wiki.petsUnknown')}</p>}
         </div>
