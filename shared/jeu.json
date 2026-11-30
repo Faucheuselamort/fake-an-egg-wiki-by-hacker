@@ -1088,9 +1088,39 @@
       "Halloween"
     ],
     "serie": {
+      "_aide": "Bonus AJOUTÉ à la valeur d'un Extinct selon son n° de série (pet sans trait). Dans chaque palier, plus le numéro est petit, plus le bonus est grand. Conseils d'un joueur expérimenté, à ajuster selon le marché.",
       "rarete": "Extinct",
-      "seuil": 1000,
-      "multiplicateurMax": 100
-    }
+      "paliers": [
+        {
+          "de": 1,
+          "a": 9,
+          "min": 2000000000.0,
+          "max": 10000000000.0
+        },
+        {
+          "de": 10,
+          "a": 99,
+          "min": 1000000000.0,
+          "max": 2000000000.0
+        },
+        {
+          "de": 100,
+          "a": 999,
+          "min": 300000000.0,
+          "max": 1000000000.0
+        },
+        {
+          "de": 1000,
+          "a": 10000,
+          "min": 100000000.0,
+          "max": 300000000.0
+        }
+      ]
+    },
+    "accumulation": {
+      "_aide": "Avertit quand un côté compte beaucoup de petits pets face à un gros : les joueurs préfèrent 1 seul pet.",
+      "nbPetsMin": 3
+    },
+    "_mutationsMarche": "Pour donner aux mutations une valeur de marché différente du multiplicateur du jeu, ajoute \"marche\": 9 (par exemple) à une mutation dans la liste mutations. Sans ça, le multiplicateur du jeu est utilisé."
   }
 }
