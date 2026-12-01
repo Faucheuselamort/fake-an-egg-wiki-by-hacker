@@ -8,6 +8,7 @@ const LIENS: { href: string; cle: Cle }[] = [
   { href: '/wiki/', cle: 'nav.wiki' },
   { href: '/trade/', cle: 'nav.trade' },
   { href: '/base/', cle: 'nav.base' },
+  { href: '/leaderboard/', cle: 'nav.leaderboard' },
   { href: '/stock/', cle: 'nav.stock' },
 ];
 
