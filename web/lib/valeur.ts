@@ -29,11 +29,15 @@ export function traitAutorise(p: InfoPet, actuels: string[], trait: string) {
 export function extraSerie(numero: number | null | undefined) {
   if (!numero || numero < 1) return 0;
   const paliers = R.serie.paliers;
-  const p = paliers.find(x => numero >= x.de && numero <= x.a) || (numero > paliers[paliers.length - 1].a ? { ...paliers[paliers.length - 1], de: numero, a: numero } : null);
+  const dernier = paliers[paliers.length - 1];
+  if (numero > dernier.a) return dernier.min;
+  const p = paliers.find(x => numero >= x.de && numero <= x.a);
   if (!p) return 0;
-  if (p.a === p.de) return numero > paliers[paliers.length - 1].a ? p.min : p.max;
-  const t = (Math.log(numero) - Math.log(p.de)) / (Math.log(p.a) - Math.log(p.de));
-  return p.max - (p.max - p.min) * t;
+  // Dans un palier, le bonus descend de « max » (au 1er numéro) jusqu'à juste au-dessus du palier suivant :
+  // un numéro plus petit vaut donc TOUJOURS strictement plus (#9 > #10, #99 > #100…).
+  const fin = p === dernier ? p.min : Math.max(p.min, paliers[paliers.indexOf(p) + 1].max * 1.05); // 5 % d'écart avec le palier suivant
+  const t = (Math.log(numero) - Math.log(p.de)) / (Math.log(p.a) - Math.log(p.de) || 1);
+  return p.max - (p.max - fin) * t;
 }
 
 export const multMutation = (nom: string) => { const m = JEU.mutations.find(x => x.nom === nom) as { multiplicateur: number; marche?: number } | undefined; return m?.marche ?? m?.multiplicateur ?? 1; };
