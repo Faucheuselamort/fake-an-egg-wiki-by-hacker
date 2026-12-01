@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useT, type Cle } from '@/lib/i18n';
+import { useAdmin } from './Compte';
 
 const LIENS: { href: string; cle: Cle }[] = [
   { href: '/wiki/', cle: 'nav.wiki' },
@@ -12,9 +13,11 @@ const LIENS: { href: string; cle: Cle }[] = [
 export default function Nav() {
   const p = usePathname();
   const t = useT();
+  const { admin } = useAdmin();
+  const liens = admin ? [...LIENS, { href: '/collection/', cle: 'nav.collection' as Cle }] : LIENS;
   return (
     <nav className="nav">
-      {LIENS.map(l => <Link key={l.href} href={l.href} aria-current={p.startsWith(l.href.replace(/\/$/, '')) ? 'page' : undefined}>{t(l.cle)}</Link>)}
+      {liens.map(l => <Link key={l.href} href={l.href} aria-current={p.startsWith(l.href.replace(/\/$/, '')) ? 'page' : undefined}>{l.href === '/collection/' ? '🔒 ' : ''}{t(l.cle)}</Link>)}
     </nav>
   );
 }
