@@ -320,7 +320,7 @@ code { color: var(--jaune); background: #0c1f0e; }
 .verdict-texte { color: var(--texte); font-size: .95rem; }
 .modale-fond { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.7); display: grid; place-items: center; padding: 16px; backdrop-filter: blur(3px); }
 .modale { width: min(860px, 100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; }
-.modale-corps { padding: 18px; display: grid; gap: 12px; overflow-y: auto; }
+.modale-corps { padding: 18px; display: grid; gap: 12px; overflow-y: auto; min-height: 0; overscroll-behavior: contain; align-content: start; }
 .choix-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .editeur-grille { grid-template-columns: 200px 1fr; align-items: start; gap: 20px; }
 .editeur-apercu { display: grid; gap: 10px; position: sticky; top: 0; }
@@ -388,3 +388,36 @@ code { color: var(--jaune); background: #0c1f0e; }
 .case.oui { background: var(--jaune); box-shadow: inset 0 0 0 2px #0a5a20; }
 .case.envoi { opacity: .55; }
 .tableur tbody tr:hover .nom-pet { background: #13301a; }
+.modale-fond { overscroll-behavior: contain; }
+
+/* ================= Fond animé ================= */
+body { background: #030603; }
+.fond-hacker { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fond-pluie { position: absolute; inset: 0; opacity: .22; filter: blur(.3px); }
+.fond-halo { position: absolute; inset: 0; background:
+  radial-gradient(900px 520px at 78% 8%, rgba(57,255,106,.16), transparent 62%),
+  radial-gradient(700px 420px at 8% 38%, rgba(0,200,80,.10), transparent 60%),
+  radial-gradient(600px 360px at 50% 110%, rgba(57,255,106,.22), transparent 70%); }
+/* Sol néon en perspective qui avance doucement */
+.fond-sol { position: absolute; left: -50%; right: -50%; bottom: 0; height: 42vh; perspective: 340px; overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 45%); mask: linear-gradient(transparent, #000 45%); }
+.fond-sol-grille { position: absolute; inset: -100% 0 0 0; transform: rotateX(62deg); transform-origin: 50% 100%;
+  background:
+    linear-gradient(rgba(57,255,106,.55) 1px, transparent 1px) 0 0 / 100% 46px,
+    linear-gradient(90deg, rgba(57,255,106,.45) 1px, transparent 1px) 0 0 / 46px 100%;
+  animation: avance 2.8s linear infinite; filter: drop-shadow(0 0 4px rgba(57,255,106,.6)); opacity: .35; }
+@keyframes avance { to { background-position: 0 46px, 0 0; } }
+.fond-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(0,0,0,.65) 100%); }
+@media (prefers-reduced-motion: reduce) { .fond-sol-grille { animation: none; } }
+/* les anciens quadrillages du body ne sont plus utiles */
+body { background-image: none !important; }
+/* le contenu reste lisible par-dessus */
+.hero .chapo, .intro, .terminal-ligne { text-shadow: 0 1px 8px #030603, 0 0 2px #030603; }
+.wiki-nav-colle { background: linear-gradient(rgba(3,6,3,.96) 75%, transparent); border-bottom: 0; }
+/* La couleur de fond va sur <html> : sinon le fond du body recouvre le décor animé (z-index -1) */
+html { background: #030603; }
+body { background: transparent !important; }
+.fond-sol-grille { opacity: .5; }
+.fond-pluie { opacity: .26; }
+.nav a { white-space: nowrap; }
+@media (max-width: 420px) { .nav a { padding: 6px 5px; font-size: .82rem; } }

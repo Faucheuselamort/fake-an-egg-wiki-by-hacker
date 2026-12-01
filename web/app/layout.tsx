@@ -7,6 +7,7 @@ import Oeuf from '@/components/Oeuf';
 import Nav from '@/components/Nav';
 import Compte from '@/components/Compte';
 import Pied from '@/components/Pied';
+import FondHacker from '@/components/FondHacker';
 import { LangueProvider, BoutonLangue } from '@/lib/i18n';
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export default function Racine({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
+        <FondHacker />
         <LangueProvider>
           <header className="entete">
             <div className="conteneur">

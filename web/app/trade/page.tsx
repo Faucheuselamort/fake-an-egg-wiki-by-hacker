@@ -165,6 +165,12 @@ function Editeur({ initiale, onFermer, onValider, onSupprimer }: { initiale: Lig
   const [q, setQ] = useState('');
   const [filtre, setFiltre] = useState('');
   useEffect(() => { const f = (e: KeyboardEvent) => e.key === 'Escape' && onFermer(); window.addEventListener('keydown', f); return () => window.removeEventListener('keydown', f); }, [onFermer]);
+  // La page derrière la fenêtre ne doit pas défiler (sinon la molette la fait bouger en arrivant en bas de la liste)
+  useEffect(() => {
+    const html = document.documentElement, avant = html.style.overflow, gouttiere = window.innerWidth - html.clientWidth;
+    html.style.overflow = 'hidden'; html.style.paddingRight = `${gouttiere}px`;
+    return () => { html.style.overflow = avant; html.style.paddingRight = ''; };
+  }, []);
 
   const liste = PETS.filter(p => (!filtre || (filtre === 'meteo' ? !!p.meteo : p.rarete === filtre && !p.meteo)) && p.nom.toLowerCase().includes(q.trim().toLowerCase()));
   const p = l ? trouverPet(l.pet) : undefined;
