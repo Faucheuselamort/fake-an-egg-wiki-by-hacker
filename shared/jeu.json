@@ -1270,7 +1270,9 @@
           "max": 300000000.0
         }
       ],
-      "_aideMutation": "Le bonus de série est multiplié par le « bonusSerie » de la mutation (Gold x1.5, Diamond x2… donnés par le propriétaire du site ; Rainbow, Inverted et Hacked suivent la même progression, à ajuster)."
+      "_aideMutation": "Le bonus de série est multiplié par le « bonusSerie » de la mutation (Gold x1.5, Diamond x2… donnés par le propriétaire du site ; Rainbow, Inverted et Hacked suivent la même progression, à ajuster).",
+      "rare": 9,
+      "_aideRare": "Donner un Extinct dont le n° de série est entre #1 et ce nombre affiche un avertissement « pet très rare »."
     },
     "accumulation": {
       "_aide": "Avertit quand un côté compte beaucoup de petits pets face à un gros : les joueurs préfèrent 1 seul pet.",

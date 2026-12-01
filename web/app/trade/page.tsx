@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
-import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, extraSerie, accumulation, effetLeaderboard, parPet, type Ligne, type InfoPet } from '@/lib/valeur';
+import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, verdict, extraSerie, accumulation, effetLeaderboard, parPet, serieRareDonnee, type Ligne, type InfoPet } from '@/lib/valeur';
 
 // Fenêtre de trade façon jeu : 2 joueurs, des cases « + », des cartes de pets colorées par mutation.
 const MAX_CASES = 8;
@@ -55,6 +55,7 @@ export default function Trade() {
   const v = verdict(ta.v, tb.v);
   const pct = ta.v > 0 ? `${Math.round(Math.abs(tb.v - ta.v) / ta.v * 100)}%` : '∞';
   const lb = effetLeaderboard(etat.a, etat.b, v);
+  const rare = serieRareDonnee(etat.a);
   const accu = lb ? null : accumulation(etat.a, etat.b);
 
   const ligneEditee = edition?.id ? etat[edition.cote].find(l => l.id === edition.id) : null;
@@ -88,7 +89,8 @@ export default function Trade() {
             <div className="verdict-texte">
               {v === 'gagne' ? t('trade.winTxt', { p: pct }) : v === 'perd' ? t('trade.loseTxt', { p: pct }) : v === 'juste' ? t('trade.fairTxt', { p: pct }) : t('trade.lead')}
               {ta.manque + tb.manque > 0 && <div style={{ color: '#ffb4b6' }}>{t('trade.missing', { n: ta.manque + tb.manque })}</div>}
-              {lb && <div className={`note-lb ${lb}`}>🏆 {t(lb === 'moins' ? 'trade.lbMoins' : 'trade.lbMieux', { a: formater(parPet(etat.a)), b: formater(parPet(etat.b)) })}</div>}
+              {lb && <div className={`note-lb ${lb}`}>🏆 {t(lb === 'moins' ? (v === 'gagne' ? 'trade.lbMoinsGagne' : 'trade.lbMoins') : (v === 'perd' ? 'trade.lbMieuxPerd' : 'trade.lbMieux'), { a: formater(parPet(etat.a)), b: formater(parPet(etat.b)) })}</div>}
+              {rare && <div className="note-lb moins">💎 {t('trade.serieRare', { pet: rare.pet, n: rare.serie })}</div>}
               {accu && <div style={{ color: '#ffe14d' }}>⚠️ {t('trade.accumulation', { cote: accu === 'a' ? `@${t('trade.you')}` : `@${t('trade.them')}` })}</div>}
             </div>
             <button className="btn petit" onClick={async () => { try { await navigator.clipboard.writeText(window.location.href); setCopie(true); setTimeout(() => setCopie(false), 2000); } catch { } }}>{copie ? t('trade.copied') : t('trade.share')}</button>
