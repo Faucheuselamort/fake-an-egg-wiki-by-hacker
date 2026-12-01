@@ -61,3 +61,12 @@ do $$ begin
   begin execute 'alter publication supabase_realtime add table actions'; exception when others then null; end;
   begin execute 'alter publication supabase_realtime add table fae_etat'; exception when others then null; end;
 end $$;
+
+-- Collection personnelle des n° de série d'Extinct (admins seulement)
+create table if not exists collection_series (
+  pet text not null, serie int not null check (serie >= 1), possede boolean not null default true,
+  note text, updated_at timestamptz not null default now(), primary key (pet, serie)
+);
+alter table collection_series enable row level security;
+drop policy if exists "admins" on collection_series;
+create policy "admins" on collection_series for all to authenticated using (est_admin()) with check (est_admin());

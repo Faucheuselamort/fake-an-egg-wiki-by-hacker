@@ -7,7 +7,7 @@ export type Langue = 'en' | 'fr';
 const TEXTES = {
   en: {
     'nav.stock': 'Stock & Weather', 'nav.wiki': 'Wiki', 'nav.eggs': 'Eggs', 'nav.weather': 'Weather', 'nav.guide': 'Guide',
-    'nav.dashboard': 'Dashboard', 'nav.staff': 'Staff login', 'nav.logout': 'Log out',
+    'nav.collection': 'Serials', 'nav.dashboard': 'Dashboard', 'nav.staff': 'Staff login', 'nav.logout': 'Log out',
     'home.tag': 'Unofficial wiki · Roblox',
     'home.title1': 'Fake an Egg', 'home.title2': 'Wiki',
     'home.lead': 'Eggs, weather multipliers, tips and the live shop stock & weather. Everything you need to climb the Top Earners board.',
@@ -72,7 +72,7 @@ const TEXTES = {
   },
   fr: {
     'nav.stock': 'Stock & météo', 'nav.wiki': 'Wiki', 'nav.eggs': 'Œufs', 'nav.weather': 'Météo', 'nav.guide': 'Guide',
-    'nav.dashboard': 'Dashboard', 'nav.staff': 'Connexion staff', 'nav.logout': 'Déconnexion',
+    'nav.collection': 'Séries', 'nav.dashboard': 'Dashboard', 'nav.staff': 'Connexion staff', 'nav.logout': 'Déconnexion',
     'home.tag': 'Wiki non officiel · Roblox',
     'home.title1': 'Fake an Egg', 'home.title2': 'Wiki',
     'home.lead': 'Œufs, multiplicateurs des météos, astuces, et le stock des shops et la météo en direct. Tout pour grimper dans le classement Top Earners.',

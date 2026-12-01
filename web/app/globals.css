@@ -362,3 +362,29 @@ code { color: var(--jaune); background: #0c1f0e; }
 .signature.grande .pseudo-hacker { font-size: 1.1rem; }
 .signature.grande .badge-top { font-size: .8rem; }
 .pied .conteneur { align-items: center; }
+
+/* ================= Tableau des séries (privé) ================= */
+.conteneur-large { width: min(1600px, 100% - 32px); margin-inline: auto; }
+.collection-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-bottom: 14px; }
+.collection-barre .btn { margin-left: auto; }
+.collection-filtre { display: inline-flex; align-items: center; gap: 6px; color: var(--doux); cursor: pointer; }
+.legende { display: inline-flex; align-items: center; gap: 6px; color: var(--doux); font-size: .85rem; }
+.legende i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-left: 6px; }
+.l-top { background: #ffe14d; } .l-centaine { background: #4dc3ff; } .l-repete { background: #e83be0; }
+.tableur { overflow: auto; max-height: calc(100vh - 220px); border: 2px solid #000; border-radius: 10px; background: #071007; }
+.tableur table { border-collapse: separate; border-spacing: 0; font-family: var(--titre); font-size: .8rem; }
+.tableur th, .tableur td { border-right: 1px solid #16301a; border-bottom: 1px solid #16301a; padding: 0; text-align: center; }
+.tableur thead th { position: sticky; top: 0; z-index: 2; background: #0f2412; color: var(--doux); padding: 8px 6px; min-width: 40px; white-space: nowrap; }
+.tableur thead th.t-top { color: #ffe14d; } .tableur thead th.t-centaine { color: #4dc3ff; } .tableur thead th.t-repete { color: #ff6bf2; }
+.tableur th.coin { left: 0; z-index: 3; text-align: left; padding-left: 12px; }
+.tableur .nom-pet { position: sticky; left: 0; z-index: 1; background: #0c1c0e; text-align: left; padding: 6px 12px 6px 8px; min-width: 190px; border-right: 2px solid #1f6b33; }
+.tableur .nom-pet { display: flex; align-items: center; gap: 8px; }
+.tableur .nom-pet img { width: 34px; height: 34px; border-radius: 6px; border: 2px solid #000; object-fit: cover; object-position: top; }
+.tableur .nom-pet span { display: grid; color: var(--texte); font-size: .85rem; }
+.tableur .nom-pet small { color: var(--jaune); font-size: .72rem; }
+.tableur td.t-top { background: rgba(255,225,77,.05); } .tableur td.t-centaine { background: rgba(77,195,255,.06); } .tableur td.t-repete { background: rgba(232,59,224,.07); }
+.case { width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; color: #021004; font: 800 1rem var(--titre); }
+.case:hover { background: rgba(57,255,106,.15); }
+.case.oui { background: var(--jaune); box-shadow: inset 0 0 0 2px #0a5a20; }
+.case.envoi { opacity: .55; }
+.tableur tbody tr:hover .nom-pet { background: #13301a; }
