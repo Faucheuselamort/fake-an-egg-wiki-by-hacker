@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useT, useLangue } from '@/lib/i18n';
 import { sb } from '@/lib/supa';
 
-// Classements du jeu (Top Time, Top Earners, Top Steals), recopiés chaque jour à 00h00 (heure de Paris).
+// Classements du jeu (Top Time, Top Earners, Top Steals), recopiés chaque lundi à 00h00 (heure de Paris).
 type Ligne = { rang: number; joueur: string; valeur: string };
 type Classement = { classement: 'temps' | 'gains' | 'vols'; lignes: Ligne[]; maj: string };
 const ORDRE: { cle: Classement['classement']; icone: string; titre: 'lb.time' | 'lb.earners' | 'lb.steals' }[] = [
@@ -11,7 +11,6 @@ const ORDRE: { cle: Classement['classement']; icone: string; titre: 'lb.time' | 
   { cle: 'gains', icone: '💰', titre: 'lb.earners' },
   { cle: 'vols', icone: '🦹', titre: 'lb.steals' },
 ];
-const MOI = 'Faucheuselamort';
 const TROPHEES = ['🥇', '🥈', '🥉'];
 
 export default function Leaderboard() {
@@ -51,9 +50,9 @@ export default function Leaderboard() {
                 <h2>{o.icone} {t(o.titre)}</h2>
                 <ol className="lb-liste">
                   {lignes.map(l => (
-                    <li key={l.rang} className={`${l.rang <= 3 ? `podium p${l.rang}` : ''} ${l.joueur === MOI ? 'moi' : ''}`}>
+                    <li key={l.rang} className={`${l.rang <= 3 ? `podium p${l.rang}` : ''}`}>
                       <span className="lb-rang">{TROPHEES[l.rang - 1] || l.rang}</span>
-                      <span className="lb-joueur">{l.joueur}{l.joueur === MOI && ' 👑'}</span>
+                      <span className="lb-joueur">{l.joueur}</span>
                       <span className="lb-valeur">{l.valeur}</span>
                     </li>
                   ))}

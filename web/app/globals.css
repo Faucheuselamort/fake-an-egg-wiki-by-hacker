@@ -487,5 +487,4 @@ html, .modale-corps { overflow-anchor: none; }
 .lb-liste li.p1 { background: rgba(255,215,0,.10); }
 .lb-liste li.p2 { background: rgba(200,200,220,.08); }
 .lb-liste li.p3 { background: rgba(205,127,50,.10); }
-.lb-liste li.moi { outline: 2px solid var(--vert); box-shadow: 0 0 16px rgba(57,255,106,.3); }
 @media (max-width: 900px) { .lb-grille { grid-template-columns: 1fr; } .lb-liste { max-height: none; } }
