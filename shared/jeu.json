@@ -983,211 +983,424 @@
       "niveau": 1,
       "pet": "Bunny",
       "rarete": "Common",
-      "prix": null
+      "prix": 750,
+      "argent": 1.5,
+      "incubation": 1.05,
+      "robux": 1,
+      "debloque": [
+        {
+          "en": "Pet food",
+          "fr": "Nourriture pour pets"
+        },
+        {
+          "en": "Uncommon scanner",
+          "fr": "Scanner Peu commun"
+        }
+      ]
     },
     {
       "niveau": 2,
       "pet": "Chicken",
       "rarete": "Common",
-      "prix": null
+      "prix": 3000,
+      "argent": 2.0,
+      "incubation": 1.1,
+      "robux": 3,
+      "debloque": [
+        {
+          "en": "Apple",
+          "fr": "Pomme"
+        }
+      ]
     },
     {
       "niveau": 3,
       "pet": "Cow",
       "rarete": "Common",
-      "prix": null
+      "prix": 5000,
+      "argent": 2.5,
+      "incubation": 1.15,
+      "robux": 6,
+      "debloque": [
+        {
+          "en": "Rare scanner",
+          "fr": "Scanner Rare"
+        }
+      ]
     },
     {
       "niveau": 4,
       "pet": "Horse",
       "rarete": "Uncommon",
-      "prix": null
+      "prix": 10000,
+      "argent": 3.0,
+      "incubation": 1.2,
+      "robux": 9,
+      "debloque": [
+        {
+          "en": "Corn",
+          "fr": "Maïs"
+        }
+      ]
     },
     {
       "niveau": 5,
       "pet": "Koala",
       "rarete": "Uncommon",
-      "prix": null
+      "prix": 20000,
+      "argent": 3.5,
+      "incubation": 1.25,
+      "robux": 19,
+      "debloque": [
+        {
+          "en": "Epic scanner",
+          "fr": "Scanner Épique"
+        },
+        {
+          "en": "Trading",
+          "fr": "Trading"
+        }
+      ]
     },
     {
       "niveau": 6,
       "pet": "Kangaroo",
       "rarete": "Uncommon",
-      "prix": null
+      "prix": 30000,
+      "argent": 4.0,
+      "incubation": 1.3,
+      "robux": 29,
+      "debloque": []
     },
     {
       "niveau": 7,
       "pet": "Zebra",
       "rarete": "Uncommon",
-      "prix": null
+      "prix": 50000,
+      "argent": 4.5,
+      "incubation": 1.35,
+      "robux": 39,
+      "debloque": [
+        {
+          "en": "Pumpkin",
+          "fr": "Citrouille"
+        }
+      ]
     },
     {
       "niveau": 8,
       "pet": "Giraffe",
       "rarete": "Uncommon",
-      "prix": null
+      "prix": 100000,
+      "argent": 5.0,
+      "incubation": 1.4,
+      "robux": 59,
+      "debloque": [
+        {
+          "en": "Legendary scanner",
+          "fr": "Scanner Légendaire"
+        }
+      ]
     },
     {
       "niveau": 9,
       "pet": "Capybara",
       "rarete": "Rare",
-      "prix": null
+      "prix": 200000,
+      "argent": 5.5,
+      "incubation": 1.45,
+      "robux": 79,
+      "debloque": []
     },
     {
       "niveau": 10,
       "pet": "Wolf",
       "rarete": "Rare",
-      "prix": null
+      "prix": 300000,
+      "argent": 6.0,
+      "incubation": 1.5,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Watermelon",
+          "fr": "Pastèque"
+        }
+      ]
     },
     {
       "niveau": 11,
       "pet": "Gorilla",
       "rarete": "Rare",
-      "prix": null
+      "prix": 500000,
+      "argent": 6.5,
+      "incubation": 1.55,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 12,
       "pet": "Lion",
       "rarete": "Rare",
-      "prix": null
+      "prix": 1000000,
+      "argent": 7.0,
+      "incubation": 1.6,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Mythic scanner",
+          "fr": "Scanner Mythique"
+        }
+      ]
     },
     {
       "niveau": 13,
       "pet": "Shark",
       "rarete": "Rare",
-      "prix": null
+      "prix": 1900000,
+      "argent": 7.5,
+      "incubation": 1.65,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 14,
       "pet": "Tiger",
       "rarete": "Epic",
-      "prix": null
+      "prix": 3700000,
+      "argent": 8.0,
+      "incubation": 1.7,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 15,
       "pet": "Crocodile",
       "rarete": "Epic",
-      "prix": null
+      "prix": 7200000,
+      "argent": 8.5,
+      "incubation": 1.75,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 16,
       "pet": "Mammoth",
       "rarete": "Epic",
-      "prix": null
+      "prix": 14000000,
+      "argent": 9.0,
+      "incubation": 1.8,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Secret scanner",
+          "fr": "Scanner Secret"
+        }
+      ]
     },
     {
       "niveau": 17,
       "pet": "Sabertooth",
       "rarete": "Epic",
-      "prix": null
+      "prix": 29000000,
+      "argent": 9.5,
+      "incubation": 1.85,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 18,
       "pet": "Kitsune",
       "rarete": "Legendary",
-      "prix": null
+      "prix": 59000000,
+      "argent": 10.0,
+      "incubation": 1.9,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 19,
       "pet": "Triceratops",
       "rarete": "Legendary",
-      "prix": null
+      "prix": 120000000,
+      "argent": 10.5,
+      "incubation": 1.95,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 20,
       "pet": "Megalodon",
       "rarete": "Legendary",
-      "prix": null
+      "prix": 260000000,
+      "argent": 11.0,
+      "incubation": 2.0,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Exotic scanner",
+          "fr": "Scanner Exotique"
+        }
+      ]
     },
     {
       "niveau": 21,
       "pet": "TRex",
       "rarete": "Legendary",
-      "prix": null
+      "prix": 560000000,
+      "argent": 11.5,
+      "incubation": 2.05,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 22,
       "pet": "Unicorn",
       "rarete": "Mythic",
-      "prix": null
+      "prix": 1200000000,
+      "argent": 12.0,
+      "incubation": 2.1,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 23,
       "pet": "Griffin",
       "rarete": "Mythic",
-      "prix": null
+      "prix": 2700000000,
+      "argent": 12.5,
+      "incubation": 2.15,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 24,
       "pet": "Cerberus",
       "rarete": "Mythic",
-      "prix": null
+      "prix": 6000000000,
+      "argent": 13.0,
+      "incubation": 2.2,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Divine scanner",
+          "fr": "Scanner Divin"
+        }
+      ]
     },
     {
       "niveau": 25,
       "pet": "Hydra",
       "rarete": "Mythic",
-      "prix": null
+      "prix": 14000000000,
+      "argent": 13.5,
+      "incubation": 2.25,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 26,
       "pet": "Fenrir",
       "rarete": "Secret",
-      "prix": null
+      "prix": 31000000000,
+      "argent": 14.0,
+      "incubation": 2.3,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 27,
       "pet": "Phoenix",
       "rarete": "Exotic",
-      "prix": null
+      "prix": 73000000000,
+      "argent": 14.5,
+      "incubation": 2.35,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 28,
       "pet": "Dragon",
       "rarete": "Divine",
-      "prix": null
+      "prix": 170000000000,
+      "argent": 15.0,
+      "incubation": 2.4,
+      "robux": 99,
+      "debloque": [
+        {
+          "en": "Celestial scanner",
+          "fr": "Scanner Céleste"
+        }
+      ]
     },
     {
       "niveau": 29,
       "pet": "Secretary",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 410000000000,
+      "argent": 15.5,
+      "incubation": 2.45,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 30,
       "pet": "Kappa",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 1000000000000,
+      "argent": 16.0,
+      "incubation": 2.5,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 31,
       "pet": "Mantis Shrimp",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 2400000000000,
+      "argent": 16.5,
+      "incubation": 2.55,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 32,
       "pet": "Nautilus",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 6000000000000,
+      "argent": 17.0,
+      "incubation": 2.6,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 33,
       "pet": "Caladrius",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 15000000000000,
+      "argent": 17.5,
+      "incubation": 2.65,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 34,
       "pet": "Peafowl",
       "rarete": "Celestial",
-      "prix": null
+      "prix": 36000000000000,
+      "argent": 18.0,
+      "incubation": 2.7,
+      "robux": 99,
+      "debloque": []
     },
     {
       "niveau": 35,
       "pet": "Amphiptere",
       "rarete": "Admin",
-      "prix": null
+      "prix": 90000000000000,
+      "argent": 18.5,
+      "incubation": 2.75,
+      "robux": 99,
+      "debloque": []
     }
   ],
   "mutations": [
@@ -1280,5 +1493,68 @@
     },
     "_mutationsMarche": "Pour donner aux mutations une valeur de marché différente du multiplicateur du jeu, ajoute \"marche\": 9 (par exemple) à une mutation dans la liste mutations. Sans ça, le multiplicateur du jeu est utilisé."
   },
-  "_valeurs": "« valeur » = revenu de base du pet en $/s, relevé dans l'Index du jeu le 1er décembre 2026 (pet Normal, sans trait). « prix » / « timer » = infos de l'œuf."
+  "_valeurs": "« valeur » = revenu de base du pet en $/s, relevé dans l'Index du jeu le 1er décembre 2026 (pet Normal, sans trait). « prix » / « timer » = infos de l'œuf.",
+  "boosts": {
+    "nourriture": 1.5,
+    "gamepass": 2,
+    "adminAbuse": 2,
+    "amiBonus": 0.1,
+    "amisMax": 9
+  },
+  "transformationOeuf": [
+    {
+      "rarete": "Uncommon",
+      "rebirth": 1
+    },
+    {
+      "rarete": "Rare",
+      "rebirth": 2
+    },
+    {
+      "rarete": "Epic",
+      "rebirth": 3
+    },
+    {
+      "rarete": "Legendary",
+      "rebirth": 4
+    },
+    {
+      "rarete": "Mythic",
+      "rebirth": 6
+    },
+    {
+      "rarete": "Secret",
+      "rebirth": 9
+    },
+    {
+      "rarete": "Exotic",
+      "rebirth": 12
+    },
+    {
+      "rarete": "Divine",
+      "rebirth": 16
+    },
+    {
+      "rarete": "Celestial",
+      "rebirth": 20
+    },
+    {
+      "rarete": "Admin",
+      "rebirth": 25
+    },
+    {
+      "rarete": "Hacker",
+      "rebirth": 30
+    },
+    {
+      "rarete": "Ancient",
+      "rebirth": null,
+      "robux": 229
+    },
+    {
+      "rarete": "Extinct",
+      "rebirth": null,
+      "robux": 249
+    }
+  ]
 }

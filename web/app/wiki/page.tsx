@@ -20,7 +20,6 @@ function styleRarete(r: string): React.CSSProperties {
 function Rarete({ r }: { r: string }) {
   return <span className="pastille" style={styleRarete(r)}>{r}</span>;
 }
-const prix = (n?: number | null) => (n == null ? null : `$${n >= 1e6 ? `${(n / 1e6).toLocaleString()}M` : n >= 1e3 ? `${(n / 1e3).toLocaleString()}K` : n}`);
 
 const TOUS_PETS = [
   ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
@@ -144,15 +143,30 @@ export default function Wiki() {
           <p className="sous">{t('wiki.rebirthsLead')}</p>
           <div className="carte" style={{ overflowX: 'auto' }}>
             <table className="tableau">
-              <thead><tr><th>{t('th.level')}</th><th>{t('th.petToHatch')}</th><th>{t('th.rarity')}</th><th>{t('th.cost')}</th></tr></thead>
+              <thead><tr><th>{t('th.level')}</th><th>{t('th.petToHatch')}</th><th>{t('th.cost')}</th><th>{t('th.money')}</th><th>{t('th.hatch')}</th><th>{t('th.unlocks')}</th><th>{t('th.skip')}</th></tr></thead>
               <tbody>
                 {JEU.rebirths.map(r => (
                   <tr key={r.niveau}>
                     <td className="numero" style={{ fontSize: '.9rem' }}>{r.niveau - 1} → {r.niveau}</td>
-                    <td style={{ fontWeight: 600 }}>{r.pet}</td>
-                    <td><Rarete r={r.rarete} /></td>
-                    <td style={{ color: 'var(--doux)' }}>{prix(r.prix as number | null) ?? '?'}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet} <Rarete r={r.rarete} /></td>
+                    <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>{formater(r.prix)}</td>
+                    <td style={{ color: 'var(--vert, #39ff6a)', fontWeight: 700 }}>x{r.argent}</td>
+                    <td>x{r.incubation}</td>
+                    <td className="sous">{(r.debloque as { en: string; fr: string }[]).map(d => d[langue]).join(', ') || '—'}</td>
+                    <td className="sous">{r.robux} R$</td>
                   </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <h3 style={{ marginTop: 22 }}>🥚 {t('wiki.eggTitle')}</h3>
+          <p className="sous">{t('wiki.eggLead')}</p>
+          <div className="carte" style={{ overflowX: 'auto' }}>
+            <table className="tableau" style={{ maxWidth: 460 }}>
+              <thead><tr><th>{t('th.rarity')}</th><th>{t('th.level')}</th></tr></thead>
+              <tbody>
+                {JEU.transformationOeuf.map(x => (
+                  <tr key={x.rarete}><td><Rarete r={x.rarete} /></td><td className="numero" style={{ fontSize: '.9rem' }}>{x.rebirth ?? t('wiki.eggRobux', { r: `${(x as { robux?: number }).robux} R$` })}</td></tr>
                 ))}
               </tbody>
             </table>
