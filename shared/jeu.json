@@ -1414,31 +1414,31 @@
       "nom": "Gold",
       "multiplicateur": 2,
       "couleur": "#F2C230",
-      "bonusSerie": 1.5
+      "bonusSerie": 1.03
     },
     {
       "nom": "Diamond",
       "multiplicateur": 3,
       "couleur": "#7FE3F5",
-      "bonusSerie": 2
+      "bonusSerie": 1.06
     },
     {
       "nom": "Rainbow",
       "multiplicateur": 5,
       "couleur": "rainbow",
-      "bonusSerie": 2.5
+      "bonusSerie": 1.09
     },
     {
       "nom": "Inverted",
       "multiplicateur": 7,
       "couleur": "#B04DFF",
-      "bonusSerie": 3
+      "bonusSerie": 1.12
     },
     {
       "nom": "Hacked",
       "multiplicateur": 8.5,
       "couleur": "#39FF6A",
-      "bonusSerie": 3.5
+      "bonusSerie": 1.15
     }
   ],
   "regles": {

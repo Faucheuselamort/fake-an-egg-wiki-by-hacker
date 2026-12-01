@@ -463,3 +463,9 @@ body { background: transparent !important; }
   .base-resultats { grid-template-columns: repeat(2, 1fr); padding: 0 14px 14px; }
   .base-cases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Défilement : l'agrandissement au survol d'une carte faisait « ancrer » le défilement de Chrome
+   sur la carte survolée, ce qui faisait sauter la liste toute seule. On coupe l'ancrage
+   et, dans la liste de choix, le survol éclaircit la carte au lieu de l'agrandir. */
+html, .modale-corps { overflow-anchor: none; }
+.choix-pets .carte-pet:hover { transform: none; filter: brightness(1.18); }
