@@ -421,3 +421,7 @@ body { background: transparent !important; }
 .fond-pluie { opacity: .26; }
 .nav a { white-space: nowrap; }
 @media (max-width: 420px) { .nav a { padding: 6px 5px; font-size: .82rem; } }
+.tableur span.case { display: grid; place-items: center; cursor: default; }
+.tableur span.case:hover { background: transparent; }
+.tableur span.case.oui:hover { background: var(--jaune); }
+.tableur { width: fit-content; max-width: 100%; }

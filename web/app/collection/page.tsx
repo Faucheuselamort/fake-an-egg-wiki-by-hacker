@@ -1,5 +1,6 @@
 'use client';
-// Tableau privé (admins) : quels n° de série de chaque Extinct sont possédés.
+// Tableau privé (admins), en lecture seule : les n° de série d'Extinct possédés.
+// Pour en ajouter ou en retirer, ça se fait directement dans la base (table collection_series).
 import { useEffect, useMemo, useState } from 'react';
 import JEU from '../../../shared/jeu.json';
 import { sb, connexion } from '@/lib/supa';
@@ -20,9 +21,7 @@ const cle = (pet: string, n: number) => `${pet}#${n}`;
 export default function Collection() {
   const { user, admin } = useAdmin();
   const [possedes, setPossedes] = useState<Set<string> | null>(null);
-  const [envoi, setEnvoi] = useState<Set<string>>(new Set());
   const [erreur, setErreur] = useState('');
-  const [seulement, setSeulement] = useState(false);
 
   useEffect(() => {
     if (!admin) return;
@@ -34,20 +33,8 @@ export default function Collection() {
 
   const parPet = useMemo(() => Object.fromEntries(EXTINCTS.map(p => [p, COLONNES.filter(n => possedes?.has(cle(p, n))).length])), [possedes]);
   const total = Object.values(parPet).reduce((a, b) => a + b, 0);
-  const colonnes = seulement && possedes ? COLONNES.filter(n => EXTINCTS.some(p => possedes.has(cle(p, n)))) : COLONNES;
-
-  async function basculer(pet: string, n: number) {
-    if (!possedes) return;
-    const k = cle(pet, n);
-    const avant = possedes.has(k);
-    const suivant = new Set(possedes); avant ? suivant.delete(k) : suivant.add(k);
-    setPossedes(suivant); setEnvoi(e => new Set(e).add(k)); setErreur('');
-    const { error } = avant
-      ? await sb().from('collection_series').delete().eq('pet', pet).eq('serie', n)
-      : await sb().from('collection_series').upsert({ pet, serie: n, possede: true, updated_at: new Date().toISOString() });
-    setEnvoi(e => { const x = new Set(e); x.delete(k); return x; });
-    if (error) { setErreur(`Pas enregistré (${pet} #${n}) : ${error.message}`); setPossedes(p => { const x = new Set(p); avant ? x.add(k) : x.delete(k); return x; }); }
-  }
+  // Seulement les colonnes où au moins une série est possédée
+  const colonnes = possedes ? COLONNES.filter(n => EXTINCTS.some(p => possedes.has(cle(p, n)))) : [];
 
   function exporter() {
     const lignes = [['Extinct', ...COLONNES.map(n => `#${n}`), 'Total'], ...EXTINCTS.map(p => [p, ...COLONNES.map(n => (possedes?.has(cle(p, n)) ? 'X' : '')), String(parPet[p])])];
@@ -66,17 +53,16 @@ export default function Collection() {
       <div className="conteneur-large">
         <div className="etiquette">fae://serials · privé</div>
         <h1 style={{ fontSize: '2rem' }}>🔒 Séries des Extinct</h1>
-        <p className="intro">Clique sur une case pour la cocher ou la décocher : c'est enregistré tout de suite. Toi seul vois cette page.</p>
+        <p className="intro">Toutes tes séries d'Extinct. Toi seul vois cette page.</p>
 
         <div className="collection-barre">
           <span className="stat" style={{ fontSize: '1.2rem' }}>{total} <span className="sous" style={{ fontFamily: 'var(--font-texte)', fontSize: '.9rem' }}>séries possédées</span></span>
-          <label className="collection-filtre"><input type="checkbox" checked={seulement} onChange={e => setSeulement(e.target.checked)} /> Seulement les colonnes cochées</label>
           <span className="legende"><i className="l-top" /> #1-9 <i className="l-centaine" /> centaines <i className="l-repete" /> 111, 222…</span>
           <button className="btn petit" onClick={exporter} disabled={!possedes}>Exporter (Excel)</button>
         </div>
         {erreur && <p className="alerte err" style={{ marginBottom: 12 }}>{erreur}</p>}
 
-        {!possedes ? <p className="vide">Chargement du tableau…</p> : (
+        {!possedes ? <p className="vide">Chargement du tableau…</p> : !colonnes.length ? <p className="vide">Aucune série enregistrée pour l'instant.</p> : (
           <div className="tableur">
             <table>
               <thead>
@@ -90,13 +76,13 @@ export default function Collection() {
                   <tr key={p}>
                     <th className="nom-pet">
                       <img src={imagePet(p)} alt="" />
-                      <span>{p}<small>{parPet[p]} / {COLONNES.length}</small></span>
+                      <span>{p}<small>{parPet[p] ? `${parPet[p]} série${parPet[p] > 1 ? 's' : ''}` : 'aucune'}</small></span>
                     </th>
                     {colonnes.map(n => {
-                      const k = cle(p, n); const ok = possedes.has(k);
+                      const ok = possedes.has(cle(p, n));
                       return (
                         <td key={n} className={`t-${typeSerie(n)}`}>
-                          <button type="button" className={`case ${ok ? 'oui' : ''} ${envoi.has(k) ? 'envoi' : ''}`} aria-pressed={ok} title={`${p} #${n}`} onClick={() => basculer(p, n)}>{ok ? '✓' : ''}</button>
+                          <span className={`case ${ok ? 'oui' : ''}`} title={ok ? `${p} #${n}` : undefined}>{ok ? '✓' : ''}</span>
                         </td>
                       );
                     })}
