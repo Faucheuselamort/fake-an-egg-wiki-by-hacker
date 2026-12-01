@@ -355,3 +355,10 @@ code { color: var(--jaune); background: #0c1f0e; }
 .note-lb { margin-top: 6px; padding: 8px 10px; border-radius: 8px; font-weight: 600; }
 .note-lb.moins { background: #2a1d08; color: #ffc46b; border: 1px solid #6b4a12; }
 .note-lb.mieux { background: #0b2412; color: #8dffb0; border: 1px solid #1f6b33; }
+.signature { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--titre); font-size: .85rem; color: var(--doux); }
+.signature .pseudo-hacker { color: var(--jaune); text-shadow: var(--lueur); font-weight: 700; }
+.signature .badge-top { font-weight: 700; font-size: .72rem; padding: 2px 9px; border-radius: 99px; color: #021004; background: linear-gradient(90deg, #ffe14d, #39ff6a); box-shadow: 0 0 12px rgba(255,225,77,.35); }
+.signature.grande { font-size: 1rem; padding: 6px 12px 6px 14px; border: 1px solid var(--bord); border-radius: 99px; background: rgba(10,20,11,.7); }
+.signature.grande .pseudo-hacker { font-size: 1.1rem; }
+.signature.grande .badge-top { font-size: .8rem; }
+.pied .conteneur { align-items: center; }

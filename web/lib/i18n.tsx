@@ -63,6 +63,7 @@ const TEXTES = {
     'trade.you': 'You', 'trade.them': 'Them', 'trade.value': 'Trade value', 'trade.noItems': 'No items', 'trade.pickTitle': 'Choose a pet', 'trade.editTitle': 'Edit pet',
     'trade.done': 'Done', 'trade.back': '← Back', 'trade.selecting': 'Selecting…', 'trade.perSec': '/s',
     'home.cardTrade': 'Trade calculator', 'home.cardTradeTxt': 'Check if a trade is a win, fair or a loss, with mutations, traits and serials.',
+    'credit.by': 'Made by', 'credit.top': '#1 Top Earner',
     'foot.disclaimer': 'Fan-made wiki, not affiliated with Slime Time Studios or Roblox.',
   },
   fr: {
@@ -123,6 +124,7 @@ const TEXTES = {
     'trade.you': 'Toi', 'trade.them': 'L\'autre', 'trade.value': 'Valeur du trade', 'trade.noItems': 'Aucun pet', 'trade.pickTitle': 'Choisis un pet', 'trade.editTitle': 'Modifier le pet',
     'trade.done': 'Valider', 'trade.back': '← Retour', 'trade.selecting': 'Sélection…', 'trade.perSec': '/s',
     'home.cardTrade': 'Calculateur de trade', 'home.cardTradeTxt': 'Vérifie si un trade est gagnant, équitable ou perdant, avec mutations, traits et séries.',
+    'credit.by': 'Fait par', 'credit.top': 'Top 1 du classement',
     'foot.disclaimer': 'Wiki de fans, non affilié à Slime Time Studios ni à Roblox.',
   },
 } as const;
