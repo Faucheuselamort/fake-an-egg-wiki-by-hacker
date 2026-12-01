@@ -1,4 +1,4 @@
-// Notifications Fake an Egg : renouvellement des 2 shops, météo (ping par météo), admin egg à 5 000 et 10 000 hatch.
+// Notifications Fake an Egg : renouvellement des 2 shops (nourriture et scanners ; clés internes shop_oeufs / shop_gear), météo (ping par météo), admin egg à 5 000 et 10 000 hatch.
 // Sources possibles pour l'état du jeu (table fae_etat) :
 //   - le staff via /fae ou le dashboard ;
 //   - une source automatique via l'API du site (POST /api/fae/etat avec la clé FAE_API_KEY) ;
@@ -9,8 +9,8 @@ const { embed, ok, erreur, estStaff, repondre, nombre } = require('../outils');
 const JEU = require('../../../shared/jeu.json');
 
 const SHOPS = {
-  shop_oeufs: { nom: 'Shop d\'œufs', emoji: '🥚', role: 'roleShopOeufs', intervalle: 'intervalleOeufs' },
-  shop_gear: { nom: 'Shop de gear', emoji: '🛠️', role: 'roleShopGear', intervalle: 'intervalleGear' },
+  shop_oeufs: { nom: 'Shop de nourriture', emoji: '🍖', role: 'roleShopOeufs', intervalle: 'intervalleOeufs' },
+  shop_gear: { nom: 'Shop de scanners', emoji: '📡', role: 'roleShopGear', intervalle: 'intervalleGear' },
 };
 const PALIERS = [5000, 10000];
 
@@ -176,7 +176,7 @@ const commandes = [
       .addStringOption(o => o.setName('nom').setDescription('Météo').setRequired(true).setAutocomplete(true))
       .addIntegerOption(o => o.setName('minutes').setDescription('Durée restante en minutes').setMinValue(1).setMaxValue(240)))
     .addSubcommand(s => s.setName('shop').setDescription('Saisir le stock d\'un shop')
-      .addStringOption(o => o.setName('shop').setDescription('Shop').setRequired(true).addChoices({ name: 'Œufs', value: 'shop_oeufs' }, { name: 'Gear', value: 'shop_gear' }))
+      .addStringOption(o => o.setName('shop').setDescription('Shop').setRequired(true).addChoices({ name: 'Nourriture', value: 'shop_oeufs' }, { name: 'Scanners', value: 'shop_gear' }))
       .addStringOption(o => o.setName('stock').setDescription('ex : Wolf Egg x2, Cat Egg x5').setRequired(true).setMaxLength(1000)))
     .addSubcommand(s => s.setName('adminegg').setDescription('Compteur de hatch pour l\'admin egg')
       .addIntegerOption(o => o.setName('hatch').setDescription('Nombre de hatch actuel').setRequired(true).setMinValue(0))),

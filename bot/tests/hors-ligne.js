@@ -106,7 +106,7 @@ const { corps } = require('../src/deployer');
     assert.strictEqual(meteo.content, '<@&R0> <@&R1>');
     const ae = envoyes.find(e => e.embeds[0].data.title.includes('Admin Egg'));
     assert.ok(ae && ae.content === '<@&A5>', 'ping admin egg manquant');
-    const shop = envoyes.find(e => e.embeds[0].data.title.includes('Shop d\'œufs'));
+    const shop = envoyes.find(e => e.embeds[0].data.title.includes('Shop de nourriture'));
     assert.ok(shop && shop.embeds[0].data.description.includes('Wolf Egg'), 'annonce shop manquante');
   });
 

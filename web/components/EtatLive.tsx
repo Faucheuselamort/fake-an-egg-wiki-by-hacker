@@ -68,7 +68,7 @@ export function Shop({ titre, data }: { titre: string; data?: { items?: Item[]; 
   const depuis = useDepuis();
   return (
     <div>
-      <h3>{titre}</h3>
+      {titre ? <h3>{titre}</h3> : null}
       {data?.items?.length ? (
         <ul className="items">{data.items.map((it, k) => <li key={k}><span>{it.nom}</span><span>{it.quantite != null ? `×${it.quantite}` : ''}</span></li>)}</ul>
       ) : <p className="vide">{t('live.unknown')}</p>}
@@ -85,8 +85,8 @@ export default function EtatLive({ compact = false }: { compact?: boolean }) {
       <div className="etiquette"><span className="point-live" /> {t('live.badge')}</div>
       <Meteo etat={etat} />
       <div className="grille g2" style={{ gap: 18 }}>
-        <Shop titre={`🥚 ${t('live.eggShop')}`} data={etat?.shop_oeufs} />
-        {!compact && <Shop titre={`🛠️ ${t('live.gearShop')}`} data={etat?.shop_gear} />}
+        <Shop titre={`🍖 ${t('live.eggShop')}`} data={etat?.shop_oeufs} />
+        {!compact && <Shop titre={`📡 ${t('live.gearShop')}`} data={etat?.shop_gear} />}
       </div>
       {etat?.admin_egg?.hatch != null && (
         <p className="maj" style={{ marginTop: 14 }}>👑 {t('live.adminEgg')} : <strong style={{ color: 'var(--texte)' }}>{etat.admin_egg.hatch.toLocaleString()}</strong> {t('live.hatches')}</p>
