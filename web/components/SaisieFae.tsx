@@ -46,7 +46,7 @@ export default function SaisieFae({ ctx }: { ctx: Ctx }) {
       </div>
       <div className="grille" style={{ gridTemplateColumns: '180px 1fr auto', alignItems: 'end', gap: 12 }}>
         <div className="champ"><span className="lbl">Shop</span>
-          <select value={shop} onChange={e => setShop(e.target.value as 'shop_oeufs')}><option value="shop_oeufs">🥚 Œufs</option><option value="shop_gear">🛠️ Gear</option></select>
+          <select value={shop} onChange={e => setShop(e.target.value as 'shop_oeufs')}><option value="shop_oeufs">🍖 Nourriture</option><option value="shop_gear">📡 Scanners</option></select>
         </div>
         <div className="champ"><span className="lbl">Stock</span><input type="text" placeholder="Wolf Egg x2, Cat Egg x5" value={stock} onChange={e => setStock(e.target.value)} /></div>
         <button type="button" className="btn principal" disabled={!items.length} onClick={() => envoyer(shop, { items })}>Publier le stock</button>

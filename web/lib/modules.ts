@@ -183,11 +183,11 @@ export const MODULES: Module[] = [
     champs: [
       { cle: 'actif', type: 'interrupteur', label: 'Activer les notifications Fake an Egg' },
       { cle: 'salonShops', type: 'salon', label: 'Salon des shops' },
-      { cle: 'roleShopOeufs', type: 'role', label: 'Rôle pingué : shop d\'œufs' },
-      { cle: 'roleShopGear', type: 'role', label: 'Rôle pingué : shop de gear' },
+      { cle: 'roleShopOeufs', type: 'role', label: 'Rôle pingué : shop de nourriture' },
+      { cle: 'roleShopGear', type: 'role', label: 'Rôle pingué : shop de scanners' },
       { cle: 'pingsAuTimer', type: 'interrupteur', label: 'Pinguer à chaque refresh même sans stock connu' },
-      { cle: 'intervalleOeufs', type: 'nombre', label: 'Refresh du shop d\'œufs (minutes)', min: 1, max: 180 },
-      { cle: 'intervalleGear', type: 'nombre', label: 'Refresh du shop de gear (minutes)', min: 1, max: 180 },
+      { cle: 'intervalleOeufs', type: 'nombre', label: 'Refresh du shop de nourriture (minutes)', min: 1, max: 180 },
+      { cle: 'intervalleGear', type: 'nombre', label: 'Refresh du shop de scanners (minutes)', min: 1, max: 180 },
       { cle: 'salonMeteo', type: 'salon', label: 'Salon météo' },
       { cle: 'roleMeteoToutes', type: 'role', label: 'Rôle pingué pour toutes les météos' },
       {

@@ -425,3 +425,20 @@ body { background: transparent !important; }
 .tableur span.case:hover { background: transparent; }
 .tableur span.case.oui:hover { background: var(--jaune); }
 .tableur { width: fit-content; max-width: 100%; }
+
+/* ================= Page live : 4 fenêtres ================= */
+.live-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.live-fenetre { display: grid; gap: 12px; align-content: start; min-height: 260px; }
+.live-fenetre.fine { min-height: 0; padding: 16px 20px; }
+.live-fenetre.fine .meteo-actu { margin-bottom: 0; }
+.live-tete { display: flex; align-items: center; gap: 8px; font: 700 .8rem var(--titre); text-transform: uppercase; letter-spacing: .1em; color: var(--jaune); }
+.lien-discret { font-size: .82rem; color: var(--doux); justify-self: end; }
+.lien-discret:hover { color: var(--jaune); }
+.admin-egg { display: grid; gap: 10px; }
+.admin-chiffre { font: 800 2.1rem var(--titre); color: var(--texte); text-shadow: var(--lueur); line-height: 1; }
+.admin-barre { position: relative; height: 12px; border-radius: 99px; background: #0c1f0e; border: 1px solid var(--bord); margin-bottom: 16px; }
+.admin-barre > div { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #1fc24a, var(--jaune)); box-shadow: var(--lueur); transition: width .6s; }
+.admin-barre span { position: absolute; top: 15px; right: 0; font: 700 .72rem var(--titre); color: var(--doux); }
+.admin-barre span:first-of-type { right: auto; left: 0; }
+.admin-barre span.atteint { color: var(--jaune); }
+@media (max-width: 760px) { .live-grille { grid-template-columns: 1fr; } .live-fenetre { min-height: 0; } }
