@@ -44,10 +44,10 @@ export const sommeTraits = (traits: string[]) => {
 
 export type Ligne = { id: string; pet: string; prixManuel: string; mutation: string; traits: string[]; serie: string; quantite: number };
 
-export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | null; details: string; prixLibre: boolean } {
+export function valeurLigne(l: Ligne): { valeur: number | null; revenu: number | null; prix: number | null; details: string; prixLibre: boolean } {
   const p = trouverPet(l.pet);
   const prix = p?.prix ?? (l.prixManuel.trim() ? lireNombre(l.prixManuel) : null);
-  if (prix == null) return { valeur: null, prix: null, details: '', prixLibre: false };
+  if (prix == null) return { valeur: null, revenu: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
   const tr = sommeTraits(l.traits);
   const coefSerie = (JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1;
@@ -57,7 +57,8 @@ export function valeurLigne(l: Ligne): { valeur: number | null; prix: number | n
   const morceaux = [formater(prix), mut !== 1 ? `×${mut}` : '', l.traits.length ? `×${tr}` : '', extra ? `+ ${formater(extraBase)}${extra !== extraBase ? ` ×${coefSerie}` : ''} (#${l.serie})` : '', q > 1 ? `×${q}` : ''].filter(Boolean);
   // Extinct avec n° de série ET traits : le prix dépend de l'acheteur
   const prixLibre = !!(p && aUneSerie(p) && extra && l.traits.length);
-  return { valeur: (prix * mut * tr + extra) * q, prix, details: morceaux.join(' '), prixLibre };
+  // revenu = ce que le pet rapporte vraiment en $/s (sans le bonus de série, qui est une valeur de collection)
+  return { valeur: (prix * mut * tr + extra) * q, revenu: prix * mut * tr * q, prix, details: morceaux.join(' '), prixLibre };
 }
 
 // Les joueurs préfèrent 1 gros pet : plusieurs petits pets ne valent pas forcément leur total.
@@ -100,7 +101,7 @@ export function verdict(donne: number, recoit: number): 'gagne' | 'juste' | 'per
 // Compare la valeur moyenne par pet de chaque côté (quantité comprise).
 export function parPet(ls: Ligne[]) {
   let total = 0, n = 0;
-  for (const l of ls) { const v = valeurLigne(l).valeur; if (v == null) continue; total += v; n += Math.max(1, l.quantite || 1); }
+  for (const l of ls) { const v = valeurLigne(l).revenu; if (v == null) continue; total += v; n += Math.max(1, l.quantite || 1); }
   return n ? total / n : 0;
 }
 // 'mieux' = le trade améliore ton leaderboard, 'moins' = il le fait baisser, null = rien à signaler
@@ -110,4 +111,16 @@ export function effetLeaderboard(donne: Ligne[], recoit: Ligne[], v: 'gagne' | '
   if (v !== 'perd' && b < a * 0.9) return 'moins';
   if (v !== 'gagne' && b > a * 1.1) return 'mieux';
   return null;
+}
+
+// Le côté donné contient-il un n° de série très rare (#1 à #9 par défaut) ? Renvoie le plus petit.
+export function serieRareDonnee(ls: Ligne[]): { pet: string; serie: number } | null {
+  const seuil = (R.serie as { rare?: number }).rare ?? 9;
+  let mieux: { pet: string; serie: number } | null = null;
+  for (const l of ls) {
+    const p = trouverPet(l.pet); const n = Number(l.serie);
+    if (!p || !aUneSerie(p) || !n || n < 1 || n > seuil) continue;
+    if (!mieux || n < mieux.serie) mieux = { pet: p.nom, serie: n };
+  }
+  return mieux;
 }
