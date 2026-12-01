@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import EtatLive from '@/components/EtatLive';
+import Signature from '@/components/Signature';
 import { useT, type Cle } from '@/lib/i18n';
 import CONFIG from '../site.config.json';
 import JEU from '../../shared/jeu.json';
@@ -21,6 +22,7 @@ export default function Accueil() {
       <section className="conteneur hero">
         <div>
           <div className="etiquette">{t('home.tag')}</div>
+          <div style={{ marginBottom: 14 }}><Signature grande /></div>
           <h1 className="titre-hacker">
             <span className="glitch" data-texte={t('home.title1')}>{t('home.title1')}</span><br />
             <span className="vert">{t('home.title2')}</span>
