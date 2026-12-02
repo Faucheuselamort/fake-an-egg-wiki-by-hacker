@@ -2,11 +2,13 @@
 // valeur = prix du pet × mutation × (somme des traits, ou 1 s'il n'y en a pas) + bonus de n° de série (Extinct, ajouté en $)
 import JEU from '../../shared/jeu.json';
 
-export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null };
+// lab = pet obtenu dans un labo (Christmas Lab, Mr Egg Lab) : il a toujours le trait du labo (traitImpose) et aucun autre
+export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null; lab?: string; traitImpose?: string };
 
 export const PETS: InfoPet[] = [
   ...JEU.categories.flatMap(c => c.pets.map((p: { nom: string; prix?: number; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, prix: p.valeur ?? p.prix ?? null, meteo: null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, prix: p.valeur ?? null, meteo: m.nom }))),
+  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string; valeur: number | null }[]).map(r => ({ nom: r.pet, rarete: lab.nom, prix: r.valeur ?? null, meteo: null, lab: lab.nom, traitImpose: lab.trait }))),
 ];
 export const trouverPet = (nom: string) => PETS.find(p => p.nom.toLowerCase() === nom.trim().toLowerCase());
 
@@ -20,6 +22,9 @@ export const aUneSerie = (p: InfoPet) => p.rarete === R.serie.rarete;
 // Peut-on encore ajouter ce trait ?
 export function traitAutorise(p: InfoPet, actuels: string[], trait: string) {
   if (actuels.includes(trait)) return false;
+  if (p.traitImpose) return trait === p.traitImpose; // pets de labo : seulement le trait du labo
+  const interdits = (R.traitsInterdits as unknown as Record<string, string[] | string>)[p.rarete];
+  if (Array.isArray(interdits) && interdits.includes(trait)) return false; // ex. Halloween : ni Mr Egg ni Santa
   if (!traitsLimites(p)) return true;
   if (trait === R.traitBonus) return true;
   return actuels.filter(t => t !== R.traitBonus).length < R.traitsMaxLimites;
@@ -53,6 +58,7 @@ export function valeurLigne(l: Ligne): { valeur: number | null; revenu: number |
   const prix = p?.prix ?? (l.prixManuel.trim() ? lireNombre(l.prixManuel) : null);
   if (prix == null) return { valeur: null, revenu: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
+  if (p?.traitImpose) l = { ...l, traits: [p.traitImpose] }; // le trait du labo est toujours là
   const tr = sommeTraits(l.traits);
   const coefSerie = (JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1;
   const extraBase = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;

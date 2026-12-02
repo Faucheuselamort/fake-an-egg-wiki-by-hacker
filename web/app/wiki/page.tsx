@@ -8,7 +8,7 @@ type Pet = { nom: string; prix?: number; timer?: number; valeur?: number };
 const parSec = (v?: number) => (v != null ? `${formater(v)}/s` : null);
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
 const imagePet = (n: string) => `${BASE}/pets/${n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
-const Vignette = ({ nom }: { nom: string }) => <img className="vignette-pet" src={imagePet(nom)} alt="" loading="lazy" />;
+const Vignette = ({ nom }: { nom: string }) => <img className="vignette-pet" src={imagePet(nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />;
 
 // Pastille de rareté aux couleurs du jeu
 const RAINBOW = 'linear-gradient(90deg,#ff4d4d,#ffb84d,#f5ff4d,#4dff88,#4dc3ff,#b84dff)';
@@ -24,6 +24,7 @@ function Rarete({ r }: { r: string }) {
 const TOUS_PETS = [
   ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map(p => ({ nom: p.nom, rarete: p.rarete, meteo: m.nom }))),
+  ...JEU.labs.flatMap(lab => lab.recettes.map(r => ({ nom: r.pet, rarete: lab.nom, meteo: null as string | null }))),
 ];
 
 export default function Wiki() {
@@ -51,6 +52,7 @@ export default function Wiki() {
           <a href="#pets">🐾 {t('wiki.pets')}</a>
           <a href="#weather">🌪️ {t('wiki.weather')}</a>
           <a href="#traits">✨ {t('wiki.traits')}</a>
+          <a href="#labs">🧪 {t('wiki.labs')}</a>
           <a href="#rebirths">♻️ {t('wiki.rebirths')}</a>
           <a href="#bats">🏏 {t('wiki.bats')}</a>
           <a href="#tips">💡 {t('wiki.tips')}</a>
@@ -138,6 +140,36 @@ export default function Wiki() {
         </div>
 
         {/* ---------- RENAISSANCES ---------- */}
+        <div className="ancre bloc-wiki" id="labs">
+          <h2>🧪 {t('wiki.labs')}</h2>
+          <p className="sous">{t('wiki.labsLead')}</p>
+          {JEU.labs.map(lab => {
+            const trait = JEU.traits.find(x => x.nom === lab.trait);
+            return (
+              <div key={lab.nom} className="carte" style={{ marginBottom: 16, overflowX: 'auto' }}>
+                <h3 style={{ marginTop: 0 }}>{lab.emoji} {fr ? lab.nomFr : lab.nom}
+                  {lab.total && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.labCount', { n: lab.total, e: fr ? lab.etapeFr : lab.etape })}</span>}
+                  {trait && <span className="pastille" style={{ marginLeft: 10 }}>{trait.emoji} {trait.nom} x{trait.multiplicateur}</span>}
+                </h3>
+                {lab.recettes.length ? (
+                  <table className="tableau">
+                    <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>
+                    <tbody>
+                      {(lab.recettes as { etape: number; date?: string; ingredients: string[]; pet: string }[]).map(r => (
+                        <tr key={r.etape}>
+                          <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
+                          <td>{r.ingredients.join(' + ')}</td>
+                          <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                ) : <p className="sous" style={{ margin: 0 }}>{t('wiki.labSoon')}</p>}
+              </div>
+            );
+          })}
+        </div>
+
         <div className="ancre bloc-wiki" id="rebirths">
           <h2>♻️ {t('wiki.rebirths')}</h2>
           <p className="sous">{t('wiki.rebirthsLead')}</p>
