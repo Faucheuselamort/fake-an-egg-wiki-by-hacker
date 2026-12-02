@@ -2,11 +2,13 @@
 // valeur = prix du pet × mutation × (somme des traits, ou 1 s'il n'y en a pas) + bonus de n° de série (Extinct, ajouté en $)
 import JEU from '../../shared/jeu.json';
 
-export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null };
+// lab = pet obtenu dans un labo (Christmas Lab, Mr Egg Lab) : il a toujours le trait du labo (traitImpose) et aucun autre
+export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null; lab?: string; traitImpose?: string; sansTraits?: boolean };
 
 export const PETS: InfoPet[] = [
   ...JEU.categories.flatMap(c => c.pets.map((p: { nom: string; prix?: number; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, prix: p.valeur ?? p.prix ?? null, meteo: null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, prix: p.valeur ?? null, meteo: m.nom }))),
+  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string; valeur: number | null; rarete?: string | null }[]).map(r => ({ nom: r.pet, rarete: r.rarete || lab.nom, prix: r.valeur ?? null, meteo: null, lab: lab.nom, traitImpose: lab.trait || undefined, sansTraits: !!(lab as { sansTraits?: boolean }).sansTraits }))),
 ];
 export const trouverPet = (nom: string) => PETS.find(p => p.nom.toLowerCase() === nom.trim().toLowerCase());
 
@@ -17,9 +19,17 @@ export const traitsLimites = (p: InfoPet) => !!p.meteo || R.raretesLimitees.incl
 export const peutMuter = (p: InfoPet) => !R.sansMutation.includes(p.rarete);
 export const aUneSerie = (p: InfoPet) => p.rarete === R.serie.rarete;
 
+// Traits retirés du jeu (ex. Mr Egg) : affichés dans le wiki, plus choisissables
+export const traitRetire = (nom: string) => !!(JEU.traits.find(x => x.nom === nom) as { retire?: boolean } | undefined)?.retire;
+export const TRAITS_ACTIFS = JEU.traits.filter(x => !(x as { retire?: boolean }).retire);
+
 // Peut-on encore ajouter ce trait ?
 export function traitAutorise(p: InfoPet, actuels: string[], trait: string) {
   if (actuels.includes(trait)) return false;
+  if (p.sansTraits || traitRetire(trait)) return false; // Mr Egg Lab : aucun trait ; trait retiré du jeu
+  if (p.traitImpose) return trait === p.traitImpose; // pets de labo : seulement le trait du labo
+  const interdits = (R.traitsInterdits as unknown as Record<string, string[] | string>)[p.rarete];
+  if (Array.isArray(interdits) && interdits.includes(trait)) return false; // ex. Halloween : ni Mr Egg ni Santa
   if (!traitsLimites(p)) return true;
   if (trait === R.traitBonus) return true;
   return actuels.filter(t => t !== R.traitBonus).length < R.traitsMaxLimites;
@@ -53,6 +63,8 @@ export function valeurLigne(l: Ligne): { valeur: number | null; revenu: number |
   const prix = p?.prix ?? (l.prixManuel.trim() ? lireNombre(l.prixManuel) : null);
   if (prix == null) return { valeur: null, revenu: null, prix: null, details: '', prixLibre: false };
   const mut = p && !peutMuter(p) ? 1 : multMutation(l.mutation);
+  if (p?.traitImpose) l = { ...l, traits: [p.traitImpose] }; // le trait du labo est toujours là
+  if (p?.sansTraits) l = { ...l, traits: [] };
   const tr = sommeTraits(l.traits);
   const coefSerie = (JEU.mutations.find(x => x.nom === l.mutation) as { bonusSerie?: number } | undefined)?.bonusSerie ?? 1;
   const extraBase = p && aUneSerie(p) ? extraSerie(Number(l.serie) || null) : 0;

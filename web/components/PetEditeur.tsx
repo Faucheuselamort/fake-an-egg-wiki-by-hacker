@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import JEU from '../../shared/jeu.json';
-import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, extraSerie, type Ligne, type InfoPet } from '@/lib/valeur';
+import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, TRAITS_ACTIFS, valeurLigne, formater, extraSerie, type Ligne, type InfoPet } from '@/lib/valeur';
 
 export const nouvelleLigne = (pet = ''): Ligne => ({ id: Math.random().toString(36).slice(2, 9), pet, prixManuel: '', mutation: 'Normal', traits: [], serie: '', quantite: 1 });
 
@@ -31,7 +31,7 @@ export function CartePet({ l, onClick, revenu }: { l: Ligne; onClick?: () => voi
   const v = revenu ? valeurLigne(l).revenu : valeurLigne(l).valeur;
   return (
     <button className={`carte-pet ${MUT_CLASSE[l.mutation] || ''}`} style={{ background: fondCarte(p, 'Normal') }} onClick={onClick} title={`${l.pet} · ${l.mutation}${l.traits.length ? ` · ${l.traits.join(', ')}` : ''}`}>
-      {p && <img className="cp-image" src={imagePet(p.nom)} alt="" loading="lazy" />}
+      {p && <img className="cp-image" src={imagePet(p.nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />}
       <span className="cp-valeur">{v != null ? `${formater(v)}${t('trade.perSec')}` : '?'}</span>
       {l.traits.length > 0 && <span className="cp-traits">{l.traits.slice(0, 3).map(n => <span key={n}>{emojiTrait(n)}</span>)}{l.traits.length > 3 && <span className="cp-plus">+{l.traits.length - 3}</span>}</span>}
       {!revenu && l.serie && p && aUneSerie(p) && <span className="cp-serie">#{l.serie}{valeurLigne(l).prixLibre ? ' 💬' : ''}</span>}
@@ -54,7 +54,7 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
     return () => { html.style.overflow = avant; html.style.paddingRight = ''; };
   }, []);
 
-  const liste = PETS.filter(p => (!filtre || (filtre === 'meteo' ? !!p.meteo : p.rarete === filtre && !p.meteo)) && p.nom.toLowerCase().includes(q.trim().toLowerCase()));
+  const liste = PETS.filter(p => (!filtre || (filtre === 'meteo' ? !!p.meteo : p.lab ? p.lab === filtre : p.rarete === filtre && !p.meteo)) && p.nom.toLowerCase().includes(q.trim().toLowerCase()));
   const p = l ? trouverPet(l.pet) : undefined;
   const maj = (x: Partial<Ligne>) => setL(o => (o ? { ...o, ...x } : o));
   const res = l ? valeurLigne(l) : null;
@@ -74,11 +74,12 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
               <button type="button" aria-pressed={filtre === ''} onClick={() => setFiltre('')}>{t('wiki.all')}</button>
               {JEU.categories.map(c => <button key={c.rarete} type="button" aria-pressed={filtre === c.rarete} onClick={() => setFiltre(c.rarete)}>{c.rarete}</button>)}
               <button type="button" aria-pressed={filtre === 'meteo'} onClick={() => setFiltre('meteo')}>{t('wiki.weatherPets')}</button>
+              {JEU.labs.filter(lab => lab.recettes.length).map(lab => <button key={lab.nom} type="button" aria-pressed={filtre === lab.nom} onClick={() => setFiltre(lab.nom)}>{lab.emoji} {lab.nom}</button>)}
             </div>
             <div className="choix-pets">
               {liste.map(x => (
-                <button key={x.nom} className="carte-pet petite" style={{ background: fondCarte(x, 'Normal') }} onClick={() => setL({ ...(initiale || nouvelleLigne()), pet: x.nom, traits: [], mutation: 'Normal', serie: '' })}>
-                  <img className="cp-image" src={imagePet(x.nom)} alt="" loading="lazy" />
+                <button key={x.nom} className="carte-pet petite" style={{ background: fondCarte(x, 'Normal') }} onClick={() => setL({ ...(initiale || nouvelleLigne()), pet: x.nom, traits: x.traitImpose ? [x.traitImpose] : [], mutation: 'Normal', serie: '' })}>
+                  <img className="cp-image" src={imagePet(x.nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
                   <span className="cp-valeur">{x.prix != null ? formater(x.prix) : ''}</span>
                   <span className="cp-nom">{x.nom}</span>
                 </button>
@@ -90,7 +91,7 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
           <div className="modale-corps editeur-grille">
             <div className="editeur-apercu">
               <CartePet l={l} revenu={sansSerie} />
-              <div className="sous" style={{ textAlign: 'center' }}>{p.rarete}{p.meteo ? ` · ${p.meteo}` : ''}</div>
+              <div className="sous" style={{ textAlign: 'center' }}>{p.rarete}{p.meteo ? ` · ${p.meteo}` : ''}{p.lab ? ` · ${p.lab}` : ''}</div>
               {res?.valeur != null && <div className="trade-valeur" style={{ textAlign: 'center' }}>{!sansSerie && <><span className="sous">{res.details} =</span><br /></>}<strong>{formater((sansSerie ? res.revenu : res.valeur) ?? 0)}{t('trade.perSec')}</strong></div>}
               {res?.prixLibre && <div className="sous" style={{ color: '#ffe14d', textAlign: 'center' }}>💬 {t('trade.prixLibre')}</div>}
               {!initiale && <button className="btn petit" onClick={() => setL(null)}>{t('trade.back')}</button>}
@@ -114,12 +115,12 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
                 ) : <span className="sous">{t('trade.noMutation')}</span>}
               </div>
               <div>
-                <div className="lbl-mini">{t('trade.traits')} <span className="sous">· {traitsLimites(p) ? t('trade.traitsLimit') : t('trade.traitsAll')}</span></div>
+                <div className="lbl-mini">{t('trade.traits')} <span className="sous">· {p.sansTraits ? t('trade.traitsNone') : p.traitImpose ? t('trade.traitsLab', { t: p.traitImpose }) : traitsLimites(p) ? t('trade.traitsLimit') : t('trade.traitsAll', { n: TRAITS_ACTIFS.length })}</span></div>
                 <div className="puces-filtre">
-                  {JEU.traits.map(tr => {
+                  {TRAITS_ACTIFS.map(tr => {
                     const actif = l.traits.includes(tr.nom);
                     return (
-                      <button key={tr.nom} type="button" aria-pressed={actif} disabled={!actif && !traitAutorise(p, l.traits, tr.nom)}
+                      <button key={tr.nom} type="button" aria-pressed={actif} disabled={actif ? tr.nom === p.traitImpose : !traitAutorise(p, l.traits, tr.nom)}
                         onClick={() => maj({ traits: actif ? l.traits.filter(x => x !== tr.nom) : [...l.traits, tr.nom] })}>
                         {tr.emoji} {tr.nom} x{tr.multiplicateur}
                       </button>

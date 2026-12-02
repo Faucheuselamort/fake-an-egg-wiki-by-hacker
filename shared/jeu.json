@@ -341,6 +341,14 @@
     {
       "nom": "Extinct",
       "couleur": "#3A55C8"
+    },
+    {
+      "nom": "Christmas Lab",
+      "couleur": "#D7263D"
+    },
+    {
+      "nom": "Mr Egg Lab",
+      "couleur": "#F2C14E"
     }
   ],
   "astucesFr": [
@@ -920,7 +928,16 @@
       "multiplicateur": 2,
       "evenement": "Mr Egg Lab event",
       "evenementFr": "Événement Mr Egg Lab",
-      "emoji": "🥚"
+      "emoji": "🥚",
+      "retire": true,
+      "_aide": "Retiré du jeu : les pets du Mr Egg Lab l'ont perdu à la mise à jour de décembre 2026."
+    },
+    {
+      "nom": "Santa",
+      "multiplicateur": 2,
+      "evenement": "Christmas Lab event",
+      "evenementFr": "Événement Labo de Noël",
+      "emoji": "🎅"
     },
     {
       "nom": "UFO",
@@ -1491,7 +1508,14 @@
       "_aide": "Avertit quand un côté compte beaucoup de petits pets face à un gros : les joueurs préfèrent 1 seul pet.",
       "nbPetsMin": 3
     },
-    "_mutationsMarche": "Pour donner aux mutations une valeur de marché différente du multiplicateur du jeu, ajoute \"marche\": 9 (par exemple) à une mutation dans la liste mutations. Sans ça, le multiplicateur du jeu est utilisé."
+    "_mutationsMarche": "Pour donner aux mutations une valeur de marché différente du multiplicateur du jeu, ajoute \"marche\": 9 (par exemple) à une mutation dans la liste mutations. Sans ça, le multiplicateur du jeu est utilisé.",
+    "traitsInterdits": {
+      "_aide": "Traits impossibles pour une catégorie de pets.",
+      "Halloween": [
+        "Mr Egg",
+        "Santa"
+      ]
+    }
   },
   "_valeurs": "« valeur » = revenu de base du pet en $/s, relevé dans l'Index du jeu le 1er décembre 2026 (pet Normal, sans trait). « prix » / « timer » = infos de l'œuf.",
   "boosts": {
@@ -1555,6 +1579,89 @@
       "rarete": "Extinct",
       "rebirth": null,
       "robux": 249
+    }
+  ],
+  "labs": [
+    {
+      "_aide": "Chaque recette du Labo de Noël : les pets à donner et le pet obtenu. Les pets de labo ont TOUJOURS le trait du labo et ne peuvent pas en avoir d'autre. valeur = $/s de l'Index (null = pas encore connu). valeur = SANS le trait du labo (l'Index l'affiche déjà avec : Moose $1.0K/s avec Santa x2 → 500).",
+      "nom": "Christmas Lab",
+      "nomFr": "Labo de Noël",
+      "emoji": "🎄",
+      "trait": "Santa",
+      "etape": "day",
+      "etapeFr": "jour",
+      "total": null,
+      "recettes": [
+        {
+          "etape": 1,
+          "date": "2026-12-01",
+          "ingredients": [
+            "Chicken",
+            "Cat"
+          ],
+          "pet": "Moose",
+          "valeur": 500,
+          "rarete": "Epic"
+        }
+      ],
+      "deblocage": {
+        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à minuit (heure de Paris), d'après le compte à rebours du jeu.",
+        "heure": 0,
+        "fuseau": "Europe/Paris"
+      },
+      "etapeNom": {
+        "en": "Surface → one floor per day",
+        "fr": "Surface → un étage par jour"
+      }
+    },
+    {
+      "nom": "Mr Egg Lab",
+      "nomFr": "Labo de Mr Egg",
+      "emoji": "🥚",
+      "trait": null,
+      "etape": "floor",
+      "etapeFr": "étage",
+      "total": 5,
+      "recettes": [
+        {
+          "etape": 1,
+          "ingredients": null,
+          "pet": "Platypus",
+          "rarete": "Exotic",
+          "valeur": 255000
+        },
+        {
+          "etape": 2,
+          "ingredients": null,
+          "pet": "Blue Whale",
+          "rarete": "Divine",
+          "valeur": 650000
+        },
+        {
+          "etape": 3,
+          "ingredients": null,
+          "pet": "Chameleon",
+          "rarete": "Celestial",
+          "valeur": 1600000
+        },
+        {
+          "etape": 4,
+          "ingredients": null,
+          "pet": "Kraken King",
+          "rarete": "Admin",
+          "valeur": 5000000
+        },
+        {
+          "etape": 5,
+          "ingredients": null,
+          "pet": "Salamander",
+          "rarete": "Hacker",
+          "valeur": 11000000
+        }
+      ],
+      "traitRetire": "Mr Egg",
+      "sansTraits": true,
+      "_aide": "Les pets du Mr Egg Lab ont perdu le trait Mr Egg (mise à jour de décembre 2026) : leur valeur est la valeur de base, et ils ne peuvent avoir AUCUN trait. ingredients = null : recette pas encore connue."
     }
   ]
 }
