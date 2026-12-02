@@ -8,7 +8,7 @@ export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo:
 export const PETS: InfoPet[] = [
   ...JEU.categories.flatMap(c => c.pets.map((p: { nom: string; prix?: number; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, prix: p.valeur ?? p.prix ?? null, meteo: null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, prix: p.valeur ?? null, meteo: m.nom }))),
-  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string; valeur: number | null }[]).map(r => ({ nom: r.pet, rarete: lab.nom, prix: r.valeur ?? null, meteo: null, lab: lab.nom, traitImpose: lab.trait }))),
+  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string; valeur: number | null; rarete?: string | null }[]).map(r => ({ nom: r.pet, rarete: r.rarete || lab.nom, prix: r.valeur ?? null, meteo: null, lab: lab.nom, traitImpose: lab.trait }))),
 ];
 export const trouverPet = (nom: string) => PETS.find(p => p.nom.toLowerCase() === nom.trim().toLowerCase());
 

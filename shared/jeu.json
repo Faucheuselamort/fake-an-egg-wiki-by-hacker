@@ -1581,7 +1581,7 @@
   ],
   "labs": [
     {
-      "_aide": "Chaque recette du Labo de Noël : les pets à donner et le pet obtenu. Les pets de labo ont TOUJOURS le trait du labo et ne peuvent pas en avoir d'autre. valeur = $/s de l'Index (null = pas encore connu).",
+      "_aide": "Chaque recette du Labo de Noël : les pets à donner et le pet obtenu. Les pets de labo ont TOUJOURS le trait du labo et ne peuvent pas en avoir d'autre. valeur = $/s de l'Index (null = pas encore connu). valeur = SANS le trait du labo (l'Index l'affiche déjà avec : Moose $1.0K/s avec Santa x2 → 500).",
       "nom": "Christmas Lab",
       "nomFr": "Labo de Noël",
       "emoji": "🎄",
@@ -1598,7 +1598,8 @@
             "Cat"
           ],
           "pet": "Moose",
-          "valeur": null
+          "valeur": 500,
+          "rarete": "Epic"
         }
       ]
     },

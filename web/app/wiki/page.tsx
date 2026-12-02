@@ -24,7 +24,7 @@ function Rarete({ r }: { r: string }) {
 const TOUS_PETS = [
   ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map(p => ({ nom: p.nom, rarete: p.rarete, meteo: m.nom }))),
-  ...JEU.labs.flatMap(lab => lab.recettes.map(r => ({ nom: r.pet, rarete: lab.nom, meteo: null as string | null }))),
+  ...JEU.labs.flatMap(lab => lab.recettes.map(r => ({ nom: r.pet, rarete: (r as { rarete?: string }).rarete || lab.nom, meteo: null as string | null }))),
 ];
 
 export default function Wiki() {
@@ -155,11 +155,11 @@ export default function Wiki() {
                   <table className="tableau">
                     <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>
                     <tbody>
-                      {(lab.recettes as { etape: number; date?: string; ingredients: string[]; pet: string }[]).map(r => (
+                      {(lab.recettes as { etape: number; date?: string; ingredients: string[]; pet: string; rarete?: string | null; valeur?: number | null }[]).map(r => (
                         <tr key={r.etape}>
                           <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
                           <td>{r.ingredients.join(' + ')}</td>
-                          <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}</td>
+                          <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
                         </tr>
                       ))}
                     </tbody>
