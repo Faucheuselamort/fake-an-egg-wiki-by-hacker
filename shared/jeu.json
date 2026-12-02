@@ -928,9 +928,7 @@
       "multiplicateur": 2,
       "evenement": "Mr Egg Lab event",
       "evenementFr": "Événement Mr Egg Lab",
-      "emoji": "🥚",
-      "retire": true,
-      "_aide": "Retiré du jeu : les pets du Mr Egg Lab l'ont perdu à la mise à jour de décembre 2026."
+      "emoji": "🥚"
     },
     {
       "nom": "Santa",
