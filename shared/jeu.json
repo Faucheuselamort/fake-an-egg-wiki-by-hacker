@@ -1600,6 +1600,17 @@
           "pet": "Moose",
           "valeur": 500,
           "rarete": "Epic"
+        },
+        {
+          "etape": 2,
+          "date": "2026-12-02",
+          "ingredients": [
+            "Cow",
+            "Goat"
+          ],
+          "pet": null,
+          "rarete": null,
+          "valeur": null
         }
       ],
       "deblocage": {

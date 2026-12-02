@@ -10,15 +10,15 @@ import CompteARebours from '@/components/CompteARebours';
 // ---------- Données ----------
 type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null };
 type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
-type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string; rarete?: string | null; valeur?: number | null };
+type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; rarete?: string | null; valeur?: number | null };
 const LABS = JEU.labs as Lab[];
 const traitDe = (nom?: string | null) => JEU.traits.find(x => x.nom === nom);
 
 const PETS_CLASSIQUES: Fiche[] = JEU.categories.flatMap(c => c.pets.map((p: { nom: string; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, valeur: p.valeur ?? null, bat: c.bat })));
 const PETS_METEO: Fiche[] = JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur ?? null, meteo: m.nom })));
 // Valeur d'un pet de labo telle que l'Index l'affiche : avec le trait du labo s'il en a un
-const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).map(r => ({
-  nom: r.pet, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
+const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).filter(r => r.pet).map(r => ({
+  nom: r.pet as string, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
   valeur: r.valeur != null ? r.valeur * (traitDe(lab.trait)?.multiplicateur ?? 1) : null,
 }));
 const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...LABS.flatMap(petsDuLab)];
@@ -318,7 +318,7 @@ function ContenuLab({ lab, grille }: { lab: Lab; grille: (l: Fiche[]) => React.R
                   <tr key={r.etape}>
                     <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
                     <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
-                    <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet ? <>{r.pet} {trait?.emoji}</> : <span className="sous">{t('wiki.labUnknown')}</span>}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
                   </tr>
                 ))}
               </tbody>
