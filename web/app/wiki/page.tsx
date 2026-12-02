@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { useT, useLangue } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
 import { formater } from '@/lib/valeur';
+import CompteARebours from '@/components/CompteARebours';
 
 type Pet = { nom: string; prix?: number; timer?: number; valeur?: number };
 const parSec = (v?: number) => (v != null ? `${formater(v)}/s` : null);
@@ -151,6 +152,12 @@ export default function Wiki() {
                   {lab.total && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.labCount', { n: lab.total, e: fr ? lab.etapeFr : lab.etape })}</span>}
                   {trait ? <span className="pastille" style={{ marginLeft: 10 }}>{trait.emoji} {trait.nom} x{trait.multiplicateur}</span> : <span className="sous" style={{ marginLeft: 10, fontWeight: 400, fontSize: '.85rem' }}>{t('wiki.labNoTrait')}</span>}
                 </h3>
+                {(lab as { deblocage?: { heure: number; fuseau: string } }).deblocage && (
+                  <p style={{ margin: '0 0 12px', display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+                    <span className="sous">{(lab as { etapeNom?: { en: string; fr: string } }).etapeNom?.[langue]}</span>
+                    <CompteARebours heure={(lab as { deblocage: { heure: number } }).deblocage.heure} fuseau={(lab as { deblocage: { fuseau: string } }).deblocage.fuseau} />
+                  </p>
+                )}
                 {lab.recettes.length ? (
                   <table className="tableau">
                     <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>

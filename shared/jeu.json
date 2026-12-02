@@ -1603,7 +1603,16 @@
           "valeur": 500,
           "rarete": "Epic"
         }
-      ]
+      ],
+      "deblocage": {
+        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à minuit (heure de Paris), d'après le compte à rebours du jeu.",
+        "heure": 0,
+        "fuseau": "Europe/Paris"
+      },
+      "etapeNom": {
+        "en": "Surface → one floor per day",
+        "fr": "Surface → un étage par jour"
+      }
     },
     {
       "nom": "Mr Egg Lab",
