@@ -928,7 +928,9 @@
       "multiplicateur": 2,
       "evenement": "Mr Egg Lab event",
       "evenementFr": "Événement Mr Egg Lab",
-      "emoji": "🥚"
+      "emoji": "🥚",
+      "retire": true,
+      "_aide": "Retiré du jeu : les pets du Mr Egg Lab l'ont perdu à la mise à jour de décembre 2026."
     },
     {
       "nom": "Santa",
@@ -1607,11 +1609,50 @@
       "nom": "Mr Egg Lab",
       "nomFr": "Labo de Mr Egg",
       "emoji": "🥚",
-      "trait": "Mr Egg",
+      "trait": null,
       "etape": "floor",
       "etapeFr": "étage",
       "total": 5,
-      "recettes": []
+      "recettes": [
+        {
+          "etape": 1,
+          "ingredients": null,
+          "pet": "Platypus",
+          "rarete": "Exotic",
+          "valeur": 255000
+        },
+        {
+          "etape": 2,
+          "ingredients": null,
+          "pet": "Blue Whale",
+          "rarete": "Divine",
+          "valeur": 650000
+        },
+        {
+          "etape": 3,
+          "ingredients": null,
+          "pet": "Chameleon",
+          "rarete": "Celestial",
+          "valeur": 1600000
+        },
+        {
+          "etape": 4,
+          "ingredients": null,
+          "pet": "Kraken King",
+          "rarete": "Admin",
+          "valeur": 5000000
+        },
+        {
+          "etape": 5,
+          "ingredients": null,
+          "pet": "Salamander",
+          "rarete": "Hacker",
+          "valeur": 11000000
+        }
+      ],
+      "traitRetire": "Mr Egg",
+      "sansTraits": true,
+      "_aide": "Les pets du Mr Egg Lab ont perdu le trait Mr Egg (mise à jour de décembre 2026) : leur valeur est la valeur de base, et ils ne peuvent avoir AUCUN trait. ingredients = null : recette pas encore connue."
     }
   ]
 }

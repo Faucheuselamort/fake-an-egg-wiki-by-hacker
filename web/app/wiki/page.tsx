@@ -24,7 +24,7 @@ function Rarete({ r }: { r: string }) {
 const TOUS_PETS = [
   ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map(p => ({ nom: p.nom, rarete: p.rarete, meteo: m.nom }))),
-  ...JEU.labs.flatMap(lab => lab.recettes.map(r => ({ nom: r.pet, rarete: (r as { rarete?: string }).rarete || lab.nom, meteo: null as string | null }))),
+  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string }[]).map(r => ({ nom: r.pet, rarete: (r as { rarete?: string }).rarete || lab.nom, meteo: null as string | null }))),
 ];
 
 export default function Wiki() {
@@ -126,7 +126,7 @@ export default function Wiki() {
               <tbody>
                 {JEU.traits.map(tr => (
                   <tr key={tr.nom}>
-                    <td style={{ fontWeight: 600 }}>{tr.emoji} {tr.nom}</td>
+                    <td style={{ fontWeight: 600, opacity: (tr as { retire?: boolean }).retire ? .55 : 1 }}>{tr.emoji} {tr.nom}{(tr as { retire?: boolean }).retire && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.removed')}</span>}</td>
                     <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>x{tr.multiplicateur}</td>
                     <td style={{ color: 'var(--doux)' }}>
                       {'source' in tr && tr.source ? t('wiki.duringWeather', { m: nomMeteo(tr.source) })
@@ -149,16 +149,16 @@ export default function Wiki() {
               <div key={lab.nom} className="carte" style={{ marginBottom: 16, overflowX: 'auto' }}>
                 <h3 style={{ marginTop: 0 }}>{lab.emoji} {fr ? lab.nomFr : lab.nom}
                   {lab.total && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.labCount', { n: lab.total, e: fr ? lab.etapeFr : lab.etape })}</span>}
-                  {trait && <span className="pastille" style={{ marginLeft: 10 }}>{trait.emoji} {trait.nom} x{trait.multiplicateur}</span>}
+                  {trait ? <span className="pastille" style={{ marginLeft: 10 }}>{trait.emoji} {trait.nom} x{trait.multiplicateur}</span> : <span className="sous" style={{ marginLeft: 10, fontWeight: 400, fontSize: '.85rem' }}>{t('wiki.labNoTrait')}</span>}
                 </h3>
                 {lab.recettes.length ? (
                   <table className="tableau">
                     <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>
                     <tbody>
-                      {(lab.recettes as { etape: number; date?: string; ingredients: string[]; pet: string; rarete?: string | null; valeur?: number | null }[]).map(r => (
+                      {(lab.recettes as { etape: number; date?: string; ingredients: string[] | null; pet: string; rarete?: string | null; valeur?: number | null }[]).map(r => (
                         <tr key={r.etape}>
                           <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
-                          <td>{r.ingredients.join(' + ')}</td>
+                          <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
                           <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
                         </tr>
                       ))}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useT } from '@/lib/i18n';
 import JEU from '../../shared/jeu.json';
-import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, valeurLigne, formater, extraSerie, type Ligne, type InfoPet } from '@/lib/valeur';
+import { PETS, trouverPet, traitsLimites, peutMuter, aUneSerie, traitAutorise, TRAITS_ACTIFS, valeurLigne, formater, extraSerie, type Ligne, type InfoPet } from '@/lib/valeur';
 
 export const nouvelleLigne = (pet = ''): Ligne => ({ id: Math.random().toString(36).slice(2, 9), pet, prixManuel: '', mutation: 'Normal', traits: [], serie: '', quantite: 1 });
 
@@ -115,9 +115,9 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
                 ) : <span className="sous">{t('trade.noMutation')}</span>}
               </div>
               <div>
-                <div className="lbl-mini">{t('trade.traits')} <span className="sous">· {p.traitImpose ? t('trade.traitsLab', { t: p.traitImpose }) : traitsLimites(p) ? t('trade.traitsLimit') : t('trade.traitsAll', { n: JEU.traits.length })}</span></div>
+                <div className="lbl-mini">{t('trade.traits')} <span className="sous">· {p.sansTraits ? t('trade.traitsNone') : p.traitImpose ? t('trade.traitsLab', { t: p.traitImpose }) : traitsLimites(p) ? t('trade.traitsLimit') : t('trade.traitsAll', { n: TRAITS_ACTIFS.length })}</span></div>
                 <div className="puces-filtre">
-                  {JEU.traits.map(tr => {
+                  {TRAITS_ACTIFS.map(tr => {
                     const actif = l.traits.includes(tr.nom);
                     return (
                       <button key={tr.nom} type="button" aria-pressed={actif} disabled={actif ? tr.nom === p.traitImpose : !traitAutorise(p, l.traits, tr.nom)}
