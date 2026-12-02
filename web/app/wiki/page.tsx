@@ -1,44 +1,222 @@
 'use client';
-import { useMemo, useState } from 'react';
+// Wiki présenté comme l'Index du jeu : onglets à gauche, cartes de pets au centre, fiche du pet choisi à droite.
+import { useEffect, useMemo, useState } from 'react';
 import { useT, useLangue } from '@/lib/i18n';
 import JEU from '../../../shared/jeu.json';
 import { formater } from '@/lib/valeur';
+import { fondCarte, imagePet } from '@/components/PetEditeur';
 import CompteARebours from '@/components/CompteARebours';
 
-type Pet = { nom: string; prix?: number; timer?: number; valeur?: number };
-const parSec = (v?: number) => (v != null ? `${formater(v)}/s` : null);
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
-const imagePet = (n: string) => `${BASE}/pets/${n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}.webp`;
-const Vignette = ({ nom }: { nom: string }) => <img className="vignette-pet" src={imagePet(nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />;
+// ---------- Données ----------
+type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null };
+type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
+type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string; rarete?: string | null; valeur?: number | null };
+const LABS = JEU.labs as Lab[];
+const traitDe = (nom?: string | null) => JEU.traits.find(x => x.nom === nom);
 
-// Pastille de rareté aux couleurs du jeu
+const PETS_CLASSIQUES: Fiche[] = JEU.categories.flatMap(c => c.pets.map((p: { nom: string; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, valeur: p.valeur ?? null, bat: c.bat })));
+const PETS_METEO: Fiche[] = JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur ?? null, meteo: m.nom })));
+// Valeur d'un pet de labo telle que l'Index l'affiche : avec le trait du labo s'il en a un
+const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).map(r => ({
+  nom: r.pet, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
+  valeur: r.valeur != null ? r.valeur * (traitDe(lab.trait)?.multiplicateur ?? 1) : null,
+}));
+const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...LABS.flatMap(petsDuLab)];
+
+// ---------- Onglets (comme les boutons à gauche de l'Index) ----------
+const ONGLETS = [
+  { id: 'pets', cle: 'wiki.pets', icone: '🐾' },
+  { id: 'weather', cle: 'wiki.weather', icone: '🌪️' },
+  { id: 'traits', cle: 'wiki.traits', icone: '✨' },
+  { id: 'rebirth', cle: 'wiki.rebirths', icone: '♻️' },
+  { id: 'bats', cle: 'wiki.bats', icone: '🏏' },
+  { id: 'halloween', cle: 'wiki.halloween', icone: '🎃' },
+  { id: 'mr-egg-lab', cle: 'wiki.mrEggLab', icone: '🥚' },
+  { id: 'christmas-lab', cle: 'wiki.christmasLab', icone: '🎄' },
+] as const;
+type IdOnglet = (typeof ONGLETS)[number]['id'];
+// Anciens liens (#rebirths, #labs…) vers le bon onglet
+const ALIAS: Record<string, IdOnglet> = { rebirths: 'rebirth', labs: 'christmas-lab', tips: 'pets' };
+const AVEC_FICHE: IdOnglet[] = ['pets', 'weather', 'mr-egg-lab', 'christmas-lab'];
+
+// ---------- Petits composants ----------
 const RAINBOW = 'linear-gradient(90deg,#ff4d4d,#ffb84d,#f5ff4d,#4dff88,#4dc3ff,#b84dff)';
 const CLAIRS = ['Common', 'Uncommon', 'Divine', 'Hacker', 'Ancient', 'Mythic'];
 function styleRarete(r: string): React.CSSProperties {
   const c = JEU.raretes.find(x => x.nom === r)?.couleur || '#2a3d2c';
   return { background: c === 'rainbow' ? RAINBOW : c, color: CLAIRS.includes(r) ? '#021004' : '#fff', border: r === 'Secret' ? '1px solid #8a8a8a' : 0 };
 }
-function Rarete({ r }: { r: string }) {
-  return <span className="pastille" style={styleRarete(r)}>{r}</span>;
+const Rarete = ({ r }: { r: string }) => <span className="pastille" style={styleRarete(r)}>{r}</span>;
+const Image = ({ nom, className }: { nom: string; className: string }) => (
+  <img className={className} src={imagePet(nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
+);
+
+function Tuile({ f, actif, onClick }: { f: Fiche; actif: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className={`carte-pet idx-tuile${actif ? ' actif' : ''}`} style={{ background: fondCarte({ nom: f.nom, rarete: f.rarete, prix: null, meteo: null }, 'Normal') }} onClick={onClick} aria-pressed={actif}>
+      <Image nom={f.nom} className="cp-image" />
+      {f.trait && <span className="cp-traits">{traitDe(f.trait)?.emoji}</span>}
+      <span className="cp-nom">{f.nom}</span>
+    </button>
+  );
 }
 
-const TOUS_PETS = [
-  ...JEU.categories.flatMap(c => c.pets.map((p: Pet) => ({ ...p, rarete: c.rarete, meteo: null as string | null }))),
-  ...JEU.meteos.flatMap(m => (m.pets || []).map(p => ({ nom: p.nom, rarete: p.rarete, meteo: m.nom }))),
-  ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string }[]).map(r => ({ nom: r.pet, rarete: (r as { rarete?: string }).rarete || lab.nom, meteo: null as string | null }))),
-];
+// Bandeau de section, comme « Common ……… EQUIP » dans l'Index
+function Bandeau({ titre, couleur, droite }: { titre: React.ReactNode; couleur?: React.CSSProperties; droite?: React.ReactNode }) {
+  return <div className="idx-bandeau" style={couleur}><span>{titre}</span>{droite && <span className="idx-bandeau-droite">{droite}</span>}</div>;
+}
 
 export default function Wiki() {
   const t = useT();
   const { langue } = useLangue();
   const fr = langue === 'fr';
+  const [onglet, setOnglet] = useState<IdOnglet>('pets');
+  const [choisi, setChoisi] = useState<Fiche>(PETS_CLASSIQUES[0]);
   const [q, setQ] = useState('');
-  const [filtre, setFiltre] = useState<string>('');
   const nomMeteo = (nom: string) => { const m = JEU.meteos.find(x => x.nom === nom); return m ? (fr ? m.nomFr : m.nom) : nom; };
 
+  // L'onglet suit l'adresse (#traits, #christmas-lab…) pour pouvoir partager un lien
+  const choisirOnglet = (id: IdOnglet) => {
+    setOnglet(id);
+    const premier = id === 'weather' ? PETS_METEO[0] : id === 'mr-egg-lab' ? petsDuLab(LABS[1])[0] : id === 'christmas-lab' ? petsDuLab(LABS[0])[0] : id === 'pets' ? PETS_CLASSIQUES[0] : null;
+    if (premier) setChoisi(premier);
+  };
+  useEffect(() => {
+    const lire = () => {
+      const h = decodeURIComponent(location.hash.slice(1));
+      const id = (ALIAS[h] || h) as IdOnglet;
+      if (ONGLETS.some(o => o.id === id)) choisirOnglet(id);
+    };
+    lire();
+    window.addEventListener('hashchange', lire);
+    return () => window.removeEventListener('hashchange', lire);
+  }, []);
+  const ouvrir = (id: IdOnglet) => {
+    choisirOnglet(id);
+    history.replaceState(null, '', `#${id}`);
+  };
+
   const recherche = q.trim().toLowerCase();
-  const resultats = useMemo(() => TOUS_PETS.filter(p => p.nom.toLowerCase().includes(recherche)), [recherche]);
-  const totalPets = TOUS_PETS.length;
+  const resultats = useMemo(() => TOUTES.filter(p => p.nom.toLowerCase().includes(recherche)), [recherche]);
+  const avecFiche = AVEC_FICHE.includes(onglet);
+
+  // Sur téléphone la fiche est en haut de la fenêtre : on la ramène à l'écran quand on touche un pet
+  const voir = (f: Fiche) => {
+    setChoisi(f);
+    if (window.matchMedia('(max-width: 860px)').matches) document.querySelector('.idx-fiche')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+  const grille = (liste: Fiche[]) => (
+    <div className="idx-grille">{liste.map(f => <Tuile key={`${f.nom}-${f.lab || f.meteo || ''}`} f={f} actif={choisi.nom === f.nom} onClick={() => voir(f)} />)}</div>
+  );
+
+  // ---------- Contenu de chaque onglet ----------
+  const contenu = () => {
+    switch (onglet) {
+      case 'pets':
+        return (
+          <>
+            <input className="idx-recherche" type="text" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wiki.search')} aria-label={t('wiki.search')} />
+            {recherche ? (resultats.length ? grille(resultats) : <p className="vide">{t('wiki.noResult')}</p>)
+              : JEU.categories.map(c => (
+                <section key={c.rarete} className="idx-section">
+                  <Bandeau titre={c.rarete} couleur={{ background: styleRarete(c.rarete).background }} droite={c.bat ? `🏏 ${c.bat}` : t('wiki.noBat')} />
+                  {grille(PETS_CLASSIQUES.filter(p => p.rarete === c.rarete))}
+                </section>
+              ))}
+          </>
+        );
+      case 'weather':
+        return (
+          <>
+            <p className="sous idx-texte">{t('wiki.weatherPetsLead')} {t('wiki.weatherNote')}</p>
+            {JEU.meteos.map(m => (
+              <section key={m.nom} className="idx-section">
+                <Bandeau titre={<>{m.emoji} {fr ? m.nomFr : m.nom}</>}
+                  droite={<>{m.trait ? `${traitDe(m.trait)?.emoji ?? ''} ${m.trait}${m.multiplicateur ? ` x${m.multiplicateur}` : ''}` : m.nom === 'Black Hole' ? t('wiki.noTrait') : t('wiki.unknownTrait')}{m.evenement ? ` · ${fr ? m.evenementFr : m.evenement}` : ''}</>} />
+                {m.pets?.length ? grille(PETS_METEO.filter(p => p.meteo === m.nom)) : <p className="vide">{t('wiki.petsUnknown')}</p>}
+              </section>
+            ))}
+          </>
+        );
+      case 'traits':
+        return (
+          <>
+            <p className="sous idx-texte">{t('wiki.traitsLead')}</p>
+            <div className="idx-traits">
+              {JEU.traits.map(tr => (
+                <div key={tr.nom} className="idx-trait">
+                  <span className="idx-trait-emoji">{tr.emoji}</span>
+                  <strong>{tr.nom}</strong>
+                  <span className="idx-trait-x">x{tr.multiplicateur}</span>
+                  <span className="sous">
+                    {'source' in tr && tr.source ? t('wiki.duringWeather', { m: nomMeteo(tr.source) })
+                      : <>{fr ? (tr as { evenementFr?: string }).evenementFr : (tr as { evenement?: string }).evenement}</>}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </>
+        );
+      case 'rebirth':
+        return (
+          <>
+            <p className="sous idx-texte">{t('wiki.rebirthsLead')}</p>
+            <div className="idx-tableau">
+              <table className="tableau">
+                <thead><tr><th>{t('th.level')}</th><th>{t('th.petToHatch')}</th><th>{t('th.cost')}</th><th>{t('th.money')}</th><th>{t('th.hatch')}</th><th>{t('th.unlocks')}</th><th>{t('th.skip')}</th></tr></thead>
+                <tbody>
+                  {JEU.rebirths.map(r => (
+                    <tr key={r.niveau}>
+                      <td className="numero" style={{ fontSize: '.9rem' }}>{r.niveau - 1} → {r.niveau}</td>
+                      <td style={{ fontWeight: 600 }}>{r.pet} <Rarete r={r.rarete} /></td>
+                      <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>{formater(r.prix)}</td>
+                      <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>x{r.argent}</td>
+                      <td>x{r.incubation}</td>
+                      <td className="sous">{(r.debloque as { en: string; fr: string }[]).map(d => d[langue]).join(', ') || '—'}</td>
+                      <td className="sous">{r.robux} R$</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Bandeau titre={<>🥚 {t('wiki.eggTitle')}</>} />
+            <p className="sous idx-texte">{t('wiki.eggLead')}</p>
+            <div className="idx-tableau">
+              <table className="tableau" style={{ maxWidth: 460 }}>
+                <thead><tr><th>{t('th.rarity')}</th><th>{t('th.level')}</th></tr></thead>
+                <tbody>
+                  {JEU.transformationOeuf.map(x => (
+                    <tr key={x.rarete}><td><Rarete r={x.rarete} /></td><td className="numero" style={{ fontSize: '.9rem' }}>{x.rebirth ?? t('wiki.eggRobux', { r: `${(x as { robux?: number }).robux} R$` })}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        );
+      case 'bats':
+        return (
+          <>
+            <p className="sous idx-texte">{t('wiki.batsLead')}</p>
+            <div className="idx-traits">
+              <div className="idx-trait"><span className="idx-trait-emoji">🏏</span><strong>{JEU.batDepart}</strong><span className="sous">{t('wiki.startBat')}</span></div>
+              {JEU.categories.filter(c => c.bat).map(c => (
+                <div key={c.bat} className="idx-trait"><span className="idx-trait-emoji">🏏</span><strong>{c.bat}</strong><Rarete r={c.rarete} /></div>
+              ))}
+            </div>
+          </>
+        );
+      case 'halloween':
+        return (
+          <div className="idx-bientot">
+            <span style={{ fontSize: '3rem' }}>🎃</span>
+            <p>{t('wiki.halloweenSoon')}</p>
+          </div>
+        );
+      case 'mr-egg-lab':
+      case 'christmas-lab':
+        return <ContenuLab lab={onglet === 'mr-egg-lab' ? LABS[1] : LABS[0]} grille={grille} />;
+    }
+  };
 
   return (
     <section className="section">
@@ -49,220 +227,105 @@ export default function Wiki() {
           {t('wiki.lead', { jeu: JEU.jeu.nom, studio: JEU.jeu.studio })}{' '}
           <a href={JEU.jeu.lienRoblox} style={{ color: 'var(--jaune)' }}>{t('wiki.play')}</a>
         </p>
-        <nav className="wiki-nav wiki-nav-colle">
-          <a href="#pets">🐾 {t('wiki.pets')}</a>
-          <a href="#weather">🌪️ {t('wiki.weather')}</a>
-          <a href="#traits">✨ {t('wiki.traits')}</a>
-          <a href="#labs">🧪 {t('wiki.labs')}</a>
-          <a href="#rebirths">♻️ {t('wiki.rebirths')}</a>
-          <a href="#bats">🏏 {t('wiki.bats')}</a>
-          <a href="#tips">💡 {t('wiki.tips')}</a>
-        </nav>
 
-        {/* ---------- PETS ---------- */}
-        <div className="ancre bloc-wiki" id="pets">
-          <h2>🐾 {t('wiki.pets')}</h2>
-          <p className="sous">{t('wiki.petsLead', { n: totalPets, c: JEU.categories.length })}</p>
-          <div className="filtres">
-            <input type="text" value={q} onChange={e => setQ(e.target.value)} placeholder={t('wiki.search')} aria-label={t('wiki.search')} />
-            <div className="puces-filtre">
-              <button type="button" aria-pressed={filtre === ''} onClick={() => setFiltre('')}>{t('wiki.all')}</button>
-              {JEU.categories.map(c => <button key={c.rarete} type="button" aria-pressed={filtre === c.rarete} onClick={() => setFiltre(c.rarete)}>{c.rarete}</button>)}
-              <button type="button" aria-pressed={filtre === 'meteo'} onClick={() => setFiltre('meteo')}>{t('wiki.weatherPets')}</button>
-            </div>
-          </div>
-
-          {recherche ? (
-            resultats.length ? (
-              <div className="grille-pets">
-                {resultats.map(p => (
-                  <div key={p.nom} className="tuile-pet">
-                    <Vignette nom={p.nom} />
-                    <strong>{p.nom}</strong>
-                    <Rarete r={p.rarete} />
-                    {p.meteo ? <span className="sous">{t('wiki.from', { m: nomMeteo(p.meteo) })}</span> : null}
-                  </div>
-                ))}
-              </div>
-            ) : <p className="vide">{t('wiki.noResult')}</p>
-          ) : filtre === 'meteo' ? (
-            <MeteosPets fr={fr} />
-          ) : (
-            <div className="grille deux">
-              {JEU.categories.filter(c => !filtre || c.rarete === filtre).map(c => (
-                <div key={c.rarete} className="carte categorie">
-                  <div className="bandeau-rarete" style={styleRarete(c.rarete)}>
-                    <span>{c.rarete}</span>
-                    <span className="bat-badge">{c.bat ? `🏏 ${c.bat}` : t('wiki.noBat')}</span>
-                  </div>
-                  <div className="grille-pets">
-                    {c.pets.map((p: Pet) => (
-                      <div key={p.nom} className="tuile-pet">
-                        <Vignette nom={p.nom} />
-                        <strong>{p.nom}</strong>
-                        {p.valeur != null && <span className="valeur-pet">{parSec(p.valeur)}</span>}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* ---------- MÉTÉOS ---------- */}
-        <div className="ancre bloc-wiki" id="weather">
-          <h2>🌪️ {t('wiki.weather')}</h2>
-          <p className="sous">{t('wiki.weatherPetsLead')} {t('wiki.weatherNote')}</p>
-          <MeteosPets fr={fr} />
-        </div>
-
-        {/* ---------- TRAITS ---------- */}
-        <div className="ancre bloc-wiki" id="traits">
-          <h2>✨ {t('wiki.traits')}</h2>
-          <p className="sous">{t('wiki.traitsLead')}</p>
-          <div className="carte" style={{ overflowX: 'auto' }}>
-            <table className="tableau">
-              <thead><tr><th>{t('th.trait')}</th><th>{t('th.multi')}</th><th>{t('wiki.howToGet')}</th></tr></thead>
-              <tbody>
-                {JEU.traits.map(tr => (
-                  <tr key={tr.nom}>
-                    <td style={{ fontWeight: 600, opacity: (tr as { retire?: boolean }).retire ? .55 : 1 }}>{tr.emoji} {tr.nom}{(tr as { retire?: boolean }).retire && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.removed')}</span>}</td>
-                    <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>x{tr.multiplicateur}</td>
-                    <td style={{ color: 'var(--doux)' }}>
-                      {'source' in tr && tr.source ? t('wiki.duringWeather', { m: nomMeteo(tr.source) })
-                        : <><span className="pastille evenement">{t('wiki.event')}</span> {fr ? (tr as { evenementFr?: string }).evenementFr : (tr as { evenement?: string }).evenement}</>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* ---------- RENAISSANCES ---------- */}
-        <div className="ancre bloc-wiki" id="labs">
-          <h2>🧪 {t('wiki.labs')}</h2>
-          <p className="sous">{t('wiki.labsLead')}</p>
-          {JEU.labs.map(lab => {
-            const trait = JEU.traits.find(x => x.nom === lab.trait);
-            return (
-              <div key={lab.nom} className="carte" style={{ marginBottom: 16, overflowX: 'auto' }}>
-                <h3 style={{ marginTop: 0 }}>{lab.emoji} {fr ? lab.nomFr : lab.nom}
-                  {lab.total && <span className="sous" style={{ fontWeight: 400 }}> · {t('wiki.labCount', { n: lab.total, e: fr ? lab.etapeFr : lab.etape })}</span>}
-                  {trait ? <span className="pastille" style={{ marginLeft: 10 }}>{trait.emoji} {trait.nom} x{trait.multiplicateur}</span> : <span className="sous" style={{ marginLeft: 10, fontWeight: 400, fontSize: '.85rem' }}>{t('wiki.labNoTrait')}</span>}
-                </h3>
-                {(lab as { deblocage?: { heure: number; fuseau: string } }).deblocage && (
-                  <p style={{ margin: '0 0 12px', display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
-                    <span className="sous">{(lab as { etapeNom?: { en: string; fr: string } }).etapeNom?.[langue]}</span>
-                    <CompteARebours heure={(lab as { deblocage: { heure: number } }).deblocage.heure} fuseau={(lab as { deblocage: { fuseau: string } }).deblocage.fuseau} />
-                  </p>
-                )}
-                {lab.recettes.length ? (
-                  <table className="tableau">
-                    <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>
-                    <tbody>
-                      {(lab.recettes as { etape: number; date?: string; ingredients: string[] | null; pet: string; rarete?: string | null; valeur?: number | null }[]).map(r => (
-                        <tr key={r.etape}>
-                          <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
-                          <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
-                          <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                ) : <p className="sous" style={{ margin: 0 }}>{t('wiki.labSoon')}</p>}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="ancre bloc-wiki" id="rebirths">
-          <h2>♻️ {t('wiki.rebirths')}</h2>
-          <p className="sous">{t('wiki.rebirthsLead')}</p>
-          <div className="carte" style={{ overflowX: 'auto' }}>
-            <table className="tableau">
-              <thead><tr><th>{t('th.level')}</th><th>{t('th.petToHatch')}</th><th>{t('th.cost')}</th><th>{t('th.money')}</th><th>{t('th.hatch')}</th><th>{t('th.unlocks')}</th><th>{t('th.skip')}</th></tr></thead>
-              <tbody>
-                {JEU.rebirths.map(r => (
-                  <tr key={r.niveau}>
-                    <td className="numero" style={{ fontSize: '.9rem' }}>{r.niveau - 1} → {r.niveau}</td>
-                    <td style={{ fontWeight: 600 }}>{r.pet} <Rarete r={r.rarete} /></td>
-                    <td style={{ color: 'var(--jaune)', fontWeight: 700 }}>{formater(r.prix)}</td>
-                    <td style={{ color: 'var(--vert, #39ff6a)', fontWeight: 700 }}>x{r.argent}</td>
-                    <td>x{r.incubation}</td>
-                    <td className="sous">{(r.debloque as { en: string; fr: string }[]).map(d => d[langue]).join(', ') || '—'}</td>
-                    <td className="sous">{r.robux} R$</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <h3 style={{ marginTop: 22 }}>🥚 {t('wiki.eggTitle')}</h3>
-          <p className="sous">{t('wiki.eggLead')}</p>
-          <div className="carte" style={{ overflowX: 'auto' }}>
-            <table className="tableau" style={{ maxWidth: 460 }}>
-              <thead><tr><th>{t('th.rarity')}</th><th>{t('th.level')}</th></tr></thead>
-              <tbody>
-                {JEU.transformationOeuf.map(x => (
-                  <tr key={x.rarete}><td><Rarete r={x.rarete} /></td><td className="numero" style={{ fontSize: '.9rem' }}>{x.rebirth ?? t('wiki.eggRobux', { r: `${(x as { robux?: number }).robux} R$` })}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* ---------- BATS ---------- */}
-        <div className="ancre bloc-wiki" id="bats">
-          <h2>🏏 {t('wiki.bats')}</h2>
-          <p className="sous">{t('wiki.batsLead')}</p>
-          <div className="grille-pets">
-            <div className="tuile-pet"><strong>🏏 {JEU.batDepart}</strong><span className="sous">{t('wiki.startBat')}</span></div>
-            {JEU.categories.filter(c => c.bat).map(c => (
-              <div key={c.bat} className="tuile-pet"><strong>🏏 {c.bat}</strong><Rarete r={c.rarete} /></div>
+        <div className="idx">
+          <nav className="idx-onglets" aria-label={t('wiki.title')}>
+            {ONGLETS.map(o => (
+              <button key={o.id} type="button" className="idx-onglet" aria-pressed={onglet === o.id} onClick={() => ouvrir(o.id)}>
+                <span aria-hidden>{o.icone}</span> {t(o.cle)}
+              </button>
             ))}
+          </nav>
+
+          <div className="fenetre-trade idx-fenetre">
+            <div className="fenetre-titre">
+              <span className="fenetre-icone">📘</span>
+              <h1>Index</h1>
+              <span className="idx-compte">{t('wiki.indexCount', { n: TOUTES.length })}</span>
+            </div>
+            <div className={`idx-corps${avecFiche ? '' : ' sans-fiche'}`}>
+              <div className="idx-contenu">{contenu()}</div>
+              {avecFiche && <FichePet f={choisi} nomMeteo={nomMeteo} />}
+            </div>
           </div>
         </div>
 
-        {/* ---------- ASTUCES ---------- */}
-        <div className="ancre bloc-wiki" id="tips">
-          <h2>💡 {t('wiki.tips')}</h2>
-          <div className="carte">
-            <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 8 }}>
-              {(fr ? JEU.astucesFr : JEU.astucesEn).map(a => <li key={a}>{a}</li>)}
-            </ul>
-            <p className="maj">{t('wiki.help')}</p>
-          </div>
+        <div className="carte" style={{ marginTop: 22 }}>
+          <h3 style={{ marginTop: 0 }}>💡 {t('wiki.tips')}</h3>
+          <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 8 }}>
+            {(fr ? JEU.astucesFr : JEU.astucesEn).map(a => <li key={a}>{a}</li>)}
+          </ul>
+          <p className="maj">{t('wiki.help')}</p>
         </div>
       </div>
     </section>
   );
 }
 
-function MeteosPets({ fr }: { fr: boolean }) {
+// Fiche à droite : nom, rareté, grande image et $/s, comme dans l'Index
+function FichePet({ f, nomMeteo }: { f: Fiche; nomMeteo: (n: string) => string }) {
   const t = useT();
+  const { langue } = useLangue();
+  const lab = LABS.find(l => l.nom === f.lab);
+  const trait = traitDe(f.trait);
   return (
-    <div className="grille deux">
-      {JEU.meteos.map(m => (
-        <div key={m.nom} className="carte">
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-            <span style={{ fontSize: '1.6rem' }}>{m.emoji}</span>
-            <div>
-              <strong style={{ fontFamily: 'var(--titre)', fontSize: '1.05rem' }}>{fr ? m.nomFr : m.nom}</strong>
-              <div className="sous">
-                {m.trait ? <>{t('th.trait')} {m.trait}</> : m.nom === 'Black Hole' ? t('wiki.noTrait') : t('wiki.unknownTrait')}
-                {m.evenement ? <> · <span className="pastille evenement">{fr ? m.evenementFr : m.evenement}</span></> : null}
-              </div>
-            </div>
-            {m.multiplicateur ? <span className="multi" style={{ marginLeft: 'auto' }}>x{m.multiplicateur}</span> : null}
-          </div>
-          {m.pets?.length ? (
-            <div className="grille-pets quatre">
-              {m.pets.map(p => <div key={p.nom} className="tuile-pet"><Vignette nom={p.nom} /><strong>{p.nom}</strong><Rarete r={p.rarete} />{'valeur' in p && <span className="valeur-pet">{parSec((p as { valeur?: number }).valeur)}</span>}</div>)}
-            </div>
-          ) : <p className="vide" style={{ margin: 0 }}>{t('wiki.petsUnknown')}</p>}
+    <aside className="idx-fiche">
+      <div className="idx-fiche-haut" style={{ background: fondCarte({ nom: f.nom, rarete: f.rarete, prix: null, meteo: null }, 'Normal') }}>
+        <strong className="idx-fiche-nom">{f.nom}</strong>
+        <span className="idx-fiche-rarete">{f.rarete}</span>
+        <div className="idx-fiche-image">
+          <Image nom={f.nom} className="idx-fiche-img" />
+          <span className="idx-fiche-valeur">{f.valeur != null ? `$${formater(f.valeur).replace(/^\$/, '')}/s` : '?'}</span>
         </div>
-      ))}
-    </div>
+      </div>
+      <div className="idx-fiche-bas">
+        <span className="idx-fiche-titre">{t('wiki.rewards')}</span>
+        {f.bat !== undefined && <span>🏏 {f.bat ? f.bat : t('wiki.noBat')}</span>}
+        {f.meteo && <span>🌪️ {t('wiki.from', { m: nomMeteo(f.meteo) })}</span>}
+        {lab && <span>{lab.emoji} {langue === 'fr' ? lab.nomFr : lab.nom}</span>}
+        {trait && <span>{trait.emoji} {trait.nom} x{trait.multiplicateur} ({t('wiki.included')})</span>}
+        {lab?.sansTraits && <span className="sous">{t('wiki.labNoTrait')}</span>}
+      </div>
+    </aside>
+  );
+}
+
+function ContenuLab({ lab, grille }: { lab: Lab; grille: (l: Fiche[]) => React.ReactNode }) {
+  const t = useT();
+  const { langue } = useLangue();
+  const fr = langue === 'fr';
+  const trait = traitDe(lab.trait);
+  const recettes = lab.recettes as Recette[];
+  return (
+    <>
+      <Bandeau titre={<>{lab.emoji} {fr ? lab.nomFr : lab.nom}{lab.total ? ` · ${t('wiki.labCount', { n: lab.total, e: fr ? lab.etapeFr : lab.etape })}` : ''}</>}
+        droite={trait ? `${trait.emoji} ${trait.nom} x${trait.multiplicateur}` : t('wiki.labNoTrait')} />
+      <p className="sous idx-texte">{t('wiki.labsLead')}</p>
+      {lab.deblocage && (
+        <p className="idx-texte" style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+          <span className="sous">{lab.etapeNom?.[langue]}</span>
+          <CompteARebours heure={lab.deblocage.heure} fuseau={lab.deblocage.fuseau} />
+        </p>
+      )}
+      {recettes.length ? (
+        <>
+          {grille(petsDuLab(lab))}
+          <div className="idx-tableau" style={{ marginTop: 14 }}>
+            <table className="tableau">
+              <thead><tr><th>{fr ? lab.etapeFr : lab.etape}</th><th>{t('wiki.labGive')}</th><th>{t('wiki.labGet')}</th></tr></thead>
+              <tbody>
+                {recettes.map(r => (
+                  <tr key={r.etape}>
+                    <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
+                    <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet} {trait?.emoji}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : <p className="vide">{t('wiki.labSoon')}</p>}
+    </>
   );
 }
