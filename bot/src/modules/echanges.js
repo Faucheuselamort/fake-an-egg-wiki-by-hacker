@@ -5,7 +5,7 @@ const { embed, nombre } = require('../outils');
 const JEU = require('../../../shared/jeu.json');
 const CONFIG_SITE = (() => { try { return require('../../../web/site.config.json'); } catch { return {}; } })();
 
-const SITE = (process.env.SITE_URL || CONFIG_SITE.urlSite || 'https://faucheuselamort.github.io/fake-an-egg-wiki-by-hacker').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || CONFIG_SITE.urlSite || 'https://faucheuselamort.github.io/fake-an-egg-wiki-by-hacker').replace(/\/$/, '').replace(/^(?!https?:\/\/)/, 'https://');
 const MUT = Object.fromEntries(JEU.mutations.map(m => [m.nom, m.multiplicateur]));
 const TRAITS = Object.fromEntries(JEU.traits.map(t => [t.nom, t]));
 
@@ -18,7 +18,22 @@ function lignePet(l) {
   return `• ${qte}${mut}**${l.pet || '?'}**${serie}${traits ? ` · ${traits}` : ''}`;
 }
 const liste = (ls) => (Array.isArray(ls) && ls.length ? ls.map(lignePet).join('\n') : '—').slice(0, 1024);
-const qui = (nom, discord, roblox) => `<@${discord}>${nom ? ` (${nom})` : ''}${roblox ? `\nRoblox : **${roblox}**` : ''}`;
+const qui = (nom, discord, roblox) => `<@${discord}>${nom ? ` (${nom})` : ''}${roblox ? `\nRoblox: **${roblox}**` : ''}`;
+
+// Textes des MP, dans la langue que chaque joueur utilisait sur le site (anglais par défaut)
+const TXT = {
+  en: {
+    tAuteur: '🤝 Your trade was accepted!', dAuteur: (q) => `${q}\naccepted your trade on the site. Meet in game to do it.`,
+    tAccepteur: '✅ Trade accepted', dAccepteur: (q) => `You accepted the trade of ${q}.\nThey have just been notified. Meet in game to do it.`,
+    donnes: '📤 You give', recois: '📥 You get', pied: 'Fake an Egg · Trading Plaza', mpFermes: '(your DMs are closed)',
+  },
+  fr: {
+    tAuteur: '🤝 Ton trade a été accepté !', dAuteur: (q) => `${q}\na accepté ton trade sur le site. Retrouvez-vous en jeu pour le faire.`,
+    tAccepteur: '✅ Trade accepté', dAccepteur: (q) => `Tu as accepté le trade de ${q}.\nIl vient d'être prévenu. Retrouvez-vous en jeu pour le faire.`,
+    donnes: '📤 Tu donnes', recois: '📥 Tu reçois', pied: 'Fake an Egg · Trading Plaza', mpFermes: '(vos MP sont fermés)',
+  },
+};
+const txt = (l) => TXT[l] || TXT.en;
 
 async function envoyerMP(client, idDiscord, contenu) {
   if (!idDiscord) return false;
@@ -46,24 +61,25 @@ async function notifierTrades(client) {
     if (!pris?.length) continue;
     const conf = {};
     const lien = `${SITE}/echanges/`;
+    const A = txt(o.auteur_langue), B = txt(o.accepteur_langue);
     const pourAuteur = embed(conf, {
-      titre: '🤝 Ton trade a été accepté !',
-      description: `${qui(o.accepteur_nom, o.accepteur_discord, o.accepteur_roblox)}\na accepté ton trade sur le site. Retrouvez-vous en jeu pour le faire.`,
-      champs: [{ nom: '📤 Tu donnes', valeur: liste(o.donne), inline: true }, { nom: '📥 Tu reçois', valeur: liste(o.veut), inline: true }],
-      pied: 'Fake an Egg · Trading Plaza',
+      titre: A.tAuteur,
+      description: A.dAuteur(qui(o.accepteur_nom, o.accepteur_discord, o.accepteur_roblox)),
+      champs: [{ nom: A.donnes, valeur: liste(o.donne), inline: true }, { nom: A.recois, valeur: liste(o.veut), inline: true }],
+      pied: A.pied,
     });
     const pourAccepteur = embed(conf, {
-      titre: '✅ Trade accepté',
-      description: `Tu as accepté le trade de ${qui(o.auteur_nom, o.auteur_discord, o.auteur_roblox)}.\nIl vient d'être prévenu. Retrouvez-vous en jeu pour le faire.`,
-      champs: [{ nom: '📤 Tu donnes', valeur: liste(o.veut), inline: true }, { nom: '📥 Tu reçois', valeur: liste(o.donne), inline: true }],
-      pied: 'Fake an Egg · Trading Plaza',
+      titre: B.tAccepteur,
+      description: B.dAccepteur(qui(o.auteur_nom, o.auteur_discord, o.auteur_roblox)),
+      champs: [{ nom: B.donnes, valeur: liste(o.veut), inline: true }, { nom: B.recois, valeur: liste(o.donne), inline: true }],
+      pied: B.pied,
     });
     const okA = await envoyerMP(client, o.auteur_discord, { embeds: [pourAuteur], content: lien });
     const okB = await envoyerMP(client, o.accepteur_discord, { embeds: [pourAccepteur] });
     if (!okA || !okB) {
       const s = await salonSecours(client);
       const mentions = [!okA && o.auteur_discord, !okB && o.accepteur_discord].filter(Boolean).map(id => `<@${id}>`).join(' ');
-      if (s) await s.c.send({ content: `${mentions} (vos MP sont fermés)`, embeds: [okA ? pourAccepteur : pourAuteur], allowedMentions: { users: [o.auteur_discord, o.accepteur_discord].filter(Boolean) } }).catch(() => {});
+      if (s) await s.c.send({ content: `${mentions} ${(okA ? B : A).mpFermes}`, embeds: [okA ? pourAccepteur : pourAuteur], allowedMentions: { users: [o.auteur_discord, o.accepteur_discord].filter(Boolean) } }).catch(() => {});
     }
     console.log(`[echanges] trade ${o.id} accepté : MP auteur ${okA ? 'ok' : 'échec'}, MP accepteur ${okB ? 'ok' : 'échec'}`);
   }

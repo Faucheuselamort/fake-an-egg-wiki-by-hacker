@@ -2,7 +2,7 @@
 // Bourse d'échanges : chaque joueur connecté avec Discord publie jusqu'à 5 trades.
 // Les autres peuvent les accepter ; le bot Discord prévient alors les deux joueurs en message privé.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useT } from '@/lib/i18n';
+import { useT, useLangue } from '@/lib/i18n';
 import { OngletsTrade } from '@/components/Nav';
 import { sb, connexion } from '@/lib/supa';
 import { useUtilisateur } from '@/components/Compte';
@@ -156,6 +156,7 @@ function Cote({ titre, lignes, valeur }: { titre: string; lignes: Omit<Ligne, 'i
 // Fenêtre de création : même principe que le Trade (cases « + » et choix des pets)
 function Creation({ onFermer, onPublie }: { onFermer: () => void; onPublie: () => void }) {
   const t = useT();
+  const { langue } = useLangue();
   const [donne, setDonne] = useState<Ligne[]>([]);
   const [veut, setVeut] = useState<Ligne[]>([]);
   const [roblox, setRoblox] = useState('');
@@ -179,7 +180,7 @@ function Creation({ onFermer, onPublie }: { onFermer: () => void; onPublie: () =
   const publier = async () => {
     setEnvoi(true); setErr(null);
     try { localStorage.setItem(CLE_ROBLOX, roblox.trim()); } catch { }
-    const { error } = await sb().from('trade_offres').insert({ donne: sansId(donne), veut: sansId(veut), auteur_roblox: roblox.trim() || null, note: note.trim() || null });
+    const { error } = await sb().from('trade_offres').insert({ donne: sansId(donne), veut: sansId(veut), auteur_roblox: roblox.trim() || null, note: note.trim() || null, auteur_langue: langue });
     setEnvoi(false);
     if (error) setErr(/Maximum/.test(error.message) ? t('ech.max') : error.message); else onPublie();
   };
@@ -242,6 +243,7 @@ function Creation({ onFermer, onPublie }: { onFermer: () => void; onPublie: () =
 // Confirmation avant d'accepter : on demande le pseudo Roblox pour que l'autre te retrouve en jeu
 function Accepter({ o, onFermer, onFini }: { o: Offre; onFermer: () => void; onFini: () => void }) {
   const t = useT();
+  const { langue } = useLangue();
   const [roblox, setRoblox] = useState('');
   const [envoi, setEnvoi] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -250,7 +252,7 @@ function Accepter({ o, onFermer, onFini }: { o: Offre; onFermer: () => void; onF
   const valider = async () => {
     setEnvoi(true); setErr(null);
     try { localStorage.setItem(CLE_ROBLOX, roblox.trim()); } catch { }
-    const { error } = await sb().rpc('accepter_trade', { p_id: o.id, p_roblox: roblox.trim() || null });
+    const { error } = await sb().rpc('accepter_trade', { p_id: o.id, p_roblox: roblox.trim() || null, p_langue: langue });
     setEnvoi(false);
     if (error) setErr(/plus disponible/.test(error.message) ? t('ech.gone') : error.message); else setFait(true);
   };

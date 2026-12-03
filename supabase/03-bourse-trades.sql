@@ -82,3 +82,25 @@ create policy "publier un trade" on public.trade_offres for insert to authentica
   with check (auteur = auth.uid());
 create policy "supprimer son trade" on public.trade_offres for delete to authenticated
   using (auteur = auth.uid() and statut <> 'accepte');
+
+-- Langue de chaque joueur (en/fr) : le bot écrit ses messages privés dans la langue du site de chacun
+alter table public.trade_offres
+  add column if not exists auteur_langue text not null default 'en' check (auteur_langue in ('en','fr')),
+  add column if not exists accepteur_langue text check (accepteur_langue in ('en','fr'));
+drop function if exists public.accepter_trade(uuid, text);
+create or replace function public.accepter_trade(p_id uuid, p_roblox text default null, p_langue text default 'en')
+returns public.trade_offres language plpgsql security definer set search_path = public as $$
+declare i jsonb := public.identite_discord(); r public.trade_offres;
+begin
+  if auth.uid() is null then raise exception 'Connexion Discord requise'; end if;
+  update public.trade_offres set statut = 'accepte', accepteur = auth.uid(),
+    accepteur_discord = i->>'id', accepteur_nom = i->>'nom', accepteur_avatar = i->>'avatar',
+    accepteur_roblox = nullif(left(trim(p_roblox), 40), ''), accepte_le = now(),
+    accepteur_langue = case when p_langue = 'fr' then 'fr' else 'en' end
+  where id = p_id and statut = 'ouvert' and auteur <> auth.uid()
+  returning * into r;
+  if r.id is null then raise exception 'Ce trade n''est plus disponible'; end if;
+  return r;
+end $$;
+revoke execute on function public.accepter_trade(uuid, text, text) from public, anon;
+grant execute on function public.accepter_trade(uuid, text, text) to authenticated;
