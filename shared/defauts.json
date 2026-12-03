@@ -16,7 +16,11 @@
     "spamMessages": 6,
     "spamSecondes": 5,
     "antiLiens": false,
-    "liensAutorises": ["roblox.com", "youtube.com", "youtu.be"],
+    "liensAutorises": [
+      "roblox.com",
+      "youtube.com",
+      "youtu.be"
+    ],
     "antiInvites": true,
     "antiMentions": true,
     "mentionsMax": 5,
@@ -122,6 +126,7 @@
     "salonAdminEgg": "",
     "roleAdminEgg5000": "",
     "roleAdminEgg10000": "",
-    "rolesStaffFae": []
+    "rolesStaffFae": [],
+    "salonTrades": ""
   }
 }

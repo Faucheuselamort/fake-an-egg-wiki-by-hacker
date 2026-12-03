@@ -558,3 +558,36 @@ html, body { overflow-x: clip; max-width: 100%; }
   .idx-onglets { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; }
   .idx-onglet { font-size: .9rem; padding: 8px 6px; }
 }
+
+/* ================= Bourse d'échanges ================= */
+.ech-connexion { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 18px; }
+.ech-entete { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 18px 0 12px; }
+.ech-entete h2 { margin: 0; }
+.ech-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 16px; }
+.ech-offre { display: grid; gap: 10px; padding: 12px 14px; }
+.ech-offre.accepte { box-shadow: 0 0 0 3px #39ff6a, 0 0 22px rgba(57,255,106,.3); }
+.ech-offre-haut, .ech-offre-bas { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.ech-personne { display: flex; gap: 10px; align-items: center; }
+.ech-personne .avatar { width: 34px; height: 34px; }
+.ech-cotes { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: start; }
+.ech-fleche { font: 900 1.6rem var(--titre); color: #b6ff3a; -webkit-text-stroke: 4px #000; paint-order: stroke fill; align-self: center; }
+.ech-cote { display: grid; gap: 6px; padding: 8px; border: 3px solid #000; border-radius: 12px; background: rgba(0,0,0,.3); }
+.ech-cote .joueur-nom { font-size: 1rem; }
+.ech-cote .joueur-valeur { font-size: .85rem; }
+.ech-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.ech-cases .cp-nom { font-size: .72rem; -webkit-text-stroke: 3px #000; }
+.ech-cases .cp-valeur { font-size: .66rem; -webkit-text-stroke: 3px #000; }
+.ech-note { margin: 0; font-size: .92rem; color: var(--doux); }
+.ech-verdict { font: 800 .95rem var(--titre); padding: 4px 10px; border: 3px solid #000; border-radius: 8px; color: #fff; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+.ech-verdict.gagne { background: linear-gradient(#9cff3a, #42c21f); }
+.ech-verdict.juste { background: linear-gradient(#ffe14d, #e0a800); }
+.ech-verdict.perd { background: linear-gradient(#ff6b6b, #c41f1f); }
+.ech-accepte { font-weight: 700; color: #39ff6a; }
+.ech-champs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.ech-creation { width: min(980px, 100%); }
+@media (max-width: 700px) {
+  .ech-grille { grid-template-columns: 1fr; }
+  .ech-champs { grid-template-columns: 1fr; }
+  .ech-cotes { grid-template-columns: 1fr; }
+  .ech-fleche { justify-self: center; transform: rotate(90deg); }
+}
