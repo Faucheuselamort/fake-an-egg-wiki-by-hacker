@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { useT } from '@/lib/i18n';
+import { OngletsTrade } from '@/components/Nav';
 import JEU from '../../../shared/jeu.json';
 import { CartePet, Editeur, nouvelleLigne } from '@/components/PetEditeur';
 import { valeurLigne, formater, verdict, accumulation, effetLeaderboard, parPet, serieRareDonnee, type Ligne } from '@/lib/valeur';
@@ -54,6 +55,7 @@ export default function Trade() {
   return (
     <section className="section">
       <div className="conteneur">
+        <OngletsTrade />
         <div className="fenetre-trade">
           <div className="fenetre-titre">
             <span className="fenetre-icone">⇄</span>

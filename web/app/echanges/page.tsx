@@ -3,6 +3,7 @@
 // Les autres peuvent les accepter ; le bot Discord prévient alors les deux joueurs en message privé.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useT } from '@/lib/i18n';
+import { OngletsTrade } from '@/components/Nav';
 import { sb, connexion } from '@/lib/supa';
 import { useUtilisateur } from '@/components/Compte';
 import { CartePet, Editeur, nouvelleLigne } from '@/components/PetEditeur';
@@ -54,6 +55,7 @@ export default function Echanges() {
   return (
     <section className="section">
       <div className="conteneur">
+        <OngletsTrade />
         <div className="etiquette">fae://trades</div>
         <h1>🤝 {t('ech.title')}</h1>
         <p className="intro">{t('ech.lead')}</p>

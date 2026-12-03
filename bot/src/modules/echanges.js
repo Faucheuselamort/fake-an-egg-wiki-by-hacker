@@ -1,4 +1,4 @@
-// Bourse d'échanges du site : quand un joueur accepte le trade d'un autre,
+// Trading Plaza du site : quand un joueur accepte le trade d'un autre,
 // le bot prévient les deux joueurs en message privé (et dans un salon si les MP sont fermés).
 const { db, getConfig } = require('../config');
 const { embed, nombre } = require('../outils');
@@ -50,13 +50,13 @@ async function notifierTrades(client) {
       titre: '🤝 Ton trade a été accepté !',
       description: `${qui(o.accepteur_nom, o.accepteur_discord, o.accepteur_roblox)}\na accepté ton trade sur le site. Retrouvez-vous en jeu pour le faire.`,
       champs: [{ nom: '📤 Tu donnes', valeur: liste(o.donne), inline: true }, { nom: '📥 Tu reçois', valeur: liste(o.veut), inline: true }],
-      pied: 'Fake an Egg · Bourse d\'échanges',
+      pied: 'Fake an Egg · Trading Plaza',
     });
     const pourAccepteur = embed(conf, {
       titre: '✅ Trade accepté',
       description: `Tu as accepté le trade de ${qui(o.auteur_nom, o.auteur_discord, o.auteur_roblox)}.\nIl vient d'être prévenu. Retrouvez-vous en jeu pour le faire.`,
       champs: [{ nom: '📤 Tu donnes', valeur: liste(o.veut), inline: true }, { nom: '📥 Tu reçois', valeur: liste(o.donne), inline: true }],
-      pied: 'Fake an Egg · Bourse d\'échanges',
+      pied: 'Fake an Egg · Trading Plaza',
     });
     const okA = await envoyerMP(client, o.auteur_discord, { embeds: [pourAuteur], content: lien });
     const okB = await envoyerMP(client, o.accepteur_discord, { embeds: [pourAccepteur] });

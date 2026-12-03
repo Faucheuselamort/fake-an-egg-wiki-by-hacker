@@ -559,7 +559,7 @@ html, body { overflow-x: clip; max-width: 100%; }
   .idx-onglet { font-size: .9rem; padding: 8px 6px; }
 }
 
-/* ================= Bourse d'échanges ================= */
+/* ================= Trading Plaza ================= */
 .ech-connexion { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-top: 18px; }
 .ech-entete { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 18px 0 12px; }
 .ech-entete h2 { margin: 0; }
@@ -591,3 +591,16 @@ html, body { overflow-x: clip; max-width: 100%; }
   .ech-cotes { grid-template-columns: 1fr; }
   .ech-fleche { justify-self: center; transform: rotate(90deg); }
 }
+
+/* ================= Menu Trade (Trade calculator / Trading Plaza) ================= */
+.nav-deroulant { padding: 8px 12px; border: 0; border-radius: 10px; background: none; color: var(--doux); font: 500 1rem var(--texte-police, inherit); font-family: inherit; cursor: pointer; white-space: nowrap; flex: 0 0 auto; }
+.nav-deroulant:hover, .nav-deroulant[aria-current=page], .nav-deroulant[aria-expanded=true] { color: var(--texte); background: var(--carte); }
+.nav-chevron { display: inline-block; font-size: .75em; transition: transform .15s; }
+.nav-deroulant[aria-expanded=true] .nav-chevron { transform: rotate(180deg); }
+.nav-menu { position: fixed; z-index: 80; display: grid; gap: 4px; min-width: 220px; padding: 6px; border: 1px solid var(--vert); border-radius: 12px; background: #061008; box-shadow: 0 12px 40px rgba(0,0,0,.6), 0 0 18px rgba(57,255,106,.18); }
+.nav-menu a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px; color: var(--texte); font-weight: 600; white-space: nowrap; }
+.nav-menu a:hover, .nav-menu a[aria-current=page] { background: rgba(57,255,106,.12); color: #b6ff3a; }
+.onglets-trade { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 18px; border: 1px solid var(--bord, #1d5a27); border-radius: 12px; background: rgba(0,0,0,.35); max-width: 100%; overflow-x: auto; }
+.onglets-trade a { padding: 8px 14px; border-radius: 8px; color: var(--doux); font-weight: 600; white-space: nowrap; }
+.onglets-trade a[aria-selected=true] { background: linear-gradient(#9cff3a, #42c21f); color: #021004; }
+@media (max-width: 760px) { .nav-deroulant { padding: 6px 8px; font-size: .9rem; } }
