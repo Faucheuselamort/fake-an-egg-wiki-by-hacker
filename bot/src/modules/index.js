@@ -10,5 +10,6 @@ module.exports = [
   require('./giveaways'),
   require('./communaute'),
   require('./fae'),
+  require('./echanges'),
   require('./synchro'),
 ];

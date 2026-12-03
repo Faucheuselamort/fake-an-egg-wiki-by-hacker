@@ -1,0 +1,84 @@
+-- Bourse d'échanges : chaque joueur connecté avec Discord publie jusqu'à 5 trades ouverts ;
+-- un autre joueur les accepte, puis le bot prévient les deux en message privé.
+create table if not exists public.trade_offres (
+  id uuid primary key default gen_random_uuid(),
+  auteur uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  auteur_discord text, auteur_nom text, auteur_avatar text,
+  auteur_roblox text check (char_length(auteur_roblox) <= 40),
+  donne jsonb not null default '[]'::jsonb,
+  veut jsonb not null default '[]'::jsonb,
+  note text check (char_length(note) <= 200),
+  statut text not null default 'ouvert' check (statut in ('ouvert','accepte','annule')),
+  accepteur uuid references auth.users(id) on delete set null,
+  accepteur_discord text, accepteur_nom text, accepteur_avatar text, accepteur_roblox text,
+  accepte_le timestamptz,
+  notifie boolean not null default false,
+  created_at timestamptz not null default now(),
+  check (jsonb_typeof(donne) = 'array' and jsonb_typeof(veut) = 'array'
+         and jsonb_array_length(donne) between 1 and 8 and jsonb_array_length(veut) between 1 and 8)
+);
+create index if not exists trade_offres_statut on public.trade_offres (statut, created_at desc);
+create index if not exists trade_offres_auteur on public.trade_offres (auteur, statut);
+create index if not exists trade_offres_a_notifier on public.trade_offres (notifie) where statut = 'accepte' and notifie = false;
+
+-- Identité Discord lue dans la session (impossible à falsifier depuis le site)
+create or replace function public.identite_discord()
+returns jsonb language sql stable as $$
+  select jsonb_build_object(
+    'id', coalesce(auth.jwt()->'user_metadata'->>'provider_id', auth.jwt()->'user_metadata'->>'sub'),
+    'nom', coalesce(auth.jwt()->'user_metadata'->'custom_claims'->>'global_name', auth.jwt()->'user_metadata'->>'full_name', auth.jwt()->'user_metadata'->>'name'),
+    'avatar', auth.jwt()->'user_metadata'->>'avatar_url');
+$$;
+
+create or replace function public.trade_offres_avant_ajout()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare i jsonb := public.identite_discord();
+begin
+  if auth.uid() is null then raise exception 'Connexion Discord requise'; end if;
+  if (select count(*) from public.trade_offres where auteur = auth.uid() and statut = 'ouvert') >= 5 then
+    raise exception 'Maximum 5 trades ouverts';
+  end if;
+  new.auteur := auth.uid();
+  new.auteur_discord := i->>'id'; new.auteur_nom := i->>'nom'; new.auteur_avatar := i->>'avatar';
+  new.statut := 'ouvert'; new.accepteur := null; new.accepteur_discord := null; new.accepteur_nom := null;
+  new.accepteur_avatar := null; new.accepteur_roblox := null; new.accepte_le := null; new.notifie := false;
+  new.created_at := now();
+  return new;
+end $$;
+drop trigger if exists trade_offres_avant_ajout on public.trade_offres;
+create trigger trade_offres_avant_ajout before insert on public.trade_offres
+  for each row execute function public.trade_offres_avant_ajout();
+
+create or replace function public.accepter_trade(p_id uuid, p_roblox text default null)
+returns public.trade_offres language plpgsql security definer set search_path = public as $$
+declare i jsonb := public.identite_discord(); r public.trade_offres;
+begin
+  if auth.uid() is null then raise exception 'Connexion Discord requise'; end if;
+  update public.trade_offres set statut = 'accepte', accepteur = auth.uid(),
+    accepteur_discord = i->>'id', accepteur_nom = i->>'nom', accepteur_avatar = i->>'avatar',
+    accepteur_roblox = nullif(left(trim(p_roblox), 40), ''), accepte_le = now()
+  where id = p_id and statut = 'ouvert' and auteur <> auth.uid()
+  returning * into r;
+  if r.id is null then raise exception 'Ce trade n''est plus disponible'; end if;
+  return r;
+end $$;
+
+create or replace function public.annuler_trade(p_id uuid)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  update public.trade_offres set statut = 'annule' where id = p_id and auteur = auth.uid() and statut = 'ouvert';
+end $$;
+
+revoke all on function public.accepter_trade(uuid, text) from anon;
+revoke all on function public.annuler_trade(uuid) from anon;
+
+alter table public.trade_offres enable row level security;
+drop policy if exists "voir les trades" on public.trade_offres;
+drop policy if exists "publier un trade" on public.trade_offres;
+drop policy if exists "supprimer son trade" on public.trade_offres;
+create policy "voir les trades" on public.trade_offres for select to anon, authenticated
+  using (statut = 'ouvert' or auteur = auth.uid() or accepteur = auth.uid());
+create policy "publier un trade" on public.trade_offres for insert to authenticated
+  with check (auteur = auth.uid());
+create policy "supprimer son trade" on public.trade_offres for delete to authenticated
+  using (auteur = auth.uid() and statut <> 'accepte');

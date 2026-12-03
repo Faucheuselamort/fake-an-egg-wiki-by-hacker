@@ -198,6 +198,7 @@ export const MODULES: Module[] = [
       { cle: 'roleAdminEgg5000', type: 'role', label: 'Rôle pingué à 5 000 hatch' },
       { cle: 'roleAdminEgg10000', type: 'role', label: 'Rôle pingué à 10 000 hatch' },
       { cle: 'rolesStaffFae', type: 'roles', label: 'Rôles qui peuvent saisir météo / stock (/fae)' },
+      { cle: 'salonTrades', type: 'salon', label: 'Salon de secours de la Trading Plaza', aide: 'Le bot prévient les joueurs en MP quand un trade est accepté ; si leurs MP sont fermés, il les mentionne ici.' },
     ],
   },
 ];
