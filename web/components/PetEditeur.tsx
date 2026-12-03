@@ -33,7 +33,8 @@ export function CartePet({ l, onClick, revenu }: { l: Ligne; onClick?: () => voi
     <button className={`carte-pet ${MUT_CLASSE[l.mutation] || ''}`} style={{ background: fondCarte(p, 'Normal') }} onClick={onClick} title={`${l.pet} · ${l.mutation}${l.traits.length ? ` · ${l.traits.join(', ')}` : ''}`}>
       {p && <img className="cp-image" src={imagePet(p.nom)} alt="" loading="lazy" onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />}
       <span className="cp-valeur">{v != null ? `${formater(v)}${t('trade.perSec')}` : '?'}</span>
-      {l.traits.length > 0 && <span className="cp-traits">{l.traits.slice(0, 3).map(n => <span key={n}>{emojiTrait(n)}</span>)}{l.traits.length > 3 && <span className="cp-plus">+{l.traits.length - 3}</span>}</span>}
+      {/* le trait imposé d'un pet de labo (ex. Santa) est déjà dessiné sur son image : pas d'emoji en plus */}
+      {(() => { const tr = l.traits.filter(n => n !== p?.traitImpose); return tr.length > 0 && <span className="cp-traits">{tr.slice(0, 3).map(n => <span key={n}>{emojiTrait(n)}</span>)}{tr.length > 3 && <span className="cp-plus">+{tr.length - 3}</span>}</span>; })()}
       {!revenu && l.serie && p && aUneSerie(p) && <span className="cp-serie">#{l.serie}{valeurLigne(l).prixLibre ? ' 💬' : ''}</span>}
       <span className="cp-nom">{l.mutation !== 'Normal' ? '✦' : ''}{l.pet}</span>
     </button>

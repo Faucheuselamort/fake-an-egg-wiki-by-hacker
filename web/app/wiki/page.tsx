@@ -55,7 +55,6 @@ function Tuile({ f, actif, onClick }: { f: Fiche; actif: boolean; onClick: () =>
   return (
     <button type="button" className={`carte-pet idx-tuile${actif ? ' actif' : ''}`} style={{ background: fondCarte({ nom: f.nom, rarete: f.rarete, prix: null, meteo: null }, 'Normal') }} onClick={onClick} aria-pressed={actif}>
       <Image nom={f.nom} className="cp-image" />
-      {f.trait && <span className="cp-traits">{traitDe(f.trait)?.emoji}</span>}
       <span className="cp-nom">{f.nom}</span>
     </button>
   );
@@ -318,7 +317,7 @@ function ContenuLab({ lab, grille }: { lab: Lab; grille: (l: Fiche[]) => React.R
                   <tr key={r.etape}>
                     <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
                     <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
-                    <td style={{ fontWeight: 600 }}>{r.pet ? <>{r.pet} {trait?.emoji}</> : <span className="sous">{t('wiki.labUnknown')}</span>}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet ? <>{r.pet}</> : <span className="sous">{t('wiki.labUnknown')}</span>}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
                   </tr>
                 ))}
               </tbody>

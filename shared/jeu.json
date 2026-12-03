@@ -1608,9 +1608,9 @@
             "Cow",
             "Goat"
           ],
-          "pet": null,
-          "rarete": null,
-          "valeur": null
+          "pet": "Polar Bear",
+          "rarete": "Epic",
+          "valeur": 900
         }
       ],
       "deblocage": {
