@@ -82,3 +82,7 @@ create policy "publier un trade" on public.trade_offres for insert to authentica
   with check (auteur = auth.uid());
 create policy "supprimer son trade" on public.trade_offres for delete to authenticated
   using (auteur = auth.uid() and statut <> 'accepte');
+revoke execute on function public.accepter_trade(uuid, text) from public, anon;
+revoke execute on function public.annuler_trade(uuid) from public, anon;
+grant execute on function public.accepter_trade(uuid, text) to authenticated;
+grant execute on function public.annuler_trade(uuid) to authenticated;
