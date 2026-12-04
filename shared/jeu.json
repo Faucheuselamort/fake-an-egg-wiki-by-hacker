@@ -1611,6 +1611,18 @@
           "pet": "Polar Bear",
           "rarete": "Epic",
           "valeur": 900
+        },
+        {
+          "etape": 3,
+          "date": "2026-12-03",
+          "ingredients": [
+            "Horse",
+            "Llama",
+            "Zebra"
+          ],
+          "pet": "Pony",
+          "rarete": "Epic",
+          "valeur": 5000
         }
       ],
       "deblocage": {
