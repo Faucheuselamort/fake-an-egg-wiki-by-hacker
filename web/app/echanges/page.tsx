@@ -22,6 +22,27 @@ const total = (ls: Omit<Ligne, 'id'>[]) => ls.reduce((s, l) => s + (valeurLigne(
 const sansId = (ls: Ligne[]) => ls.map(({ id, ...r }) => r);
 const CLE_ROBLOX = 'fae-roblox';
 
+// Lien d'invitation du serveur Discord (créé et publié par le bot)
+function useInvitation() {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    Promise.resolve(sb().from('fae_etat').select('valeur').eq('cle', 'invite_serveur').maybeSingle())
+      .then(({ data }) => setUrl((data?.valeur as { url?: string } | null)?.url || null));
+  }, []);
+  return url;
+}
+
+// Bandeau « rejoins le serveur » avec le bouton d'invitation
+function Rejoindre({ invite, texte }: { invite: string | null; texte: string }) {
+  const t = useT();
+  return (
+    <div className="carte ech-rejoindre">
+      <p style={{ margin: 0 }}>🔒 {texte}</p>
+      {invite ? <a className="btn principal" href={invite} target="_blank" rel="noreferrer">{t('ech.joinBtn')}</a> : <span className="sous">{t('ech.noInvite')}</span>}
+    </div>
+  );
+}
+
 export default function Echanges() {
   const t = useT();
   const user = useUtilisateur();
@@ -30,6 +51,16 @@ export default function Echanges() {
   const [creation, setCreation] = useState(false);
   const [accepter, setAccepter] = useState<Offre | null>(null);
   const [filtre, setFiltre] = useState('');
+  const invite = useInvitation();
+  // null = on ne sait pas encore ; false = pas sur le serveur Discord (ni publier ni accepter)
+  const [membre, setMembre] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (!user) return;
+    const verifier = () => Promise.resolve(sb().rpc('suis_membre')).then(({ data, error }) => setMembre(error ? null : !!data));
+    verifier();
+    window.addEventListener('focus', verifier); // il revient sur l'onglet après avoir rejoint le serveur
+    return () => window.removeEventListener('focus', verifier);
+  }, [user]);
 
   const charger = useCallback(async () => {
     const { data, error } = await sb().from('trade_offres').select('*').order('created_at', { ascending: false }).limit(200);
@@ -67,11 +98,13 @@ export default function Echanges() {
           </div>
         )}
 
+        {user && membre === false && <Rejoindre invite={invite} texte={t('ech.joinToPost')} />}
+
         {user && (
           <div className="ech-mes">
             <div className="ech-entete">
               <h2>{t('ech.mine')} <span className="sous">({ouverts}/{MAX_TRADES})</span></h2>
-              <button className="btn principal" disabled={ouverts >= MAX_TRADES} onClick={() => setCreation(true)}>+ {t('ech.new')}</button>
+              <button className="btn principal" disabled={ouverts >= MAX_TRADES || membre === false} onClick={() => setCreation(true)}>+ {t('ech.new')}</button>
             </div>
             {ouverts >= MAX_TRADES && <p className="sous">{t('ech.max')}</p>}
             {miens.length || acceptesParMoi.length ? (
@@ -96,7 +129,7 @@ export default function Echanges() {
       </div>
 
       {creation && <Creation onFermer={() => setCreation(false)} onPublie={() => { setCreation(false); charger(); }} />}
-      {accepter && <Accepter o={accepter} onFermer={() => setAccepter(null)} onFini={() => { setAccepter(null); charger(); }} />}
+      {accepter && <Accepter o={accepter} invite={invite} onFermer={() => setAccepter(null)} onFini={() => { setAccepter(null); charger(); }} />}
     </section>
   );
 }
@@ -182,7 +215,7 @@ function Creation({ onFermer, onPublie }: { onFermer: () => void; onPublie: () =
     try { localStorage.setItem(CLE_ROBLOX, roblox.trim()); } catch { }
     const { error } = await sb().from('trade_offres').insert({ donne: sansId(donne), veut: sansId(veut), auteur_roblox: roblox.trim() || null, note: note.trim() || null, auteur_langue: langue });
     setEnvoi(false);
-    if (error) setErr(/Maximum/.test(error.message) ? t('ech.max') : error.message); else onPublie();
+    if (error) setErr(/NOT_MEMBER/.test(error.message) ? t('ech.joinToPost') : /Maximum/.test(error.message) ? t('ech.max') : error.message); else onPublie();
   };
 
   const colonne = (cote: 'donne' | 'veut', titre: string) => (
@@ -241,20 +274,26 @@ function Creation({ onFermer, onPublie }: { onFermer: () => void; onPublie: () =
 }
 
 // Confirmation avant d'accepter : on demande le pseudo Roblox pour que l'autre te retrouve en jeu
-function Accepter({ o, onFermer, onFini }: { o: Offre; onFermer: () => void; onFini: () => void }) {
+function Accepter({ o, invite, onFermer, onFini }: { o: Offre; invite: string | null; onFermer: () => void; onFini: () => void }) {
   const t = useT();
   const { langue } = useLangue();
   const [roblox, setRoblox] = useState('');
   const [envoi, setEnvoi] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [fait, setFait] = useState(false);
+  const [pasMembre, setPasMembre] = useState(false);
   useEffect(() => { try { setRoblox(localStorage.getItem(CLE_ROBLOX) || ''); } catch { } }, []);
   const valider = async () => {
     setEnvoi(true); setErr(null);
     try { localStorage.setItem(CLE_ROBLOX, roblox.trim()); } catch { }
     const { error } = await sb().rpc('accepter_trade', { p_id: o.id, p_roblox: roblox.trim() || null, p_langue: langue });
     setEnvoi(false);
-    if (error) setErr(/plus disponible/.test(error.message) ? t('ech.gone') : error.message); else setFait(true);
+    setPasMembre(false);
+    if (!error) return setFait(true);
+    // Pas sur le serveur : le trade n'est PAS accepté ; il faut rejoindre puis ré-accepter
+    if (/AUTHOR_NOT_MEMBER/.test(error.message)) setErr(t('ech.authorLeft'));
+    else if (/NOT_MEMBER/.test(error.message)) setPasMembre(true);
+    else setErr(/plus disponible/.test(error.message) ? t('ech.gone') : error.message);
   };
   return (
     <div className="modale-fond" onClick={e => { if (e.target === e.currentTarget) (fait ? onFini : onFermer)(); }}>
@@ -272,9 +311,10 @@ function Accepter({ o, onFermer, onFini }: { o: Offre; onFermer: () => void; onF
               <label className="champ"><span className="lbl-mini">{t('ech.roblox')}</span>
                 <input type="text" maxLength={40} value={roblox} onChange={e => setRoblox(e.target.value)} placeholder="Hacker" autoFocus /></label>
               {err && <p style={{ color: '#ffb4b6' }}>{err}</p>}
+              {pasMembre && <Rejoindre invite={invite} texte={t('ech.joinToAccept')} />}
               <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 16 }}>
                 <button className="btn" onClick={onFermer}>{t('ech.close')}</button>
-                <button className="btn principal" disabled={envoi} onClick={valider}>{envoi ? '…' : t('ech.confirm')}</button>
+                <button className="btn principal" disabled={envoi} onClick={valider}>{envoi ? '…' : pasMembre ? t('ech.acceptAgain') : t('ech.confirm')}</button>
               </div>
             </>
           )}
