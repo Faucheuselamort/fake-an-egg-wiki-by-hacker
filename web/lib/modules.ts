@@ -170,6 +170,17 @@ export const MODULES: Module[] = [
     ],
   },
   {
+    id: 'ticketsTrade', nom: 'Tickets de trade', emoji: '🤝', groupe: 'Engagement', description: 'Salon privé ouvert automatiquement pour les 2 joueurs quand un trade de la Trading Plaza est accepté.',
+    champs: [
+      { cle: 'actif', type: 'interrupteur', label: 'Activer les tickets de trade' },
+      { cle: 'categorie', type: 'categorie', label: 'Catégorie des tickets de trade', aide: 'Mets-en une différente de celle des tickets de support.' },
+      { cle: 'rolesStaff', type: 'roles', label: 'Rôles du staff (bouton « Call staff »)' },
+      { cle: 'staffVoit', type: 'interrupteur', label: 'Le staff voit tous les tickets de trade', aide: 'Sinon il ne les voit qu\'après un appel avec « Call staff ».' },
+      { cle: 'salonLogs', type: 'salon', label: 'Salon des transcriptions de trade' },
+      { cle: 'heuresInactivite', type: 'nombre', label: 'Fermeture auto après X heures sans message', min: 1, max: 168 },
+    ],
+  },
+  {
     id: 'giveaways', nom: 'Giveaways', emoji: '🎁', groupe: 'Engagement', description: '/giveaway lancer, tirage automatique, reroll.',
     champs: [{ cle: 'rolesGestion', type: 'roles', label: 'Rôles autorisés à lancer des giveaways', aide: 'En plus des membres qui ont « Gérer le serveur »' }],
   },
