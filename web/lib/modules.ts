@@ -13,7 +13,7 @@ export type Champ =
 
 export type Module = { id: keyof typeof DEFAUTS; nom: string; emoji: string; description: string; champs: Champ[]; groupe: string };
 
-const VARIABLES = 'Variables : {membre} {pseudo} {serveur} {nombre}';
+const VARIABLES = 'Variables : {member} {username} {server} {number} (ou en français : {membre} {pseudo} {serveur} {nombre})';
 
 export const MODULES: Module[] = [
   {
