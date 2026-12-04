@@ -19,9 +19,13 @@ function embed(conf, { titre, description, champs, pied, image, miniature } = {}
 const ok = (conf, texte) => embed(conf, { description: `✅ ${texte}` });
 const erreur = (texte) => new EmbedBuilder().setColor(0xE5484D).setDescription(`❌ ${texte}`);
 
-// Remplace {membre}, {pseudo}, {serveur}, {nombre}, {niveau}…
+// Remplace {membre}, {pseudo}, {serveur}, {nombre}, {niveau}… (les noms anglais marchent aussi : {member}, {server}…)
+const ALIAS_VARS = { member: 'membre', user: 'membre', mention: 'membre', username: 'pseudo', name: 'pseudo', server: 'serveur', guild: 'serveur', number: 'nombre', count: 'nombre', membercount: 'nombre', level: 'niveau' };
 function remplir(modele, vars) {
-  return String(modele || '').replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? String(vars[k]) : m));
+  return String(modele || '').replace(/\{(\w+)\}/g, (m, k) => {
+    const cle = vars[k] !== undefined ? k : ALIAS_VARS[k.toLowerCase()];
+    return cle && vars[cle] !== undefined ? String(vars[cle]) : m;
+  });
 }
 
 // "10m", "2h", "1j", "1d", "30s", "1sem" -> millisecondes
