@@ -92,7 +92,12 @@ export const MODULES: Module[] = [
       { cle: 'actif', type: 'interrupteur', label: 'Activer' },
       { cle: 'salon', type: 'salon', label: 'Salon de vérification' },
       { cle: 'role', type: 'role', label: 'Rôle donné après vérification' },
+      { cle: 'titre', type: 'texte', label: 'Titre', max: 256 },
       { cle: 'message', type: 'textarea', label: 'Message', max: 1500 },
+      { cle: 'bouton', type: 'texte', label: 'Texte du bouton', max: 80 },
+      { cle: 'couleur', type: 'choix', label: 'Couleur (bouton et bordure)', options: [{ valeur: 'rouge', label: 'Rouge' }, { valeur: 'vert', label: 'Vert' }, { valeur: 'bleu', label: 'Bleu' }, { valeur: 'gris', label: 'Gris' }] },
+      { cle: 'texteOk', type: 'texte', label: 'Réponse après vérification', max: 300 },
+      { cle: 'texteDeja', type: 'texte', label: 'Réponse si déjà vérifié', max: 300 },
     ],
   },
   {

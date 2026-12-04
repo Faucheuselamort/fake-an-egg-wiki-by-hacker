@@ -60,7 +60,12 @@
     "actif": false,
     "salon": "",
     "role": "",
-    "message": "Clique sur le bouton pour accéder au serveur ✅"
+    "message": "Click the button below to access the server ✅",
+    "titre": "✅ Verification",
+    "bouton": "Verify me",
+    "couleur": "rouge",
+    "texteOk": "Welcome! You now have access to the server.",
+    "texteDeja": "You are already verified."
   },
   "rolesBoutons": {
     "actif": true,

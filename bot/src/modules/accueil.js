@@ -61,10 +61,10 @@ module.exports = {
     },
     verifier: async (i, conf) => {
       const v = conf.verification;
-      if (!v.actif || !v.role) return i.reply({ embeds: [erreur('La vérification n\'est pas configurée.')], ephemeral: true });
-      if (i.member.roles.cache.has(v.role)) return i.reply({ embeds: [ok(conf, 'Tu es déjà vérifié.')], ephemeral: true });
-      await i.member.roles.add(v.role, 'Vérification');
-      return i.reply({ embeds: [ok(conf, 'Bienvenue, tu as maintenant accès au serveur !')], ephemeral: true });
+      if (!v.actif || !v.role) return i.reply({ embeds: [erreur(v.texteNonConfigure || 'Verification is not set up yet.')], ephemeral: true });
+      if (i.member.roles.cache.has(v.role)) return i.reply({ embeds: [ok(conf, v.texteDeja || 'You are already verified.')], ephemeral: true });
+      await i.member.roles.add(v.role, 'Verification');
+      return i.reply({ embeds: [ok(conf, v.texteOk || 'Welcome! You now have access to the server.')], ephemeral: true });
     },
   },
   actions: {
@@ -89,9 +89,13 @@ module.exports = {
       const v = conf.verification;
       const salon = guild.channels.cache.get(v.salon);
       if (!salon?.isTextBased()) throw new Error('Salon de vérification introuvable');
+      // Couleur de l'embed et du bouton : réglables dans le dashboard (rouge par défaut)
+      const COULEURS = { rouge: 0xE5484D, vert: 0x2ECC71, bleu: 0x5865F2, gris: 0x95A5A6 };
+      const e = embed(conf, { titre: v.titre || '✅ Verification', description: v.message });
+      if (COULEURS[v.couleur]) e.setColor(COULEURS[v.couleur]);
       await salon.send({
-        embeds: [embed(conf, { titre: '✅ Vérification', description: v.message })],
-        components: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('verifier').setLabel('Je me vérifie').setStyle(ButtonStyle.Success).setEmoji('✅'))],
+        embeds: [e],
+        components: [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('verifier').setLabel((v.bouton || 'Verify me').slice(0, 80)).setStyle(STYLES[v.couleur] || ButtonStyle.Danger).setEmoji('✅'))],
       });
     },
   },
