@@ -104,3 +104,13 @@ begin
 end $$;
 revoke execute on function public.accepter_trade(uuid, text, text) from public, anon;
 grant execute on function public.accepter_trade(uuid, text, text) to authenticated;
+
+-- Tickets de trade : salon privé ouvert par le bot pour les deux joueurs quand un trade est accepté
+alter table public.trade_offres
+  add column if not exists ticket_guild text,
+  add column if not exists ticket_salon text,
+  add column if not exists ticket_statut text check (ticket_statut in ('ouvert','termine','annule','expire')),
+  add column if not exists auteur_ok boolean not null default false,
+  add column if not exists accepteur_ok boolean not null default false,
+  add column if not exists staff_appele boolean not null default false;
+create index if not exists trade_offres_tickets_ouverts on public.trade_offres (ticket_statut) where ticket_statut = 'ouvert';

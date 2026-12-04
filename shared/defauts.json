@@ -133,5 +133,13 @@
     "roleAdminEgg10000": "",
     "rolesStaffFae": [],
     "salonTrades": ""
+  },
+  "ticketsTrade": {
+    "actif": false,
+    "categorie": "",
+    "rolesStaff": [],
+    "staffVoit": false,
+    "salonLogs": "",
+    "heuresInactivite": 24
   }
 }
