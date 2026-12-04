@@ -46,16 +46,53 @@ async function envoyerMP(client, idDiscord, contenu) {
   try { const u = await client.users.fetch(idDiscord); await u.send(contenu); return true; } catch { return false; }
 }
 
-// Premier serveur où les tickets de trade sont activés ET où les deux joueurs sont membres
+// Serveur où les tickets de trade sont activés, avec les deux joueurs (a / b = null si absent du serveur)
 async function serveurDuTicket(client, o) {
   for (const g of client.guilds.cache.values()) {
     const conf = await getConfig(g.id).catch(() => null);
     if (!conf?.ticketsTrade?.actif) continue;
     const [a, b] = await Promise.all([g.members.fetch(o.auteur_discord).catch(() => null), g.members.fetch(o.accepteur_discord).catch(() => null)]);
-    if (a && b) return { g, conf, a, b };
+    return { g, conf, a, b };
   }
   return null;
 }
+
+// ---------- Membres du serveur (le site s'en sert pour n'autoriser que les membres à publier / accepter) ----------
+async function synchroMembres(guild) {
+  const membres = await guild.members.fetch().catch(e => { console.error('[echanges] membres', e.message); return null; });
+  if (!membres) return;
+  const ids = [...membres.keys()];
+  for (let k = 0; k < ids.length; k += 500) {
+    await db().from('membres_serveur').upsert(ids.slice(k, k + 500).map(user_id => ({ guild_id: guild.id, user_id })), { onConflict: 'guild_id,user_id', ignoreDuplicates: true });
+  }
+  // On retire ceux qui sont partis pendant que le bot était éteint
+  const { data: enBase } = await db().from('membres_serveur').select('user_id').eq('guild_id', guild.id);
+  const partis = (enBase || []).map(x => x.user_id).filter(id => !membres.has(id));
+  for (let k = 0; k < partis.length; k += 200) await db().from('membres_serveur').delete().eq('guild_id', guild.id).in('user_id', partis.slice(k, k + 200));
+  console.log(`[echanges] ${ids.length} membres synchronisés pour ${guild.name}`);
+}
+
+// Lien d'invitation permanent, publié pour le site (fae_etat « invite_serveur ») et utilisé dans les MP
+let INVITE = null;
+async function preparerInvitation(guild) {
+  const { data } = await db().from('fae_etat').select('valeur').eq('cle', 'invite_serveur').maybeSingle();
+  if (data?.valeur?.url) { INVITE = data.valeur.url; return; }
+  const conf = await getConfig(guild.id).catch(() => ({}));
+  const P_INV = P.CreateInstantInvite;
+  const choix = [conf.verification?.salon, guild.rulesChannelId, guild.systemChannelId].map(id => id && guild.channels.cache.get(id))
+    .concat([...guild.channels.cache.values()].filter(c => c.type === ChannelType.GuildText))
+    .find(c => c && c.permissionsFor(guild.members.me)?.has(P_INV));
+  if (!choix) return console.error('[echanges] impossible de créer une invitation (permission « Créer une invitation » manquante)');
+  const inv = await choix.createInvite({ maxAge: 0, maxUses: 0, unique: false, reason: 'Trading Plaza : invitation du site' }).catch(e => { console.error('[echanges] invitation', e.message); return null; });
+  if (!inv) return;
+  INVITE = inv.url;
+  await db().from('fae_etat').upsert({ cle: 'invite_serveur', valeur: { url: inv.url, guild: guild.id }, source: 'bot', updated_at: new Date().toISOString() }, { onConflict: 'cle' });
+}
+
+const TXT_REJOINDRE = {
+  en: (inv) => `🤝 A trade of yours was accepted on the **Trading Plaza**, but you're not on our Discord server anymore.\nJoin it so your private trade ticket can open: ${inv || '(ask the server owner for an invite)'}`,
+  fr: (inv) => `🤝 Un de tes trades a été accepté sur la **Trading Plaza**, mais tu n'es plus sur notre serveur Discord.\nRejoins-le pour que ton ticket de trade privé s'ouvre : ${inv || '(demande une invitation au propriétaire du serveur)'}`,
+};
 
 // Salon de secours (MP fermés) : le premier serveur qui en a configuré un
 async function salonSecours(client) {
@@ -104,6 +141,13 @@ async function ouvrirTicket(client, o) {
   const s = await serveurDuTicket(client, o);
   if (!s) return null;
   const { g, conf, a, b } = s;
+  // Un joueur absent du serveur : on lui envoie juste l'invitation, le ticket s'ouvrira quand il aura rejoint
+  if (!a || !b) {
+    if (!a) await envoyerMP(client, o.auteur_discord, TXT_REJOINDRE[o.auteur_langue === 'fr' ? 'fr' : 'en'](INVITE));
+    if (!b) await envoyerMP(client, o.accepteur_discord, TXT_REJOINDRE[o.accepteur_langue === 'fr' ? 'fr' : 'en'](INVITE));
+    await db().from('trade_offres').update({ ticket_guild: g.id, ticket_statut: 'attente' }).eq('id', o.id);
+    return null;
+  }
   const t = conf.ticketsTrade;
   const staff = (t.rolesStaff || []).filter(r => g.roles.cache.has(r));
   const lecture = [P.ViewChannel, P.SendMessages, P.ReadMessageHistory, P.AttachFiles, P.EmbedLinks];
@@ -248,7 +292,23 @@ async function fermerInactifs(client) {
   }
 }
 
+// Un membre arrive : on l'ajoute à la liste, et on ouvre les tickets qui n'attendaient que lui
+async function arrivee(client, m) {
+  await db().from('membres_serveur').upsert({ guild_id: m.guild.id, user_id: m.id }, { onConflict: 'guild_id,user_id', ignoreDuplicates: true });
+  const { data } = await db().from('trade_offres').select('*').eq('ticket_statut', 'attente').or(`auteur_discord.eq.${m.id},accepteur_discord.eq.${m.id}`);
+  for (const o of data || []) await ouvrirTicket(client, o).catch(e => console.error('[echanges] ticket', e.message));
+}
+// Un membre part : il ne peut plus publier ni accepter, et ses trades ouverts sont retirés de la Plaza
+async function depart(client, m) {
+  await db().from('membres_serveur').delete().eq('guild_id', m.guild.id).eq('user_id', m.id);
+  await db().from('trade_offres').update({ statut: 'annule' }).eq('auteur_discord', m.id).eq('statut', 'ouvert');
+}
+
 module.exports = {
   nom: 'echanges', lignePet, composants,
+  evenements: { guildMemberAdd: arrivee, guildMemberRemove: depart },
+  async demarrer(client) {
+    for (const g of client.guilds.cache.values()) { await synchroMembres(g); await preparerInvitation(g); }
+  },
   minuteurs: [{ intervalle: 10_000, fn: notifierTrades }, { intervalle: 10 * 60_000, fn: fermerInactifs }],
 };

@@ -114,3 +114,62 @@ alter table public.trade_offres
   add column if not exists accepteur_ok boolean not null default false,
   add column if not exists staff_appele boolean not null default false;
 create index if not exists trade_offres_tickets_ouverts on public.trade_offres (ticket_statut) where ticket_statut = 'ouvert';
+-- Membres du serveur Discord, recopiés par le bot : sert à vérifier qu'on est sur le serveur pour publier / accepter un trade
+create table if not exists public.membres_serveur (
+  guild_id text not null,
+  user_id text not null,
+  primary key (guild_id, user_id)
+);
+alter table public.membres_serveur enable row level security; -- aucune règle : seul le bot (clé service) y accède
+
+create or replace function public.est_membre(p_discord text)
+returns boolean language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.membres_serveur m join public.bot_guilds g on g.guild_id = m.guild_id and g.present
+                 where m.user_id = p_discord);
+$$;
+-- Pour le site : « suis-je sur le serveur ? »
+create or replace function public.suis_membre()
+returns boolean language sql stable security definer set search_path = public as $$
+  select public.est_membre(public.identite_discord()->>'id');
+$$;
+revoke execute on function public.est_membre(text) from public, anon, authenticated;
+revoke execute on function public.suis_membre() from public, anon;
+grant execute on function public.suis_membre() to authenticated;
+
+create or replace function public.trade_offres_avant_ajout()
+returns trigger language plpgsql security definer set search_path = public as $$
+declare i jsonb := public.identite_discord();
+begin
+  if auth.uid() is null then raise exception 'Connexion Discord requise'; end if;
+  if not public.est_membre(i->>'id') then raise exception 'NOT_MEMBER'; end if;
+  if (select count(*) from public.trade_offres where auteur = auth.uid() and statut = 'ouvert') >= 5 then
+    raise exception 'Maximum 5 trades ouverts';
+  end if;
+  new.auteur := auth.uid();
+  new.auteur_discord := i->>'id'; new.auteur_nom := i->>'nom'; new.auteur_avatar := i->>'avatar';
+  new.statut := 'ouvert'; new.accepteur := null; new.accepteur_discord := null; new.accepteur_nom := null;
+  new.accepteur_avatar := null; new.accepteur_roblox := null; new.accepte_le := null; new.notifie := false;
+  new.created_at := now();
+  return new;
+end $$;
+
+create or replace function public.accepter_trade(p_id uuid, p_roblox text, p_langue text)
+returns public.trade_offres language plpgsql security definer set search_path = public as $$
+declare i jsonb := public.identite_discord(); r public.trade_offres; v_auteur text;
+begin
+  if auth.uid() is null then raise exception 'Connexion Discord requise'; end if;
+  if not public.est_membre(i->>'id') then raise exception 'NOT_MEMBER'; end if;
+  select t.auteur_discord into v_auteur from public.trade_offres t where t.id = p_id and t.statut = 'ouvert';
+  if v_auteur is not null and not public.est_membre(v_auteur) then raise exception 'AUTHOR_NOT_MEMBER'; end if;
+  update public.trade_offres set statut = 'accepte', accepteur = auth.uid(),
+    accepteur_discord = i->>'id', accepteur_nom = i->>'nom', accepteur_avatar = i->>'avatar',
+    accepteur_roblox = nullif(left(trim(p_roblox), 40), ''), accepte_le = now(),
+    accepteur_langue = case when p_langue = 'fr' then 'fr' else 'en' end
+  where id = p_id and statut = 'ouvert' and auteur <> auth.uid()
+  returning * into r;
+  if r.id is null then raise exception 'Ce trade n''est plus disponible'; end if;
+  return r;
+end $$;
+
+alter table public.trade_offres drop constraint if exists trade_offres_ticket_statut_check;
+alter table public.trade_offres add constraint trade_offres_ticket_statut_check check (ticket_statut in ('attente','ouvert','termine','annule','expire'));

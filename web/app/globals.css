@@ -604,3 +604,5 @@ html, body { overflow-x: clip; max-width: 100%; }
 .onglets-trade a { padding: 8px 14px; border-radius: 8px; color: var(--doux); font-weight: 600; white-space: nowrap; }
 .onglets-trade a[aria-selected=true] { background: linear-gradient(#9cff3a, #42c21f); color: #021004; }
 @media (max-width: 760px) { .nav-deroulant { padding: 6px 8px; font-size: .9rem; } }
+.ech-rejoindre { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 14px 0; border-color: #5865F2; box-shadow: 0 0 18px rgba(88,101,242,.25); }
+.ech-rejoindre .btn.principal { background: #5865F2; border-color: #5865F2; color: #fff; }
