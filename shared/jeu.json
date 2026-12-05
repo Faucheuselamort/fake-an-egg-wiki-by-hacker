@@ -932,7 +932,7 @@
     },
     {
       "nom": "Santa",
-      "multiplicateur": 2,
+      "multiplicateur": 5,
       "evenement": "Christmas Lab event",
       "evenementFr": "Événement Labo de Noël",
       "emoji": "🎅"
@@ -1623,6 +1623,14 @@
           "pet": "Pony",
           "rarete": "Epic",
           "valeur": 5000
+        },
+        {
+          "etape": 4,
+          "date": "2026-12-04",
+          "ingredients": null,
+          "pet": "Puffin",
+          "rarete": "Epic",
+          "valeur": 3500
         }
       ],
       "deblocage": {
