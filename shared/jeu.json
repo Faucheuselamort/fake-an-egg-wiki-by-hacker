@@ -1627,7 +1627,11 @@
         {
           "etape": 4,
           "date": "2026-12-04",
-          "ingredients": null,
+          "ingredients": [
+            "Parrot",
+            "Giraffe",
+            "Capybara"
+          ],
           "pet": "Puffin",
           "rarete": "Epic",
           "valeur": 3500
