@@ -606,3 +606,27 @@ html, body { overflow-x: clip; max-width: 100%; }
 @media (max-width: 760px) { .nav-deroulant { padding: 6px 8px; font-size: .9rem; } }
 .ech-rejoindre { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 14px 0; border-color: #5865F2; box-shadow: 0 0 18px rgba(88,101,242,.25); }
 .ech-rejoindre .btn.principal { background: #5865F2; border-color: #5865F2; color: #fff; }
+
+/* ================= Thème de Noël (1er décembre → 6 janvier) ================= */
+.logo-oeuf { position: relative; display: inline-flex; }
+.bonnet { position: absolute; width: 26px; height: 20px; top: -9px; left: 4px; transform: rotate(-14deg); filter: drop-shadow(0 1px 1px rgba(0,0,0,.5)); pointer-events: none; }
+.neige { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+.bouton-neige { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--bord); background: rgba(3,6,3,.85); font-size: 1.2rem; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+.bouton-neige:hover { border-color: var(--vert); }
+.entete { position: sticky; }
+.guirlande { position: absolute; left: 0; right: 0; bottom: -7px; height: 14px; display: flex; justify-content: space-between; padding: 0 1%; pointer-events: none; overflow: hidden;
+  background: radial-gradient(ellipse at 50% -40%, transparent 60%, rgba(220,255,224,.25) 62%, transparent 66%) 0 0 / 5% 14px repeat-x; }
+.guirlande i { width: 7px; height: 10px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; margin-top: 3px; animation: clignote 1.6s ease-in-out infinite; }
+.guirlande i:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 8px #ff4d6d; }
+.guirlande i:nth-child(4n+2) { background: #39ff6a; box-shadow: 0 0 8px #39ff6a; animation-delay: .4s; }
+.guirlande i:nth-child(4n+3) { background: #ffd84d; box-shadow: 0 0 8px #ffd84d; animation-delay: .8s; }
+.guirlande i:nth-child(4n+4) { background: #4dd8ff; box-shadow: 0 0 8px #4dd8ff; animation-delay: 1.2s; }
+.guirlande i:nth-child(n+21) { display: none; }
+@media (min-width: 900px) { .guirlande i:nth-child(n+21) { display: block; } }
+@keyframes clignote { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .guirlande i { animation: none; } }
+/* Touches de rouge et d'or sur les titres et boutons principaux */
+html.noel .logo .accent { color: #ff4d6d; text-shadow: 0 0 14px rgba(255,77,109,.55); }
+html.noel .fenetre-titre { box-shadow: inset 0 -4px 0 rgba(229,72,77,.55); }
+html.noel .btn.principal { box-shadow: 0 0 0 1px rgba(255,216,77,.35), 0 0 16px rgba(255,77,109,.25); }
+html.noel h1 { text-shadow: 0 0 18px rgba(255,77,109,.25); }

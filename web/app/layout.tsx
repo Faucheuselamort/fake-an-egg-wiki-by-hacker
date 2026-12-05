@@ -8,6 +8,7 @@ import Nav from '@/components/Nav';
 import Compte from '@/components/Compte';
 import Pied from '@/components/Pied';
 import FondHacker from '@/components/FondHacker';
+import { Neige, Guirlande, Bonnet } from '@/components/Noel';
 import { LangueProvider, BoutonLangue } from '@/lib/i18n';
 
 export const metadata: Metadata = {
@@ -20,16 +21,18 @@ export default function Racine({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <body>
         <FondHacker />
+        <Neige />
         <LangueProvider>
           <header className="entete">
             <div className="conteneur">
-              <Link href="/" className="logo" aria-label="Fake an Egg Wiki"><Oeuf /><span className="texte-logo">Fake an Egg <span className="accent">Wiki</span></span></Link>
+              <Link href="/" className="logo" aria-label="Fake an Egg Wiki"><span className="logo-oeuf"><Oeuf /><Bonnet /></span><span className="texte-logo">Fake an Egg <span className="accent">Wiki</span></span></Link>
               <Nav />
               <div className="droite">
                 <BoutonLangue />
                 <Compte />
               </div>
             </div>
+            <Guirlande />
           </header>
           <main>{children}</main>
           <Pied />
