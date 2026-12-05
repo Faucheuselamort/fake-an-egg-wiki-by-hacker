@@ -10,7 +10,7 @@ import { CartePet, Editeur, nouvelleLigne } from '@/components/PetEditeur';
 import { valeurLigne, formater, verdict, type Ligne } from '@/lib/valeur';
 
 const MAX_TRADES = 5;
-const MAX_PETS = 8;
+const MAX_PETS = 4; // comme en jeu : 4 pets maximum par côté
 type Offre = {
   id: string; auteur: string; auteur_nom: string | null; auteur_avatar: string | null; auteur_roblox: string | null;
   donne: Omit<Ligne, 'id'>[]; veut: Omit<Ligne, 'id'>[]; note: string | null;
