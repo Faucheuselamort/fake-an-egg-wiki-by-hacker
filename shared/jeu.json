@@ -1635,6 +1635,18 @@
           "pet": "Puffin",
           "rarete": "Epic",
           "valeur": 3500
+        },
+        {
+          "etape": 5,
+          "date": "2026-12-05",
+          "ingredients": [
+            "Wolf",
+            "Gorilla",
+            "Lion"
+          ],
+          "pet": "Beaver",
+          "rarete": "Legendary",
+          "valeur": 6000
         }
       ],
       "deblocage": {
