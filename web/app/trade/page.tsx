@@ -7,7 +7,7 @@ import { CartePet, Editeur, nouvelleLigne } from '@/components/PetEditeur';
 import { valeurLigne, formater, verdict, accumulation, effetLeaderboard, parPet, serieRareDonnee, type Ligne } from '@/lib/valeur';
 
 // Fenêtre de trade façon jeu : 2 joueurs, des cases « + », des cartes de pets colorées par mutation.
-const MAX_CASES = 8;
+const MAX_CASES = 4; // en jeu, 4 pets maximum par côté dans un trade
 type Etat = { a: Ligne[]; b: Ligne[] };
 
 function lireHash(): Etat | null {
@@ -15,8 +15,8 @@ function lireHash(): Etat | null {
     const h = window.location.hash.slice(1);
     if (!h) return null;
     const d = JSON.parse(decodeURIComponent(escape(atob(h)))) as Etat;
-    const ok = (l: Ligne[]) => Array.isArray(l) && l.length <= MAX_CASES;
-    return ok(d.a) && ok(d.b) ? { a: d.a.map(x => ({ ...nouvelleLigne(), ...x })), b: d.b.map(x => ({ ...nouvelleLigne(), ...x })) } : null;
+    const ok = (l: Ligne[]) => Array.isArray(l);
+    return ok(d.a) && ok(d.b) ? { a: d.a.slice(0, MAX_CASES).map(x => ({ ...nouvelleLigne(), ...x })), b: d.b.slice(0, MAX_CASES).map(x => ({ ...nouvelleLigne(), ...x })) } : null;
   } catch { return null; }
 }
 const ecrireHash = (e: Etat) => btoa(unescape(encodeURIComponent(JSON.stringify({ a: e.a.map(({ id, ...r }) => r), b: e.b.map(({ id, ...r }) => r) }))));

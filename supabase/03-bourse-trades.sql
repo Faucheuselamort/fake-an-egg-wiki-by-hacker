@@ -173,3 +173,6 @@ end $$;
 
 alter table public.trade_offres drop constraint if exists trade_offres_ticket_statut_check;
 alter table public.trade_offres add constraint trade_offres_ticket_statut_check check (ticket_statut in ('attente','ouvert','termine','annule','expire'));
+
+-- Comme en jeu : 4 pets maximum par côté (vérifié dans le déclencheur d'ajout)
+--   if jsonb_array_length(new.donne) > 4 or jsonb_array_length(new.veut) > 4 then raise exception 'Maximum 4 pets par côté'; end if;
