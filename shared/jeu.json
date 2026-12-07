@@ -1708,7 +1708,7 @@
     }
   ],
   "halloween": {
-    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2).",
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Void Stalker Sea (2.6M/3 ≈ 870K), Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern : Diamond + trait Blood (multiplicateur inconnu).",
     "pets": [
       {
         "nom": "Zombie",
@@ -1809,6 +1809,41 @@
         "nom": "Cuca",
         "rarete": "Celestial",
         "valeur": 2500000
+      },
+      {
+        "nom": "Void Stalker",
+        "rarete": "Divine",
+        "valeur": 870000
+      },
+      {
+        "nom": "Haunted Spirit",
+        "rarete": "Celestial",
+        "valeur": 3000000
+      },
+      {
+        "nom": "Jack O Lantern",
+        "rarete": "Exotic",
+        "valeur": null
+      },
+      {
+        "nom": "Frankenstein",
+        "rarete": "Celestial",
+        "valeur": 2000000
+      },
+      {
+        "nom": "Lich",
+        "rarete": "Celestial",
+        "valeur": 2800000
+      },
+      {
+        "nom": "Headless",
+        "rarete": "Admin",
+        "valeur": 6000000
+      },
+      {
+        "nom": "Bone Dragon",
+        "rarete": "Hacker",
+        "valeur": 10000000
       }
     ]
   }
