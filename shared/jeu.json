@@ -1708,7 +1708,7 @@
     }
   ],
   "halloween": {
-    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3).",
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2).",
     "pets": [
       {
         "nom": "Zombie",
@@ -1759,6 +1759,56 @@
         "nom": "Phantom Dog",
         "rarete": "Rare",
         "valeur": 200
+      },
+      {
+        "nom": "Poltergeist",
+        "rarete": "Epic",
+        "valeur": 2300
+      },
+      {
+        "nom": "Banshee",
+        "rarete": "Legendary",
+        "valeur": 3100
+      },
+      {
+        "nom": "Specter",
+        "rarete": "Legendary",
+        "valeur": 9100
+      },
+      {
+        "nom": "Skeleton Horse",
+        "rarete": "Secret",
+        "valeur": 120000
+      },
+      {
+        "nom": "Scarecrow",
+        "rarete": "Secret",
+        "valeur": 70000
+      },
+      {
+        "nom": "Flame Warden",
+        "rarete": "Secret",
+        "valeur": 180000
+      },
+      {
+        "nom": "Wraith",
+        "rarete": "Secret",
+        "valeur": 86000
+      },
+      {
+        "nom": "Doll",
+        "rarete": "Exotic",
+        "valeur": 320000
+      },
+      {
+        "nom": "Witch",
+        "rarete": "Divine",
+        "valeur": 1100000
+      },
+      {
+        "nom": "Cuca",
+        "rarete": "Celestial",
+        "valeur": 2500000
       }
     ]
   }

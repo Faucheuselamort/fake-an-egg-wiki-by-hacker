@@ -209,7 +209,7 @@ export default function Wiki() {
         return (
           <>
             <p className="sous idx-texte">{t('wiki.halloweenLead')}</p>
-            {['Common', 'Uncommon', 'Rare'].map(r => (
+            {[...new Set(PETS_HALLOWEEN.map(p => p.rarete))].map(r => (
               <section key={r} className="idx-section">
                 <Bandeau titre={<>🎃 {r}</>} couleur={{ background: styleRarete(r).background }} />
                 {grille(PETS_HALLOWEEN.filter(p => p.rarete === r))}
