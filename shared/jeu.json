@@ -1466,9 +1466,7 @@
     ],
     "traitsMaxLimites": 3,
     "traitBonus": "Haunted",
-    "sansMutation": [
-      "Halloween"
-    ],
+    "sansMutation": [],
     "serie": {
       "_aide": "Bonus AJOUTÉ à la valeur d'un Extinct selon son n° de série (pet sans trait). Dans chaque palier, plus le numéro est petit, plus le bonus est grand. Conseils d'un joueur expérimenté, à ajuster selon le marché.",
       "rarete": "Extinct",
@@ -1708,5 +1706,60 @@
       "sansTraits": true,
       "_aide": "Les pets du Mr Egg Lab ont perdu le trait Mr Egg (mise à jour de décembre 2026) : leur valeur est la valeur de base, et ils ne peuvent avoir AUCUN trait. ingredients = null : recette pas encore connue."
     }
-  ]
+  ],
+  "halloween": {
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3).",
+    "pets": [
+      {
+        "nom": "Zombie",
+        "rarete": "Common",
+        "valeur": 5
+      },
+      {
+        "nom": "Raven",
+        "rarete": "Common",
+        "valeur": 13
+      },
+      {
+        "nom": "Skeleton",
+        "rarete": "Common",
+        "valeur": 4
+      },
+      {
+        "nom": "Zombie Crow",
+        "rarete": "Uncommon",
+        "valeur": 27
+      },
+      {
+        "nom": "Ghost",
+        "rarete": "Uncommon",
+        "valeur": 33
+      },
+      {
+        "nom": "Cursed Owl",
+        "rarete": "Uncommon",
+        "valeur": 39
+      },
+      {
+        "nom": "Black Cat",
+        "rarete": "Rare",
+        "valeur": 410
+      },
+      {
+        "nom": "Archer",
+        "rarete": "Rare",
+        "valeur": 490
+      },
+      {
+        "nom": "Cursed Raven",
+        "rarete": "Rare",
+        "valeur": 170
+      },
+      {
+        "nom": "Phantom Dog",
+        "rarete": "Rare",
+        "valeur": 200
+      }
+    ]
+  }
 }

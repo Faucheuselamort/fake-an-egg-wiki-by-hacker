@@ -3,11 +3,13 @@
 import JEU from '../../shared/jeu.json';
 
 // lab = pet obtenu dans un labo (Christmas Lab, Mr Egg Lab) : il a toujours le trait du labo (traitImpose) et aucun autre
-export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null; lab?: string; traitImpose?: string; sansTraits?: boolean };
+export type InfoPet = { nom: string; rarete: string; prix: number | null; meteo: string | null; lab?: string; traitImpose?: string; sansTraits?: boolean; halloween?: boolean };
 
 export const PETS: InfoPet[] = [
   ...JEU.categories.flatMap(c => c.pets.map((p: { nom: string; prix?: number; valeur?: number }) => ({ nom: p.nom, rarete: c.rarete, prix: p.valeur ?? p.prix ?? null, meteo: null }))),
   ...JEU.meteos.flatMap(m => (m.pets || []).map((p: { nom: string; rarete: string; valeur?: number }) => ({ nom: p.nom, rarete: p.rarete, prix: p.valeur ?? null, meteo: m.nom }))),
+  // Pets d'Halloween : rareté normale (Common, Rare…), mais ni Mr Egg ni Santa
+  ...JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, prix: p.valeur, meteo: null, halloween: true })),
   ...JEU.labs.flatMap(lab => (lab.recettes as { pet: string | null; valeur: number | null; rarete?: string | null }[]).filter((r): r is { pet: string; valeur: number | null; rarete?: string | null } => !!r.pet).map(r => ({ nom: r.pet, rarete: r.rarete || lab.nom, prix: r.valeur ?? null, meteo: null, lab: lab.nom, traitImpose: lab.trait || undefined, sansTraits: !!(lab as { sansTraits?: boolean }).sansTraits }))),
 ];
 export const trouverPet = (nom: string) => PETS.find(p => p.nom.toLowerCase() === nom.trim().toLowerCase());
@@ -16,7 +18,7 @@ const R = JEU.regles;
 
 // Pets météo et Admin→Extinct : traits limités (3 + Haunted)
 export const traitsLimites = (p: InfoPet) => !!p.meteo || R.raretesLimitees.includes(p.rarete);
-export const peutMuter = (p: InfoPet) => !R.sansMutation.includes(p.rarete);
+export const peutMuter = (p: InfoPet) => !(R.sansMutation as string[]).includes(p.rarete);
 export const aUneSerie = (p: InfoPet) => p.rarete === R.serie.rarete;
 
 // Traits retirés du jeu (ex. Mr Egg) : affichés dans le wiki, plus choisissables
@@ -28,7 +30,7 @@ export function traitAutorise(p: InfoPet, actuels: string[], trait: string) {
   if (actuels.includes(trait)) return false;
   if (p.sansTraits || traitRetire(trait)) return false; // Mr Egg Lab : aucun trait ; trait retiré du jeu
   if (p.traitImpose) return trait === p.traitImpose; // pets de labo : seulement le trait du labo
-  const interdits = (R.traitsInterdits as unknown as Record<string, string[] | string>)[p.rarete];
+  const interdits = (R.traitsInterdits as unknown as Record<string, string[] | string>)[p.halloween ? 'Halloween' : p.rarete];
   if (Array.isArray(interdits) && interdits.includes(trait)) return false; // ex. Halloween : ni Mr Egg ni Santa
   if (!traitsLimites(p)) return true;
   if (trait === R.traitBonus) return true;
