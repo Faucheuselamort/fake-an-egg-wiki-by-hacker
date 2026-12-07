@@ -1741,6 +1741,11 @@
         "valeur": 39
       },
       {
+        "nom": "Zombie Dog",
+        "rarete": "Uncommon",
+        "valeur": null
+      },
+      {
         "nom": "Black Cat",
         "rarete": "Rare",
         "valeur": 410
@@ -1761,9 +1766,29 @@
         "valeur": 200
       },
       {
+        "nom": "Spooky Bat",
+        "rarete": "Rare",
+        "valeur": null
+      },
+      {
         "nom": "Poltergeist",
         "rarete": "Epic",
         "valeur": 2300
+      },
+      {
+        "nom": "Vampire Bat",
+        "rarete": "Epic",
+        "valeur": null
+      },
+      {
+        "nom": "Shadow Wolf",
+        "rarete": "Epic",
+        "valeur": null
+      },
+      {
+        "nom": "Witch Cat",
+        "rarete": "Epic",
+        "valeur": null
       },
       {
         "nom": "Banshee",
@@ -1774,6 +1799,16 @@
         "nom": "Specter",
         "rarete": "Legendary",
         "valeur": 9100
+      },
+      {
+        "nom": "Blood Bat",
+        "rarete": "Legendary",
+        "valeur": null
+      },
+      {
+        "nom": "Plague Doctor",
+        "rarete": "Mythic",
+        "valeur": null
       },
       {
         "nom": "Skeleton Horse",
@@ -1796,9 +1831,24 @@
         "valeur": 86000
       },
       {
+        "nom": "Ghoul",
+        "rarete": "Secret",
+        "valeur": null
+      },
+      {
         "nom": "Doll",
         "rarete": "Exotic",
         "valeur": 320000
+      },
+      {
+        "nom": "Jack O Lantern",
+        "rarete": "Exotic",
+        "valeur": 370000
+      },
+      {
+        "nom": "Nightmare",
+        "rarete": "Exotic",
+        "valeur": null
       },
       {
         "nom": "Witch",
@@ -1806,24 +1856,29 @@
         "valeur": 1100000
       },
       {
-        "nom": "Cuca",
-        "rarete": "Celestial",
-        "valeur": 2500000
-      },
-      {
         "nom": "Void Stalker",
         "rarete": "Divine",
         "valeur": 870000
       },
       {
+        "nom": "Spooky Gargoyle",
+        "rarete": "Divine",
+        "valeur": null
+      },
+      {
+        "nom": "Reapers Steed",
+        "rarete": "Divine",
+        "valeur": null
+      },
+      {
+        "nom": "Cuca",
+        "rarete": "Celestial",
+        "valeur": 2500000
+      },
+      {
         "nom": "Haunted Spirit",
         "rarete": "Celestial",
         "valeur": 3000000
-      },
-      {
-        "nom": "Jack O Lantern",
-        "rarete": "Exotic",
-        "valeur": 370000
       },
       {
         "nom": "Frankenstein",
