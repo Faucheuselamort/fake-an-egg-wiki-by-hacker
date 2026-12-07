@@ -1643,6 +1643,18 @@
             "en": "⚠️ Doesn't work for the moment",
             "fr": "⚠️ Ne fonctionne pas pour le moment"
           }
+        },
+        {
+          "etape": 7,
+          "date": "2026-12-07",
+          "ingredients": null,
+          "pet": null,
+          "rarete": null,
+          "valeur": null,
+          "note": {
+            "en": "📭 No news yet (floor 6 still not fixed)",
+            "fr": "📭 Aucune nouvelle (l'étage 6 n'est toujours pas réparé)"
+          }
         }
       ],
       "deblocage": {
