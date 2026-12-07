@@ -917,13 +917,6 @@
       "emoji": "🥚"
     },
     {
-      "nom": "Santa",
-      "multiplicateur": 5,
-      "evenement": "Christmas Lab event",
-      "evenementFr": "Événement Labo de Noël",
-      "emoji": "🎅"
-    },
-    {
       "nom": "UFO",
       "multiplicateur": 2.5,
       "evenement": "Admin Abuse",
@@ -953,6 +946,13 @@
       "multiplicateur": 4.5,
       "source": "Acid Rain",
       "emoji": "🧪"
+    },
+    {
+      "nom": "Santa",
+      "multiplicateur": 5,
+      "evenement": "Christmas Lab event",
+      "evenementFr": "Événement Labo de Noël",
+      "emoji": "🎅"
     },
     {
       "nom": "Meteor",
