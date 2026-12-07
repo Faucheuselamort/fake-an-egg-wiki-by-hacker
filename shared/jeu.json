@@ -8,13 +8,6 @@
   },
   "meteos": [
     {
-      "nom": "Dance Party",
-      "nomFr": "Soirée disco",
-      "trait": "Disco",
-      "multiplicateur": 2,
-      "emoji": "🪩"
-    },
-    {
       "nom": "Underwater",
       "nomFr": "Sous l'eau",
       "trait": "Sea",
@@ -71,13 +64,6 @@
           "valeur": 57500
         }
       ]
-    },
-    {
-      "nom": "Volcano",
-      "nomFr": "Volcan",
-      "trait": "Volcano",
-      "multiplicateur": 4,
-      "emoji": "🌋"
     },
     {
       "nom": "Acid Rain",
@@ -251,7 +237,8 @@
           "rarete": "Mythic",
           "valeur": 57500
         }
-      ]
+      ],
+      "adminAbuse": true
     },
     {
       "nom": "Glitch",
@@ -259,8 +246,6 @@
       "trait": null,
       "multiplicateur": null,
       "emoji": "👾",
-      "evenement": "Admin Abuse",
-      "evenementFr": "Admin Abuse",
       "pets": [
         {
           "nom": "Quokka",
@@ -282,7 +267,8 @@
           "rarete": "Mythic",
           "valeur": 57500
         }
-      ]
+      ],
+      "adminAbuse": true
     }
   ],
   "raretes": [
