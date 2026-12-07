@@ -131,8 +131,7 @@ export default function Wiki() {
             <p className="sous idx-texte">{t('wiki.weatherPetsLead')} {t('wiki.weatherNote')}</p>
             {JEU.meteos.map(m => (
               <section key={m.nom} className="idx-section">
-                <Bandeau titre={<>{m.emoji} {fr ? m.nomFr : m.nom}</>}
-                  droite={<>{m.trait ? `${traitDe(m.trait)?.emoji ?? ''} ${m.trait}${m.multiplicateur ? ` x${m.multiplicateur}` : ''}` : m.nom === 'Black Hole' ? t('wiki.noTrait') : t('wiki.unknownTrait')}{m.evenement ? ` · ${fr ? m.evenementFr : m.evenement}` : ''}</>} />
+                <Bandeau titre={<>{m.emoji} {fr ? m.nomFr : m.nom}{(m as { adminAbuse?: boolean }).adminAbuse && <span className="idx-note"> ({t('wiki.onlyAdminAbuse')})</span>}</>} />
                 {m.pets?.length ? grille(PETS_METEO.filter(p => p.meteo === m.nom)) : <p className="vide">{t('wiki.petsUnknown')}</p>}
               </section>
             ))}
