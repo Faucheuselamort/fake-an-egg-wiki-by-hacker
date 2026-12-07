@@ -1711,6 +1711,11 @@
     "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Void Stalker Sea (2.6M/3 ≈ 870K), Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K.",
     "pets": [
       {
+        "nom": "Skeleton",
+        "rarete": "Common",
+        "valeur": 4
+      },
+      {
         "nom": "Zombie",
         "rarete": "Common",
         "valeur": 5
@@ -1719,11 +1724,6 @@
         "nom": "Raven",
         "rarete": "Common",
         "valeur": 13
-      },
-      {
-        "nom": "Skeleton",
-        "rarete": "Common",
-        "valeur": 4
       },
       {
         "nom": "Zombie Crow",
@@ -1746,16 +1746,6 @@
         "valeur": null
       },
       {
-        "nom": "Black Cat",
-        "rarete": "Rare",
-        "valeur": 410
-      },
-      {
-        "nom": "Archer",
-        "rarete": "Rare",
-        "valeur": 490
-      },
-      {
         "nom": "Cursed Raven",
         "rarete": "Rare",
         "valeur": 170
@@ -1764,6 +1754,16 @@
         "nom": "Phantom Dog",
         "rarete": "Rare",
         "valeur": 200
+      },
+      {
+        "nom": "Black Cat",
+        "rarete": "Rare",
+        "valeur": 410
+      },
+      {
+        "nom": "Archer",
+        "rarete": "Rare",
+        "valeur": 490
       },
       {
         "nom": "Spooky Bat",
@@ -1811,24 +1811,24 @@
         "valeur": null
       },
       {
-        "nom": "Skeleton Horse",
-        "rarete": "Secret",
-        "valeur": 120000
-      },
-      {
         "nom": "Scarecrow",
         "rarete": "Secret",
         "valeur": 70000
       },
       {
-        "nom": "Flame Warden",
-        "rarete": "Secret",
-        "valeur": 180000
-      },
-      {
         "nom": "Wraith",
         "rarete": "Secret",
         "valeur": 86000
+      },
+      {
+        "nom": "Skeleton Horse",
+        "rarete": "Secret",
+        "valeur": 120000
+      },
+      {
+        "nom": "Flame Warden",
+        "rarete": "Secret",
+        "valeur": 180000
       },
       {
         "nom": "Ghoul",
@@ -1851,14 +1851,14 @@
         "valeur": null
       },
       {
-        "nom": "Witch",
-        "rarete": "Divine",
-        "valeur": 1100000
-      },
-      {
         "nom": "Void Stalker",
         "rarete": "Divine",
         "valeur": 870000
+      },
+      {
+        "nom": "Witch",
+        "rarete": "Divine",
+        "valeur": 1100000
       },
       {
         "nom": "Spooky Gargoyle",
@@ -1871,24 +1871,24 @@
         "valeur": null
       },
       {
-        "nom": "Cuca",
-        "rarete": "Celestial",
-        "valeur": 2500000
-      },
-      {
-        "nom": "Haunted Spirit",
-        "rarete": "Celestial",
-        "valeur": 3000000
-      },
-      {
         "nom": "Frankenstein",
         "rarete": "Celestial",
         "valeur": 2000000
       },
       {
+        "nom": "Cuca",
+        "rarete": "Celestial",
+        "valeur": 2500000
+      },
+      {
         "nom": "Lich",
         "rarete": "Celestial",
         "valeur": 2800000
+      },
+      {
+        "nom": "Haunted Spirit",
+        "rarete": "Celestial",
+        "valeur": 3000000
       },
       {
         "nom": "Headless",
