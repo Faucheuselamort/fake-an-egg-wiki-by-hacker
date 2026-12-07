@@ -10,7 +10,7 @@ import CompteARebours from '@/components/CompteARebours';
 // ---------- Données ----------
 type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean };
 type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
-type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; rarete?: string | null; valeur?: number | null };
+type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; note?: { en: string; fr: string }; rarete?: string | null; valeur?: number | null };
 const LABS = JEU.labs as Lab[];
 const traitDe = (nom?: string | null) => JEU.traits.find(x => x.nom === nom);
 
@@ -323,8 +323,8 @@ function ContenuLab({ lab, grille }: { lab: Lab; grille: (l: Fiche[]) => React.R
                 {recettes.map(r => (
                   <tr key={r.etape}>
                     <td className="numero" style={{ fontSize: '.9rem' }}>{r.date ? new Date(r.date).toLocaleDateString(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long' }) : r.etape}</td>
-                    <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">?</span>}</td>
-                    <td style={{ fontWeight: 600 }}>{r.pet ? <>{r.pet}</> : <span className="sous">{t('wiki.labUnknown')}</span>}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
+                    <td>{r.ingredients?.length ? r.ingredients.join(' + ') : <span className="sous">{r.note ? '—' : '?'}</span>}</td>
+                    <td style={{ fontWeight: 600 }}>{r.pet ? <>{r.pet}</> : r.note ? <span style={{ color: '#ffb84d' }}>{r.note[langue]}</span> : <span className="sous">{t('wiki.labUnknown')}</span>}{r.rarete && <> <Rarete r={r.rarete} /></>}{r.valeur != null && <span className="sous" style={{ fontWeight: 400 }}> · {formater(r.valeur * (trait?.multiplicateur ?? 1))}/s</span>}</td>
                   </tr>
                 ))}
               </tbody>

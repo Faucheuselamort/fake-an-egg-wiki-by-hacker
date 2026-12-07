@@ -1645,6 +1645,18 @@
           "pet": "Beaver",
           "rarete": "Legendary",
           "valeur": 6000
+        },
+        {
+          "etape": 6,
+          "date": "2026-12-06",
+          "ingredients": null,
+          "pet": null,
+          "rarete": null,
+          "valeur": null,
+          "note": {
+            "en": "⚠️ Doesn't work for the moment",
+            "fr": "⚠️ Ne fonctionne pas pour le moment"
+          }
         }
       ],
       "deblocage": {
