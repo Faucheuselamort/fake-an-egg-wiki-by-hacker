@@ -55,7 +55,7 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
     return () => { html.style.overflow = avant; html.style.paddingRight = ''; };
   }, []);
 
-  const liste = PETS.filter(p => (!filtre || (filtre === 'meteo' ? !!p.meteo : p.lab ? p.lab === filtre : p.rarete === filtre && !p.meteo)) && p.nom.toLowerCase().includes(q.trim().toLowerCase()));
+  const liste = PETS.filter(p => (!filtre || (filtre === 'meteo' ? !!p.meteo : filtre === 'Halloween' ? !!p.halloween : p.lab ? p.lab === filtre : p.rarete === filtre && !p.meteo && !p.halloween)) && p.nom.toLowerCase().includes(q.trim().toLowerCase()));
   const p = l ? trouverPet(l.pet) : undefined;
   const maj = (x: Partial<Ligne>) => setL(o => (o ? { ...o, ...x } : o));
   const res = l ? valeurLigne(l) : null;
@@ -75,6 +75,7 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
               <button type="button" aria-pressed={filtre === ''} onClick={() => setFiltre('')}>{t('wiki.all')}</button>
               {JEU.categories.map(c => <button key={c.rarete} type="button" aria-pressed={filtre === c.rarete} onClick={() => setFiltre(c.rarete)}>{c.rarete}</button>)}
               <button type="button" aria-pressed={filtre === 'meteo'} onClick={() => setFiltre('meteo')}>{t('wiki.weatherPets')}</button>
+              <button type="button" aria-pressed={filtre === 'Halloween'} onClick={() => setFiltre('Halloween')}>🎃 Halloween</button>
               {JEU.labs.filter(lab => lab.recettes.length).map(lab => <button key={lab.nom} type="button" aria-pressed={filtre === lab.nom} onClick={() => setFiltre(lab.nom)}>{lab.emoji} {lab.nom}</button>)}
             </div>
             <div className="choix-pets">
@@ -92,7 +93,7 @@ export function Editeur({ initiale, onFermer, onValider, onSupprimer, sansSerie 
           <div className="modale-corps editeur-grille">
             <div className="editeur-apercu">
               <CartePet l={l} revenu={sansSerie} />
-              <div className="sous" style={{ textAlign: 'center' }}>{p.rarete}{p.meteo ? ` · ${p.meteo}` : ''}{p.lab ? ` · ${p.lab}` : ''}</div>
+              <div className="sous" style={{ textAlign: 'center' }}>{p.rarete}{p.meteo ? ` · ${p.meteo}` : ''}{p.lab ? ` · ${p.lab}` : ''}{p.halloween ? ' · 🎃' : ''}</div>
               {res?.valeur != null && <div className="trade-valeur" style={{ textAlign: 'center' }}>{!sansSerie && <><span className="sous">{res.details} =</span><br /></>}<strong>{formater((sansSerie ? res.revenu : res.valeur) ?? 0)}{t('trade.perSec')}</strong></div>}
               {res?.prixLibre && <div className="sous" style={{ color: '#ffe14d', textAlign: 'center' }}>💬 {t('trade.prixLibre')}</div>}
               {!initiale && <button className="btn petit" onClick={() => setL(null)}>{t('trade.back')}</button>}

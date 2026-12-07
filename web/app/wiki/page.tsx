@@ -8,7 +8,7 @@ import { fondCarte, imagePet } from '@/components/PetEditeur';
 import CompteARebours from '@/components/CompteARebours';
 
 // ---------- Données ----------
-type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null };
+type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean };
 type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
 type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; rarete?: string | null; valeur?: number | null };
 const LABS = JEU.labs as Lab[];
@@ -21,7 +21,8 @@ const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).filter(r =>
   nom: r.pet as string, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
   valeur: r.valeur != null ? r.valeur * (traitDe(lab.trait)?.multiplicateur ?? 1) : null,
 }));
-const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...LABS.flatMap(petsDuLab)];
+const PETS_HALLOWEEN: Fiche[] = JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur, halloween: true }));
+const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...PETS_HALLOWEEN, ...LABS.flatMap(petsDuLab)];
 
 // ---------- Onglets (comme les boutons à gauche de l'Index) ----------
 const ONGLETS = [
@@ -37,7 +38,7 @@ const ONGLETS = [
 type IdOnglet = (typeof ONGLETS)[number]['id'];
 // Anciens liens (#rebirths, #labs…) vers le bon onglet
 const ALIAS: Record<string, IdOnglet> = { rebirths: 'rebirth', labs: 'christmas-lab', tips: 'pets' };
-const AVEC_FICHE: IdOnglet[] = ['pets', 'weather', 'mr-egg-lab', 'christmas-lab'];
+const AVEC_FICHE: IdOnglet[] = ['pets', 'weather', 'halloween', 'mr-egg-lab', 'christmas-lab'];
 
 // ---------- Petits composants ----------
 const RAINBOW = 'linear-gradient(90deg,#ff4d4d,#ffb84d,#f5ff4d,#4dff88,#4dc3ff,#b84dff)';
@@ -77,7 +78,7 @@ export default function Wiki() {
   // L'onglet suit l'adresse (#traits, #christmas-lab…) pour pouvoir partager un lien
   const choisirOnglet = (id: IdOnglet) => {
     setOnglet(id);
-    const premier = id === 'weather' ? PETS_METEO[0] : id === 'mr-egg-lab' ? petsDuLab(LABS[1])[0] : id === 'christmas-lab' ? petsDuLab(LABS[0])[0] : id === 'pets' ? PETS_CLASSIQUES[0] : null;
+    const premier = id === 'weather' ? PETS_METEO[0] : id === 'halloween' ? PETS_HALLOWEEN[0] : id === 'mr-egg-lab' ? petsDuLab(LABS[1])[0] : id === 'christmas-lab' ? petsDuLab(LABS[0])[0] : id === 'pets' ? PETS_CLASSIQUES[0] : null;
     if (premier) setChoisi(premier);
   };
   useEffect(() => {
@@ -206,10 +207,15 @@ export default function Wiki() {
         );
       case 'halloween':
         return (
-          <div className="idx-bientot">
-            <span style={{ fontSize: '3rem' }}>🎃</span>
-            <p>{t('wiki.halloweenSoon')}</p>
-          </div>
+          <>
+            <p className="sous idx-texte">{t('wiki.halloweenLead')}</p>
+            {[...new Set(PETS_HALLOWEEN.map(p => p.rarete))].map(r => (
+              <section key={r} className="idx-section">
+                <Bandeau titre={<>🎃 {r}</>} couleur={{ background: styleRarete(r).background }} />
+                {grille(PETS_HALLOWEEN.filter(p => p.rarete === r))}
+              </section>
+            ))}
+          </>
         );
       case 'mr-egg-lab':
       case 'christmas-lab':
@@ -281,6 +287,7 @@ function FichePet({ f, nomMeteo }: { f: Fiche; nomMeteo: (n: string) => string }
         <span className="idx-fiche-titre">{t('wiki.rewards')}</span>
         {f.bat !== undefined && <span>🏏 {f.bat ? f.bat : t('wiki.noBat')}</span>}
         {f.meteo && <span>🌪️ {t('wiki.from', { m: nomMeteo(f.meteo) })}</span>}
+        {f.halloween && <span>🎃 {t('wiki.halloweenEvent')}</span>}
         {lab && <span>{lab.emoji} {langue === 'fr' ? lab.nomFr : lab.nom}</span>}
         {trait && <span>{trait.emoji} {trait.nom} x{trait.multiplicateur} ({t('wiki.included')})</span>}
         {lab?.sansTraits && <span className="sous">{t('wiki.labNoTrait')}</span>}
