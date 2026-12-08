@@ -8,7 +8,7 @@ import { fondCarte, imagePet } from '@/components/PetEditeur';
 import CompteARebours from '@/components/CompteARebours';
 
 // ---------- Données ----------
-type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean };
+type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean; source?: string };
 type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
 type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; note?: { en: string; fr: string }; rarete?: string | null; valeur?: number | null };
 const LABS = JEU.labs as Lab[];
@@ -21,7 +21,7 @@ const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).filter(r =>
   nom: r.pet as string, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
   valeur: r.valeur != null ? r.valeur * (traitDe(lab.trait)?.multiplicateur ?? 1) : null,
 }));
-const PETS_HALLOWEEN: Fiche[] = JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur, halloween: true }));
+const PETS_HALLOWEEN: Fiche[] = JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur, halloween: true, source: (p as { source?: string }).source }));
 const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...PETS_HALLOWEEN, ...LABS.flatMap(petsDuLab)];
 
 // ---------- Onglets (comme les boutons à gauche de l'Index) ----------
@@ -301,6 +301,7 @@ function FichePet({ f, nomMeteo }: { f: Fiche; nomMeteo: (n: string) => string }
         {f.bat !== undefined && <span>🏏 {f.bat ? f.bat : t('wiki.noBat')}</span>}
         {f.meteo && <span>🌪️ {t('wiki.from', { m: nomMeteo(f.meteo) })}</span>}
         {f.halloween && <span>🎃 {t('wiki.halloweenEvent')}</span>}
+        {f.source && <span>🍬 {t('wiki.fromSource', { m: f.source })}</span>}
         {lab && <span>{lab.emoji} {langue === 'fr' ? lab.nomFr : lab.nom}</span>}
         {trait && <span>{trait.emoji} {trait.nom} x{trait.multiplicateur} ({t('wiki.included')})</span>}
         {lab?.sansTraits && <span className="sous">{t('wiki.labNoTrait')}</span>}

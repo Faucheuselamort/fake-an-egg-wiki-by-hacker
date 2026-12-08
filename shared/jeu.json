@@ -1736,6 +1736,11 @@
         "valeur": 13
       },
       {
+        "nom": "Zombie Dog",
+        "rarete": "Uncommon",
+        "valeur": 16
+      },
+      {
         "nom": "Zombie Crow",
         "rarete": "Uncommon",
         "valeur": 27
@@ -1749,11 +1754,6 @@
         "nom": "Cursed Owl",
         "rarete": "Uncommon",
         "valeur": 39
-      },
-      {
-        "nom": "Zombie Dog",
-        "rarete": "Uncommon",
-        "valeur": null
       },
       {
         "nom": "Cursed Raven",
@@ -1798,7 +1798,8 @@
       {
         "nom": "Witch Cat",
         "rarete": "Epic",
-        "valeur": null
+        "valeur": 8400,
+        "source": "Trick for Treats"
       },
       {
         "nom": "Banshee",
@@ -1823,7 +1824,8 @@
       {
         "nom": "Plague Doctor",
         "rarete": "Mythic",
-        "valeur": null
+        "valeur": 19000,
+        "source": "Trick for Treats"
       },
       {
         "nom": "Scarecrow",
@@ -1868,7 +1870,7 @@
       {
         "nom": "Nightmare",
         "rarete": "Exotic",
-        "valeur": null
+        "valeur": 510000
       },
       {
         "nom": "Void Stalker",
