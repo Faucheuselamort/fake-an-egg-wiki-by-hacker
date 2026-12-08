@@ -1718,7 +1718,7 @@
     }
   ],
   "halloween": {
-    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K.",
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K. Shadow Wolf Diamond (3.8K/3 ≈ 1.27K).",
     "pets": [
       {
         "nom": "Skeleton",
@@ -1781,19 +1781,19 @@
         "valeur": null
       },
       {
-        "nom": "Poltergeist",
-        "rarete": "Epic",
-        "valeur": 2300
-      },
-      {
         "nom": "Vampire Bat",
         "rarete": "Epic",
-        "valeur": null
+        "valeur": 850
       },
       {
         "nom": "Shadow Wolf",
         "rarete": "Epic",
-        "valeur": null
+        "valeur": 1270
+      },
+      {
+        "nom": "Poltergeist",
+        "rarete": "Epic",
+        "valeur": 2300
       },
       {
         "nom": "Witch Cat",
@@ -1849,6 +1849,11 @@
         "nom": "Flame Warden",
         "rarete": "Secret",
         "valeur": 180000
+      },
+      {
+        "nom": "Pumpkin Golem",
+        "rarete": "Exotic",
+        "valeur": 260000
       },
       {
         "nom": "Doll",
