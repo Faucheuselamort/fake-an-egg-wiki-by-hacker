@@ -109,6 +109,20 @@ export default function Wiki() {
     <div className="idx-grille">{liste.map(f => <Tuile key={`${f.nom}-${f.lab || f.meteo || ''}`} f={f} actif={choisi.nom === f.nom} onClick={() => voir(f)} />)}</div>
   );
 
+  // Compteur en haut de la fenêtre : ce que contient l'onglet ouvert
+  const compteur = () => {
+    switch (onglet) {
+      case 'pets': return t('wiki.indexCount', { n: PETS_CLASSIQUES.length });
+      case 'weather': return t('wiki.indexCount', { n: PETS_METEO.length });
+      case 'traits': return t('wiki.countTraits', { n: JEU.traits.length });
+      case 'rebirth': return t('wiki.countRebirths', { n: JEU.rebirths.length });
+      case 'bats': return t('wiki.countBats', { n: 1 + JEU.categories.filter(c => c.bat).length });
+      case 'halloween': return t('wiki.indexCount', { n: PETS_HALLOWEEN.length });
+      case 'mr-egg-lab': return t('wiki.indexCount', { n: petsDuLab(LABS[1]).length });
+      case 'christmas-lab': return t('wiki.indexCount', { n: petsDuLab(LABS[0]).length });
+    }
+  };
+
   // ---------- Contenu de chaque onglet ----------
   const contenu = () => {
     switch (onglet) {
@@ -245,7 +259,7 @@ export default function Wiki() {
             <div className="fenetre-titre">
               <span className="fenetre-icone">📘</span>
               <h1>Index</h1>
-              <span className="idx-compte">{t('wiki.indexCount', { n: TOUTES.length })}</span>
+              <span className="idx-compte">{compteur()}</span>
             </div>
             <div className={`idx-corps${avecFiche ? '' : ' sans-fiche'}`}>
               <div className="idx-contenu">{contenu()}</div>
