@@ -12,4 +12,6 @@ export default {
   images: { unoptimized: true },
   outputFileTracingRoot: path.join(ici, '..'),
   experimental: { externalDir: true },
+  // Numéro de version changé à chaque publication : force les navigateurs à recharger les images des pets
+  env: { NEXT_PUBLIC_VERSION: String(Date.now()) },
 };

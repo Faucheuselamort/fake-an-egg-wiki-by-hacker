@@ -20,7 +20,7 @@ export function fondCarte(p: InfoPet | undefined, mutation: string): string {
 }
 const slug = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
-export const imagePet = (n: string) => `${BASE}/pets/${slug(n)}.webp`;
+export const imagePet = (n: string) => `${BASE}/pets/${slug(n)}.webp?v=${process.env.NEXT_PUBLIC_VERSION || ''}`;
 const MUT_CLASSE: Record<string, string> = { Gold: 'mut-gold', Diamond: 'mut-diamond', Rainbow: 'mut-rainbow', Inverted: 'mut-inverted', Hacked: 'mut-hacked' };
 const emojiTrait = (n: string) => JEU.traits.find(t => t.nom === n)?.emoji || '✨';
 

@@ -1718,7 +1718,7 @@
     }
   ],
   "halloween": {
-    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K. Shadow Wolf Diamond (3.8K/3 ≈ 1.27K).",
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K. Shadow Wolf Diamond (3.8K/3 ≈ 1.27K). Spooky Bat Gold (200/2), Blood Bat UFO (15.8K/2.5 ≈ 6.32K), Spooky Gargoyle Volcano (2.6M/4 = 650K). Witch Cat Volcano (8.4K/4 = 2.1K).",
     "pets": [
       {
         "nom": "Skeleton",
@@ -1736,6 +1736,11 @@
         "valeur": 13
       },
       {
+        "nom": "Zombie Dog",
+        "rarete": "Uncommon",
+        "valeur": 16
+      },
+      {
         "nom": "Zombie Crow",
         "rarete": "Uncommon",
         "valeur": 27
@@ -1751,9 +1756,9 @@
         "valeur": 39
       },
       {
-        "nom": "Zombie Dog",
-        "rarete": "Uncommon",
-        "valeur": null
+        "nom": "Spooky Bat",
+        "rarete": "Rare",
+        "valeur": 100
       },
       {
         "nom": "Cursed Raven",
@@ -1776,11 +1781,6 @@
         "valeur": 490
       },
       {
-        "nom": "Spooky Bat",
-        "rarete": "Rare",
-        "valeur": null
-      },
-      {
         "nom": "Vampire Bat",
         "rarete": "Epic",
         "valeur": 850
@@ -1791,14 +1791,15 @@
         "valeur": 1270
       },
       {
+        "nom": "Witch Cat",
+        "rarete": "Epic",
+        "valeur": 2100,
+        "source": "Trick for Treats"
+      },
+      {
         "nom": "Poltergeist",
         "rarete": "Epic",
         "valeur": 2300
-      },
-      {
-        "nom": "Witch Cat",
-        "rarete": "Epic",
-        "valeur": null
       },
       {
         "nom": "Banshee",
@@ -1806,14 +1807,15 @@
         "valeur": 3100
       },
       {
+        "nom": "Blood Bat",
+        "rarete": "Legendary",
+        "valeur": 6320,
+        "source": "Trick for Treats"
+      },
+      {
         "nom": "Specter",
         "rarete": "Legendary",
         "valeur": 9100
-      },
-      {
-        "nom": "Blood Bat",
-        "rarete": "Legendary",
-        "valeur": null
       },
       {
         "nom": "Undead Knight",
@@ -1823,7 +1825,8 @@
       {
         "nom": "Plague Doctor",
         "rarete": "Mythic",
-        "valeur": null
+        "valeur": 19000,
+        "source": "Trick for Treats"
       },
       {
         "nom": "Scarecrow",
@@ -1868,7 +1871,12 @@
       {
         "nom": "Nightmare",
         "rarete": "Exotic",
-        "valeur": null
+        "valeur": 510000
+      },
+      {
+        "nom": "Spooky Gargoyle",
+        "rarete": "Divine",
+        "valeur": 650000
       },
       {
         "nom": "Void Stalker",
@@ -1884,11 +1892,6 @@
         "nom": "Reapers Steed",
         "rarete": "Divine",
         "valeur": 1300000
-      },
-      {
-        "nom": "Spooky Gargoyle",
-        "rarete": "Divine",
-        "valeur": null
       },
       {
         "nom": "Frankenstein",

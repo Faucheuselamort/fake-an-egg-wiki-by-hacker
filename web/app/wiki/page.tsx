@@ -8,7 +8,7 @@ import { fondCarte, imagePet } from '@/components/PetEditeur';
 import CompteARebours from '@/components/CompteARebours';
 
 // ---------- Données ----------
-type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean };
+type Fiche = { nom: string; rarete: string; valeur: number | null; meteo?: string; lab?: string; trait?: string; bat?: string | null; halloween?: boolean; source?: string };
 type Lab = (typeof JEU.labs)[number] & { deblocage?: { heure: number; fuseau: string }; etapeNom?: { en: string; fr: string }; sansTraits?: boolean };
 type Recette = { etape: number; date?: string; ingredients: string[] | null; pet: string | null; note?: { en: string; fr: string }; rarete?: string | null; valeur?: number | null };
 const LABS = JEU.labs as Lab[];
@@ -21,7 +21,7 @@ const petsDuLab = (lab: Lab): Fiche[] => (lab.recettes as Recette[]).filter(r =>
   nom: r.pet as string, rarete: r.rarete || lab.nom, lab: lab.nom, trait: lab.trait || undefined,
   valeur: r.valeur != null ? r.valeur * (traitDe(lab.trait)?.multiplicateur ?? 1) : null,
 }));
-const PETS_HALLOWEEN: Fiche[] = JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur, halloween: true }));
+const PETS_HALLOWEEN: Fiche[] = JEU.halloween.pets.map(p => ({ nom: p.nom, rarete: p.rarete, valeur: p.valeur, halloween: true, source: (p as { source?: string }).source }));
 const TOUTES: Fiche[] = [...PETS_CLASSIQUES, ...PETS_METEO, ...PETS_HALLOWEEN, ...LABS.flatMap(petsDuLab)];
 
 // ---------- Onglets (comme les boutons à gauche de l'Index) ----------
@@ -108,6 +108,20 @@ export default function Wiki() {
   const grille = (liste: Fiche[]) => (
     <div className="idx-grille">{liste.map(f => <Tuile key={`${f.nom}-${f.lab || f.meteo || ''}`} f={f} actif={choisi.nom === f.nom} onClick={() => voir(f)} />)}</div>
   );
+
+  // Compteur en haut de la fenêtre : ce que contient l'onglet ouvert
+  const compteur = () => {
+    switch (onglet) {
+      case 'pets': return t('wiki.indexCount', { n: PETS_CLASSIQUES.length });
+      case 'weather': return t('wiki.indexCount', { n: PETS_METEO.length });
+      case 'traits': return t('wiki.countTraits', { n: JEU.traits.length });
+      case 'rebirth': return t('wiki.countRebirths', { n: JEU.rebirths.length });
+      case 'bats': return t('wiki.countBats', { n: 1 + JEU.categories.filter(c => c.bat).length });
+      case 'halloween': return t('wiki.indexCount', { n: PETS_HALLOWEEN.length });
+      case 'mr-egg-lab': return t('wiki.indexCount', { n: petsDuLab(LABS[1]).length });
+      case 'christmas-lab': return t('wiki.indexCount', { n: petsDuLab(LABS[0]).length });
+    }
+  };
 
   // ---------- Contenu de chaque onglet ----------
   const contenu = () => {
@@ -245,7 +259,7 @@ export default function Wiki() {
             <div className="fenetre-titre">
               <span className="fenetre-icone">📘</span>
               <h1>Index</h1>
-              <span className="idx-compte">{t('wiki.indexCount', { n: TOUTES.length })}</span>
+              <span className="idx-compte">{compteur()}</span>
             </div>
             <div className={`idx-corps${avecFiche ? '' : ' sans-fiche'}`}>
               <div className="idx-contenu">{contenu()}</div>
@@ -287,6 +301,7 @@ function FichePet({ f, nomMeteo }: { f: Fiche; nomMeteo: (n: string) => string }
         {f.bat !== undefined && <span>🏏 {f.bat ? f.bat : t('wiki.noBat')}</span>}
         {f.meteo && <span>🌪️ {t('wiki.from', { m: nomMeteo(f.meteo) })}</span>}
         {f.halloween && <span>🎃 {t('wiki.halloweenEvent')}</span>}
+        {f.source && <span>🍬 {t('wiki.fromSource', { m: f.source })}</span>}
         {lab && <span>{lab.emoji} {langue === 'fr' ? lab.nomFr : lab.nom}</span>}
         {trait && <span>{trait.emoji} {trait.nom} x{trait.multiplicateur} ({t('wiki.included')})</span>}
         {lab?.sansTraits && <span className="sous">{t('wiki.labNoTrait')}</span>}
