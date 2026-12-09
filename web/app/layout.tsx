@@ -8,6 +8,7 @@ import Nav from '@/components/Nav';
 import Compte from '@/components/Compte';
 import Pied from '@/components/Pied';
 import FondHacker from '@/components/FondHacker';
+import Chatbot from '@/components/Chatbot';
 import { Neige, Guirlande, Bonnet } from '@/components/Noel';
 import { LangueProvider, BoutonLangue } from '@/lib/i18n';
 
@@ -36,6 +37,7 @@ export default function Racine({ children }: { children: React.ReactNode }) {
           </header>
           <main>{children}</main>
           <Pied />
+          <Chatbot />
         </LangueProvider>
       </body>
     </html>

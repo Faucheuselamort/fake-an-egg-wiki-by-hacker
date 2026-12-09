@@ -11,5 +11,6 @@ module.exports = [
   require('./communaute'),
   require('./fae'),
   require('./echanges'),
+  require('./chatbot'),
   require('./synchro'),
 ];

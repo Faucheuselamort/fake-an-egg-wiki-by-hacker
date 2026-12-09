@@ -645,3 +645,29 @@ html.noel h1 { text-shadow: 0 0 18px rgba(255,77,109,.25); }
 .scam-raison { margin: 4px 0; }
 .scam-preuves { display: flex; flex-wrap: wrap; gap: 8px; }
 .scam-preuves a { color: var(--jaune); font-weight: 600; }
+
+/* ---------- Chatbot (bulle en bas à droite) ---------- */
+.bouton-neige { right: auto; left: 16px; }
+.bouton-chat { position: fixed; right: 16px; bottom: 16px; z-index: 40; width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--vert); background: rgba(3,6,3,.92); color: var(--vert); font-size: 1.4rem; cursor: pointer; box-shadow: var(--lueur), 0 6px 20px rgba(0,0,0,.5); }
+.bouton-chat:hover { background: var(--carte-2); }
+.chatbot { position: fixed; right: 16px; bottom: 80px; z-index: 40; width: min(380px, calc(100vw - 32px)); height: min(540px, calc(100dvh - 120px)); display: flex; flex-direction: column; background: var(--fond-2); border: 1px solid var(--vert); border-radius: var(--rayon); box-shadow: var(--lueur), 0 12px 40px rgba(0,0,0,.6); overflow: hidden; }
+.cb-tete { display: flex; align-items: center; justify-content: space-between; padding: .6rem .8rem; border-bottom: 1px solid var(--bord); background: var(--carte); }
+.cb-titre { font-family: var(--titre); color: var(--vert); font-size: .95rem; }
+.cb-fermer { background: none; border: 0; color: var(--doux); font-size: 1rem; cursor: pointer; }
+.cb-fermer:hover { color: var(--texte); }
+.cb-fil { flex: 1; overflow-y: auto; overflow-anchor: none; padding: .8rem; display: flex; flex-direction: column; gap: .55rem; }
+.cb-msg { max-width: 88%; padding: .5rem .7rem; border-radius: 10px; font-size: .88rem; line-height: 1.45; overflow-wrap: anywhere; }
+.cb-msg.bot { align-self: flex-start; background: var(--carte-2); border: 1px solid var(--bord); }
+.cb-msg.moi { align-self: flex-end; background: rgba(57,255,106,.14); border: 1px solid rgba(57,255,106,.4); }
+.cb-msg strong { color: var(--jaune-2); }
+.cb-liens { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .45rem; }
+.cb-liens a { font-size: .78rem; padding: .2rem .5rem; border: 1px solid var(--vert); border-radius: 999px; color: var(--vert); }
+.cb-liens a:hover { background: rgba(57,255,106,.12); }
+.cb-exemples { display: flex; flex-wrap: wrap; gap: .35rem; }
+.cb-exemples button { font: inherit; font-size: .78rem; padding: .25rem .6rem; border-radius: 999px; border: 1px dashed var(--bord); background: none; color: var(--doux); cursor: pointer; }
+.cb-exemples button:hover { border-color: var(--vert); color: var(--texte); }
+.cb-saisie { display: flex; gap: .4rem; padding: .6rem; border-top: 1px solid var(--bord); background: var(--carte); }
+.cb-saisie input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: .45rem .6rem; border-radius: 8px; border: 1px solid var(--bord); background: var(--fond); color: var(--texte); }
+.cb-saisie input:focus { outline: none; border-color: var(--vert); }
+.cb-saisie button { font: inherit; font-size: .85rem; padding: .45rem .8rem; border-radius: 8px; border: 0; background: var(--vert); color: #021004; font-weight: 600; cursor: pointer; }
+.cb-saisie button:disabled { opacity: .45; cursor: default; }
