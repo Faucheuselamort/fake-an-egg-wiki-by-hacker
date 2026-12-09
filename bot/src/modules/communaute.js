@@ -122,7 +122,7 @@ const executer = {
       ['🎫 Tickets', '/ticket ouvrir · fermer · ajouter · retirer · panneau'],
       ['🎁 Giveaways', '/giveaway lancer · terminer · reroll · liste'],
       ['🗳️ Communauté', '/sondage /rappel /userinfo /serverinfo /avatar /embed /dire /dashboard'],
-      ['🥚 Fake an Egg', '/stock /meteo /fae (staff)'],
+      ['🥚 Fake an Egg', '/stock /meteo /ask /fae (staff)'],
     ];
     if (conf.commandesPerso.actif && conf.commandesPerso.commandes.length) lignes.push(['✨ Commandes du serveur', conf.commandesPerso.commandes.map(c => `${conf.general.prefixe}${c.nom}`).join(' ')]);
     return repondre(i, { embeds: [embed(conf, {
