@@ -1,7 +1,7 @@
 'use client';
 // Bulle 💬 en bas à droite : chatbot simple (sans IA) qui répond avec les données du wiki.
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { repondre, exemples, accueil, type LienChat } from '../../shared/chatbot.js';
+import { repondre, exemples, accueil, type LienChat, type ContexteChat } from '../../shared/chatbot.js';
 import { useLangue } from '@/lib/i18n';
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
@@ -10,7 +10,7 @@ type Message = { de: 'moi' | 'bot'; texte: string; liens?: LienChat[] };
 // **gras** et retours à la ligne, sans HTML
 function Texte({ t }: { t: string }) {
   return <>{t.split('\n').map((ligne, i) => (
-    <Fragment key={i}>{i > 0 && <br />}{ligne.split(/\*\*(.+?)\*\*/g).map((m, k) => (k % 2 ? <strong key={k}>{m}</strong> : m))}</Fragment>
+    <Fragment key={i}>{i > 0 && <br />}{ligne.split(/\*\*(.+?)\*\*/g).map((m, k) => (k % 2 ? <strong key={k}>{m}</strong> : m.split(/(?:^|(?<=\s))_(.+?)_(?=\s|$)/g).map((n, z) => (z % 2 ? <em key={z}>{n}</em> : n))))}</Fragment>
   ))}</>;
 }
 
@@ -20,6 +20,7 @@ export default function Chatbot() {
   const [ouvert, setOuvert] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
   const [saisie, setSaisie] = useState('');
+  const contexte = useRef<ContexteChat | null>(null); // dernier pet, pour « et en Gold ? »
   const fil = useRef<HTMLDivElement>(null);
   const champ = useRef<HTMLInputElement>(null);
 
@@ -35,7 +36,8 @@ export default function Chatbot() {
   const envoyer = (q: string) => {
     q = q.trim().slice(0, 200);
     if (!q) return;
-    const r = repondre(q, { langue });
+    const r = repondre(q, { langue, contexte: contexte.current, plateforme: 'site' });
+    contexte.current = r.contexte;
     setMessages(m => [...m, { de: 'moi' as const, texte: q }, { de: 'bot' as const, texte: r.texte, liens: r.liens }].slice(-40));
     setSaisie('');
   };
@@ -53,7 +55,9 @@ export default function Chatbot() {
             {messages.map((m, i) => (
               <div key={i} className={`cb-msg ${m.de}`}>
                 <Texte t={m.texte} />
-                {!!m.liens?.length && <div className="cb-liens">{m.liens.map(l => <a key={l.chemin} href={BASE + l.chemin} onClick={() => setOuvert(false)}>{l.texte} →</a>)}</div>}
+                {!!m.liens?.length && <div className="cb-liens">{m.liens.map(l => /^https?:/.test(l.chemin)
+                  ? <a key={l.chemin} href={l.chemin} target="_blank" rel="noopener noreferrer">{l.texte} ↗</a>
+                  : <a key={l.chemin} href={BASE + l.chemin} onClick={() => setOuvert(false)}>{l.texte} →</a>)}</div>}
               </div>
             ))}
             {!messages.length && (
