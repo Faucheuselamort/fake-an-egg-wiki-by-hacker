@@ -631,3 +631,17 @@ html.noel .fenetre-titre { box-shadow: inset 0 -4px 0 rgba(229,72,77,.55); }
 html.noel .btn.principal { box-shadow: 0 0 0 1px rgba(255,216,77,.35), 0 0 16px rgba(255,77,109,.25); }
 html.noel h1 { text-shadow: 0 0 18px rgba(255,77,109,.25); }
 .idx-note { font-size: .7em; font-weight: 600; opacity: .9; }
+
+/* ================= Scammer List ================= */
+.scam-alerte { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 16px 0; border-color: #e5484d; box-shadow: 0 0 18px rgba(229,72,77,.2); }
+.scam-alerte .btn.principal { background: #e5484d; border-color: #e5484d; color: #fff; }
+.scam-ajout { margin-bottom: 18px; }
+.scam-ajout textarea { width: 100%; }
+.scam-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+.scam-carte { display: grid; gap: 6px; align-content: start; padding: 14px; border: 3px solid #000; border-radius: 14px; background: linear-gradient(#2a0d10, #160608); box-shadow: 0 0 0 2px rgba(229,72,77,.45); }
+.scam-haut { display: flex; justify-content: space-between; align-items: center; }
+.scam-tampon { font: 900 .8rem var(--titre); letter-spacing: .08em; color: #fff; background: #e5484d; padding: 3px 8px; border: 2px solid #000; border-radius: 6px; transform: rotate(-3deg); }
+.scam-nom { font: 900 1.25rem var(--titre); color: #ffb4b6; overflow-wrap: anywhere; }
+.scam-raison { margin: 4px 0; }
+.scam-preuves { display: flex; flex-wrap: wrap; gap: 8px; }
+.scam-preuves a { color: var(--jaune); font-weight: 600; }

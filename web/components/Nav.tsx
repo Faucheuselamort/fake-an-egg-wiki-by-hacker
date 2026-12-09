@@ -10,6 +10,7 @@ import { useAdmin } from './Compte';
 export const SOUS_TRADE: { href: string; cle: Cle; icone: string }[] = [
   { href: '/trade/', cle: 'nav.tradeCalc', icone: '⇄' },
   { href: '/echanges/', cle: 'nav.plaza', icone: '🤝' },
+  { href: '/scammers/', cle: 'nav.scammers', icone: '🚨' },
 ];
 type Lien = { href: string; cle: Cle; menu?: typeof SOUS_TRADE };
 const LIENS: Lien[] = [

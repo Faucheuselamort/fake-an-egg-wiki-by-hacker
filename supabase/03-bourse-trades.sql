@@ -176,3 +176,18 @@ alter table public.trade_offres add constraint trade_offres_ticket_statut_check 
 
 -- Comme en jeu : 4 pets maximum par côté (vérifié dans le déclencheur d'ajout)
 --   if jsonb_array_length(new.donne) > 4 or jsonb_array_length(new.veut) > 4 then raise exception 'Maximum 4 pets par côté'; end if;
+
+-- Scammer List : lecture publique, ajout / modification / suppression par les admins
+create table if not exists public.scammers (
+  id uuid primary key default gen_random_uuid(),
+  roblox text not null check (char_length(roblox) between 1 and 40),
+  discord text check (char_length(discord) <= 60),
+  raison text not null check (char_length(raison) between 1 and 500),
+  preuves text[] not null default '{}',
+  created_at timestamptz not null default now()
+);
+alter table public.scammers enable row level security;
+create policy "lecture publique" on public.scammers for select to anon, authenticated using (true);
+create policy "admins ajout" on public.scammers for insert to authenticated with check (public.est_admin());
+create policy "admins modif" on public.scammers for update to authenticated using (public.est_admin()) with check (public.est_admin());
+create policy "admins suppression" on public.scammers for delete to authenticated using (public.est_admin());
