@@ -1718,7 +1718,7 @@
     }
   ],
   "halloween": {
-    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K. Spooky Bat Gold (200/2), Blood Bat UFO (15.8K/2.5 ≈ 6.32K), Spooky Gargoyle Volcano (2.6M/4 = 650K). Witch Cat Volcano (8.4K/4 = 2.1K). Werewolf Rainbow + Electric (840K/30 = 28K).",
+    "_aide": "Pets d'Halloween (événement terminé). valeur = $/s de base (Normal, sans trait). Ils peuvent avoir des mutations et tous les traits sauf Mr Egg et Santa. Skeleton lu Inverted (28/7), Cursed Raven lu Diamond (510/3), Phantom Dog lu avec Sea x3 (600/3). Scarecrow lu Gold (140K/2), Wraith avec UFO x2.5 (215K/2.5), Doll Rainbow (1.6M/5), Witch Gold (2.2M/2). Frankenstein Rainbow (10M/5), Lich Diamond + Haunted (16.8M/6). Jack O Lantern Diamond + Cursed (Blood Moon) : 3.9M / 10.5 ≈ 370K. Spooky Bat Gold (200/2), Spooky Gargoyle Volcano (2.6M/4 = 650K). Witch Cat Volcano (8.4K/4 = 2.1K). Werewolf Rainbow + Electric (840K/30 = 28K). Undead Knight Diamond (11.1K/3 = 3.7K).",
     "pets": [
       {
         "nom": "Skeleton",
@@ -1807,20 +1807,21 @@
         "valeur": 3100
       },
       {
+        "nom": "Undead Knight",
+        "rarete": "Legendary",
+        "valeur": 3700,
+        "source": "Trick for Treats"
+      },
+      {
         "nom": "Blood Bat",
         "rarete": "Legendary",
-        "valeur": 6320,
+        "valeur": 6300,
         "source": "Trick for Treats"
       },
       {
         "nom": "Specter",
         "rarete": "Legendary",
         "valeur": 9100
-      },
-      {
-        "nom": "Undead Knight",
-        "rarete": "Legendary",
-        "valeur": null
       },
       {
         "nom": "Plague Doctor",
