@@ -12,11 +12,24 @@ const commandes = [
       .setDescriptionLocalizations({ fr: 'ex. « Moose Gold Santa », « rebirth 12 », « Blood Moon »' }).setRequired(true).setMaxLength(200)),
 ];
 
+// Dernier pet demandé par chaque membre (10 min), pour « et en Gold ? »
+const contextes = new Map();
+const DUREE_CONTEXTE = 10 * 60 * 1000;
+
 // Réponse en embed, avec les liens vers le site si SITE_URL est réglé
-function construire(conf, question) {
-  const r = repondre(question);
-  const liens = env.siteUrl && r.liens.length ? '\n\n' + r.liens.map(l => `[${l.texte} →](${env.siteUrl}${l.chemin})`).join(' · ') : '';
-  return embed(conf, { titre: `🤖 ${question.slice(0, 200)}`, description: r.texte + liens, pied: r.langue === 'fr' ? 'Wiki Fake an Egg · /ask' : 'Fake an Egg Wiki · /ask' });
+function construire(conf, question, membreId, locale) {
+  const avant = contextes.get(membreId);
+  const r = repondre(question, {
+    langueParDefaut: String(locale || '').startsWith('fr') ? 'fr' : 'en',
+    contexte: avant && Date.now() - avant.t < DUREE_CONTEXTE ? avant.c : null,
+    plateforme: 'discord',
+  });
+  if (r.contexte) contextes.set(membreId, { c: r.contexte, t: Date.now() }); else contextes.delete(membreId);
+  const url = l => (/^https?:/.test(l.chemin) ? l.chemin : env.siteUrl ? env.siteUrl + l.chemin : null);
+  const liens = r.liens.map(l => (url(l) ? `[${l.texte} →](${url(l)})` : null)).filter(Boolean);
+  const texte = r.texte.replace(/(^|\s)_(.+?)_(?=\s|$)/g, '$1*$2*'); // italique Discord
+  const description = (texte + (liens.length ? '\n\n' + liens.join(' · ') : '')).slice(0, 4000);
+  return embed(conf, { titre: `🤖 ${question.slice(0, 200)}`, description, pied: r.langue === 'fr' ? 'Wiki Fake an Egg · /ask' : 'Fake an Egg Wiki · /ask' });
 }
 
 // Anti-spam : 1 question toutes les 3 secondes par membre
@@ -28,7 +41,7 @@ module.exports = {
   executer: {
     ask: async (i, conf) => {
       const q = i.options.getString('question', true);
-      return i.reply({ embeds: [construire(conf, q)], allowedMentions: { parse: [] } });
+      return i.reply({ embeds: [construire(conf, q, i.user.id, i.locale)], allowedMentions: { parse: [] } });
     },
   },
   evenements: {
@@ -39,7 +52,7 @@ module.exports = {
       const q = msg.content.replace(new RegExp(`<@!?${client.user.id}>`, 'g'), '').trim();
       if (tropVite(msg.author.id)) return;
       const conf = await getConfig(msg.guild.id);
-      await msg.reply({ embeds: [construire(conf, q || 'help')], allowedMentions: { repliedUser: false, parse: [] } });
+      await msg.reply({ embeds: [construire(conf, q || 'help', msg.author.id, msg.guild.preferredLocale)], allowedMentions: { repliedUser: false, parse: [] } });
     },
   },
 };

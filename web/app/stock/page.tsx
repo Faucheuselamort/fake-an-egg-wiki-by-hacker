@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useEtat, Meteo, Shop } from '@/components/EtatLive';
 import { useT } from '@/lib/i18n';
+import CompteARebours from '@/components/CompteARebours';
+import JEU from '../../../shared/jeu.json';
 
 const PALIERS = [5000, 10000];
 
@@ -26,6 +28,8 @@ export default function Stock() {
           <div className="carte live-fenetre fine">
             <div className="live-tete"><span className="point-live" /> 👑 {t('live.adminTitle')}</div>
             <AdminEgg hatch={etat?.admin_egg?.hatch} />
+            <p className="sous aa-horaire">🛡️ {t('live.aaWhen')}</p>
+            <CompteARebours jour={JEU.adminAbuse.jour} heure={JEU.adminAbuse.heure} fuseau={JEU.adminAbuse.fuseau} texte={`⏳ ${t('live.aaNext')}`} />
           </div>
 
           <div className="carte live-fenetre">

@@ -110,5 +110,26 @@ const { corps } = require('../src/deployer');
     assert.ok(shop && shop.embeds[0].data.description.includes('Wolf Egg'), 'annonce shop manquante');
   });
 
+  await t('chatbot : questions variées', () => {
+    const { repondre } = require('../../shared/chatbot');
+    const maintenant = new Date('2026-12-09T21:00:00Z'); // mercredi 22h à Paris
+    const r = (q, o = {}) => repondre(q, { maintenant, ...o });
+    const ts = r('What is a value of Titan Scorpion #1');
+    assert.ok(ts.texte.includes('$10.1B') && ts.contexte.serie === 1, 'série #1');
+    assert.ok(r('and gold?', { contexte: ts.contexte }).texte.includes('Gold Titan Scorpion #1'), 'suite de la question');
+    assert.ok(r('Gold Moose for Puffin').texte.includes('WIN'), 'trade');
+    assert.ok(r('Moose contre Puffin').texte.includes('GAGNANT'), 'trade en français');
+    assert.ok(r('Werewolf vs Lich').texte.includes('**B**'), 'comparaison');
+    assert.ok(r('best pets').texte.includes('Behemoth'), 'classement');
+    assert.ok(r('when is admin abuse').texte.includes('Sunday 13 December at 15:00'), 'admin abuse');
+    assert.ok(r('prochain AA', { plateforme: 'discord' }).texte.includes('<t:1797170400:F>'), 'admin abuse Discord');
+    assert.ok(r('behemot hacked').texte.includes('$850M/s'), 'faute de frappe');
+    assert.ok(r('titan scorpion eclipse tornado electric meteor').texte.includes('Meteor'), 'limite de traits');
+    assert.ok(r('how long to get 1B with 5M/s').texte.includes('3 min'), 'temps');
+    assert.ok(r('which rebirth unlocks mythic scanner').texte.includes('Rebirth 12'), 'rebirth débloque');
+    assert.ok(r('bats').texte.includes('Bamboo'), 'battes');
+    assert.ok(r('blablabla').texte.includes("didn't understand"), 'pas compris');
+  });
+
   console.log(`\n${ok} test(s) réussi(s)`);
 })();

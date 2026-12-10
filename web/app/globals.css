@@ -671,3 +671,4 @@ html.noel h1 { text-shadow: 0 0 18px rgba(255,77,109,.25); }
 .cb-saisie input:focus { outline: none; border-color: var(--vert); }
 .cb-saisie button { font: inherit; font-size: .85rem; padding: .45rem .8rem; border-radius: 8px; border: 0; background: var(--vert); color: #021004; font-weight: 600; cursor: pointer; }
 .cb-saisie button:disabled { opacity: .45; cursor: default; }
+.aa-horaire { margin: .8rem 0 .4rem; font-size: .82rem; }

@@ -1507,6 +1507,12 @@
     "amiBonus": 0.1,
     "amisMax": 9
   },
+  "adminAbuse": {
+    "_aide": "Horaire habituel de l'Admin Abuse : chaque dimanche (jour 0) à 15h, heure de Paris. Le chatbot affiche le compte à rebours.",
+    "jour": 0,
+    "heure": 15,
+    "fuseau": "Europe/Paris"
+  },
   "transformationOeuf": [
     {
       "rarete": "Uncommon",
