@@ -1660,6 +1660,19 @@
             "Lion",
             "Shark"
           ],
+          "pet": "Abyss Shark",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 8,
+          "date": "2026-12-08",
+          "ingredients": [
+            "Capybara",
+            "Gorilla",
+            "Elephant",
+            "Bear"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
