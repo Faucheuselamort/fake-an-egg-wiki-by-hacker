@@ -1641,14 +1641,15 @@
         {
           "etape": 6,
           "date": "2026-12-06",
-          "ingredients": null,
+          "ingredients": [
+            "Giraffe",
+            "Capybara",
+            "Bull",
+            "Elephant"
+          ],
           "pet": null,
           "rarete": null,
-          "valeur": null,
-          "note": {
-            "en": "⚠️ Doesn't work for the moment",
-            "fr": "⚠️ Ne fonctionne pas pour le moment"
-          }
+          "valeur": null
         },
         {
           "etape": 7,
@@ -1658,8 +1659,8 @@
           "rarete": null,
           "valeur": null,
           "note": {
-            "en": "📭 No news yet (floor 6 still not fixed)",
-            "fr": "📭 Aucune nouvelle (l'étage 6 n'est toujours pas réparé)"
+            "en": "📭 No news yet",
+            "fr": "📭 Aucune nouvelle pour le moment"
           }
         }
       ],

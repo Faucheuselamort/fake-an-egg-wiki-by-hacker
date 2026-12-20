@@ -544,6 +544,7 @@ function ficheLab(lab, c) {
   const l = [`${lab.emoji || '🧪'} **${nomLab(lab, c)}**${lab.trait ? ` (${c.t('all pets', 'tous les pets')} ${lab.trait} ${x(mult)})` : ''}`];
   for (const r of lab.recettes) {
     if (r.pet) l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.ingredients ? r.ingredients.join(' + ') + ' → ' : ''}**${r.pet}** (${r.rarete})${r.valeur != null ? ` ${formater(r.valeur * mult)}/s` : ''}`);
+    else if (r.ingredients?.length) l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.ingredients.join(' + ')} → **?** (${c.t('pet not known yet', 'pet pas encore connu')})`);
     else l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.note ? r.note[c.langue] || r.note.en : c.t('not known yet', 'pas encore connu')}`);
   }
   if (lab.sansTraits) l.push(c.t("These pets can't have traits (Mr Egg is still a normal trait elsewhere).", 'Ces pets ne peuvent pas avoir de trait (Mr Egg reste un trait normal ailleurs).'));
