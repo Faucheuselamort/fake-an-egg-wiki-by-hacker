@@ -1825,6 +1825,23 @@
             "Unicorn",
             "Cerberus"
           ],
+          "pet": "Komodo Dragon",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 19,
+          "date": "2026-12-19",
+          "ingredients": [
+            "Mammoth",
+            "Velociraptor",
+            "Swordfish",
+            "TRex",
+            "Mosasaurus",
+            "Griffin",
+            "Pegasus",
+            "Crab"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
