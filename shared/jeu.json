@@ -1745,6 +1745,21 @@
             "Stegosaurus",
             "Triceratops"
           ],
+          "pet": "Giant Squid",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 14,
+          "date": "2026-12-14",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Mammoth",
+            "Velociraptor",
+            "Swordfish",
+            "Megalodon"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
