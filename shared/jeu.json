@@ -1687,6 +1687,20 @@
             "Tiger",
             "Crocodile"
           ],
+          "pet": "Aero Griffin",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 10,
+          "date": "2026-12-10",
+          "ingredients": [
+            "Gorilla",
+            "Elephant",
+            "Bear",
+            "Gargoyle",
+            "Mammoth"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
