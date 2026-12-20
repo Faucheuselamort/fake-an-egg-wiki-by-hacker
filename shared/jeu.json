@@ -2003,6 +2003,12 @@
         "valeur": 850
       },
       {
+        "nom": "Vampire",
+        "rarete": "Epic",
+        "valeur": 1000,
+        "source": "Trick for Treats"
+      },
+      {
         "nom": "Shadow Wolf",
         "rarete": "Epic",
         "valeur": 1200
@@ -2060,6 +2066,11 @@
         "nom": "Ember Hound",
         "rarete": "Mythic",
         "valeur": 52000
+      },
+      {
+        "nom": "Grim Reaper",
+        "rarete": "Mythic",
+        "valeur": 57500
       },
       {
         "nom": "Scarecrow",
