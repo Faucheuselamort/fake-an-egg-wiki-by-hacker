@@ -1808,6 +1808,23 @@
             "Mosasaurus",
             "Griffin"
           ],
+          "pet": "Ember Drake",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 18,
+          "date": "2026-12-18",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Sabertooth",
+            "Stegosaurus",
+            "Triceratops",
+            "Spinosaurus",
+            "Unicorn",
+            "Cerberus"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
