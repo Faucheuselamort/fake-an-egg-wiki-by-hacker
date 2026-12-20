@@ -1648,8 +1648,8 @@
             "Elephant"
           ],
           "pet": "Aurora Fox",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Legendary",
+          "valeur": 9000
         },
         {
           "etape": 7,
@@ -1661,8 +1661,8 @@
             "Shark"
           ],
           "pet": "Abyss Shark",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Mythic",
+          "valeur": 13500
         },
         {
           "etape": 8,
@@ -1674,8 +1674,8 @@
             "Bear"
           ],
           "pet": "Lunar Alpha",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Mythic",
+          "valeur": 20000
         },
         {
           "etape": 9,
@@ -1688,8 +1688,8 @@
             "Crocodile"
           ],
           "pet": "Aero Griffin",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Mythic",
+          "valeur": 30000
         },
         {
           "etape": 10,
@@ -1702,8 +1702,8 @@
             "Mammoth"
           ],
           "pet": "Woolly Mammoth",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Mythic",
+          "valeur": 45000
         },
         {
           "etape": 11,
@@ -1716,8 +1716,8 @@
             "Sabertooth"
           ],
           "pet": "Hydro Serpent",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Secret",
+          "valeur": 68000
         },
         {
           "etape": 12,
@@ -1731,8 +1731,8 @@
             "Kitsune"
           ],
           "pet": "White Rhino",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Secret",
+          "valeur": 100000
         },
         {
           "etape": 13,
@@ -1746,8 +1746,8 @@
             "Triceratops"
           ],
           "pet": "Giant Squid",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Secret",
+          "valeur": 150000
         },
         {
           "etape": 14,
@@ -1761,8 +1761,8 @@
             "Megalodon"
           ],
           "pet": "Radiant Stag",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Exotic",
+          "valeur": 220000
         },
         {
           "etape": 15,
@@ -1777,8 +1777,8 @@
             "Spinosaurus"
           ],
           "pet": "Thorn Basilisk",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Exotic",
+          "valeur": 340000
         },
         {
           "etape": 16,
@@ -1793,8 +1793,8 @@
             "Unicorn"
           ],
           "pet": "American Bison",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Exotic",
+          "valeur": 500000
         },
         {
           "etape": 17,
@@ -1809,8 +1809,8 @@
             "Griffin"
           ],
           "pet": "Ember Drake",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Divine",
+          "valeur": 780000
         },
         {
           "etape": 18,
@@ -1826,8 +1826,8 @@
             "Cerberus"
           ],
           "pet": "Komodo Dragon",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Celestial",
+          "valeur": 1700000
         },
         {
           "etape": 19,
@@ -1843,8 +1843,8 @@
             "Crab"
           ],
           "pet": "Chaos Chimera",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Celestial",
+          "valeur": 2600000
         },
         {
           "etape": 20,
@@ -1860,8 +1860,8 @@
             "Chimera"
           ],
           "pet": "Coral Leviathan",
-          "rarete": null,
-          "valeur": null
+          "rarete": "Admin",
+          "valeur": 4500000
         }
       ],
       "deblocage": {
