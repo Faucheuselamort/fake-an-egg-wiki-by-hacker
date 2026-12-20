@@ -1842,6 +1842,23 @@
             "Pegasus",
             "Crab"
           ],
+          "pet": "Chaos Chimera",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 20,
+          "date": "2026-12-20",
+          "ingredients": [
+            "Kitsune",
+            "Megalodon",
+            "Spinosaurus",
+            "Unicorn",
+            "Hydra",
+            "Wyvern",
+            "Mothman",
+            "Chimera"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
