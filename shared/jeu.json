@@ -1641,31 +1641,232 @@
         {
           "etape": 6,
           "date": "2026-12-06",
-          "ingredients": null,
-          "pet": null,
-          "rarete": null,
-          "valeur": null,
-          "note": {
-            "en": "⚠️ Doesn't work for the moment",
-            "fr": "⚠️ Ne fonctionne pas pour le moment"
-          }
+          "ingredients": [
+            "Giraffe",
+            "Capybara",
+            "Bull",
+            "Elephant"
+          ],
+          "pet": "Aurora Fox",
+          "rarete": "Legendary",
+          "valeur": 9000
         },
         {
           "etape": 7,
           "date": "2026-12-07",
-          "ingredients": null,
-          "pet": null,
-          "rarete": null,
-          "valeur": null,
-          "note": {
-            "en": "📭 No news yet (floor 6 still not fixed)",
-            "fr": "📭 Aucune nouvelle (l'étage 6 n'est toujours pas réparé)"
-          }
+          "ingredients": [
+            "Hyena",
+            "Wolf",
+            "Lion",
+            "Shark"
+          ],
+          "pet": "Abyss Shark",
+          "rarete": "Mythic",
+          "valeur": 13500
+        },
+        {
+          "etape": 8,
+          "date": "2026-12-08",
+          "ingredients": [
+            "Capybara",
+            "Gorilla",
+            "Elephant",
+            "Bear"
+          ],
+          "pet": "Lunar Alpha",
+          "rarete": "Mythic",
+          "valeur": 20000
+        },
+        {
+          "etape": 9,
+          "date": "2026-12-09",
+          "ingredients": [
+            "Bull",
+            "Lion",
+            "Shark",
+            "Tiger",
+            "Crocodile"
+          ],
+          "pet": "Aero Griffin",
+          "rarete": "Mythic",
+          "valeur": 30000
+        },
+        {
+          "etape": 10,
+          "date": "2026-12-10",
+          "ingredients": [
+            "Gorilla",
+            "Elephant",
+            "Bear",
+            "Gargoyle",
+            "Mammoth"
+          ],
+          "pet": "Woolly Mammoth",
+          "rarete": "Mythic",
+          "valeur": 45000
+        },
+        {
+          "etape": 11,
+          "date": "2026-12-11",
+          "ingredients": [
+            "Lion",
+            "Shark",
+            "Tiger",
+            "Whale",
+            "Sabertooth"
+          ],
+          "pet": "Hydro Serpent",
+          "rarete": "Secret",
+          "valeur": 68000
+        },
+        {
+          "etape": 12,
+          "date": "2026-12-12",
+          "ingredients": [
+            "Elephant",
+            "Bear",
+            "Crocodile",
+            "Mammoth",
+            "Velociraptor",
+            "Kitsune"
+          ],
+          "pet": "White Rhino",
+          "rarete": "Secret",
+          "valeur": 100000
+        },
+        {
+          "etape": 13,
+          "date": "2026-12-13",
+          "ingredients": [
+            "Shark",
+            "Gargoyle",
+            "Whale",
+            "Sabertooth",
+            "Stegosaurus",
+            "Triceratops"
+          ],
+          "pet": "Giant Squid",
+          "rarete": "Secret",
+          "valeur": 150000
+        },
+        {
+          "etape": 14,
+          "date": "2026-12-14",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Mammoth",
+            "Velociraptor",
+            "Swordfish",
+            "Megalodon"
+          ],
+          "pet": "Radiant Stag",
+          "rarete": "Exotic",
+          "valeur": 220000
+        },
+        {
+          "etape": 15,
+          "date": "2026-12-15",
+          "ingredients": [
+            "Bear",
+            "Gargoyle",
+            "Whale",
+            "Sabertooth",
+            "Kitsune",
+            "Triceratops",
+            "Spinosaurus"
+          ],
+          "pet": "Thorn Basilisk",
+          "rarete": "Exotic",
+          "valeur": 340000
+        },
+        {
+          "etape": 16,
+          "date": "2026-12-16",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Mammoth",
+            "Stegosaurus",
+            "Swordfish",
+            "TRex",
+            "Unicorn"
+          ],
+          "pet": "American Bison",
+          "rarete": "Exotic",
+          "valeur": 500000
+        },
+        {
+          "etape": 17,
+          "date": "2026-12-17",
+          "ingredients": [
+            "Gargoyle",
+            "Whale",
+            "Velociraptor",
+            "Kitsune",
+            "Megalodon",
+            "Mosasaurus",
+            "Griffin"
+          ],
+          "pet": "Ember Drake",
+          "rarete": "Divine",
+          "valeur": 780000
+        },
+        {
+          "etape": 18,
+          "date": "2026-12-18",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Sabertooth",
+            "Stegosaurus",
+            "Triceratops",
+            "Spinosaurus",
+            "Unicorn",
+            "Cerberus"
+          ],
+          "pet": "Komodo Dragon",
+          "rarete": "Celestial",
+          "valeur": 1700000
+        },
+        {
+          "etape": 19,
+          "date": "2026-12-19",
+          "ingredients": [
+            "Mammoth",
+            "Velociraptor",
+            "Swordfish",
+            "TRex",
+            "Mosasaurus",
+            "Griffin",
+            "Pegasus",
+            "Crab"
+          ],
+          "pet": "Chaos Chimera",
+          "rarete": "Celestial",
+          "valeur": 2600000
+        },
+        {
+          "etape": 20,
+          "date": "2026-12-20",
+          "ingredients": [
+            "Kitsune",
+            "Megalodon",
+            "Spinosaurus",
+            "Unicorn",
+            "Hydra",
+            "Wyvern",
+            "Mothman",
+            "Chimera"
+          ],
+          "pet": "Coral Leviathan",
+          "rarete": "Admin",
+          "valeur": 4500000
         }
       ],
       "deblocage": {
-        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à minuit (heure de Paris), d'après le compte à rebours du jeu.",
-        "heure": 0,
+        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à 6h (heure de Paris), d'après le compte à rebours du jeu (le 20/12 à 15h15 : étage 21 dans 14h44).",
+        "heure": 6,
         "fuseau": "Europe/Paris"
       },
       "etapeNom": {
