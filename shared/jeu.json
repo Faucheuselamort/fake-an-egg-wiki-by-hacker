@@ -1715,6 +1715,21 @@
             "Whale",
             "Sabertooth"
           ],
+          "pet": "Hydro Serpent",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 12,
+          "date": "2026-12-12",
+          "ingredients": [
+            "Elephant",
+            "Bear",
+            "Crocodile",
+            "Mammoth",
+            "Velociraptor",
+            "Kitsune"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
