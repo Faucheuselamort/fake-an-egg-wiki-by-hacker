@@ -1730,6 +1730,21 @@
             "Velociraptor",
             "Kitsune"
           ],
+          "pet": "White Rhino",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 13,
+          "date": "2026-12-13",
+          "ingredients": [
+            "Shark",
+            "Gargoyle",
+            "Whale",
+            "Sabertooth",
+            "Stegosaurus",
+            "Triceratops"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
