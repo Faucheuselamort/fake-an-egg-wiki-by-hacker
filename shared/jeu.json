@@ -1776,6 +1776,22 @@
             "Triceratops",
             "Spinosaurus"
           ],
+          "pet": "Thorn Basilisk",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 16,
+          "date": "2026-12-16",
+          "ingredients": [
+            "Tiger",
+            "Crocodile",
+            "Mammoth",
+            "Stegosaurus",
+            "Swordfish",
+            "TRex",
+            "Unicorn"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
