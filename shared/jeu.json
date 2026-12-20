@@ -1859,14 +1859,14 @@
             "Mothman",
             "Chimera"
           ],
-          "pet": null,
+          "pet": "Coral Leviathan",
           "rarete": null,
           "valeur": null
         }
       ],
       "deblocage": {
-        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à minuit (heure de Paris), d'après le compte à rebours du jeu.",
-        "heure": 0,
+        "_aide": "Un nouvel étage du Labo de Noël s'ouvre chaque jour à 6h (heure de Paris), d'après le compte à rebours du jeu (le 20/12 à 15h15 : étage 21 dans 14h44).",
+        "heure": 6,
         "fuseau": "Europe/Paris"
       },
       "etapeNom": {

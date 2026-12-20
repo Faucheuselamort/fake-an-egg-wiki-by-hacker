@@ -548,7 +548,7 @@ function ficheLab(lab, c) {
     else l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.note ? r.note[c.langue] || r.note.en : c.t('not known yet', 'pas encore connu')}`);
   }
   if (lab.sansTraits) l.push(c.t("These pets can't have traits (Mr Egg is still a normal trait elsewhere).", 'Ces pets ne peuvent pas avoir de trait (Mr Egg reste un trait normal ailleurs).'));
-  if (lab.deblocage) l.push(`⏰ ${c.t('A new floor opens every day at midnight (Paris time). Next', "Un nouvel étage s'ouvre chaque jour à minuit (heure de Paris). Prochain")}${c.d} ${c.quand(prochain(null, lab.deblocage.heure, c.maintenant))}`);
+  if (lab.deblocage) { const h = lab.deblocage.heure; l.push(`⏰ ${c.t(`A new floor opens every day at ${h === 0 ? 'midnight' : `${h}:00`} (Paris time). Next`, `Un nouvel étage s'ouvre chaque jour à ${h === 0 ? 'minuit' : `${h}h`} (heure de Paris). Prochain`)}${c.d} ${c.quand(prochain(null, h, c.maintenant))}`); }
   return { texte: l.join('\n'), liens: [L.wiki(c, lab.nom === 'Mr Egg Lab' ? 'mr-egg-lab' : 'christmas-lab')] };
 }
 
