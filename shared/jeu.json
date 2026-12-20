@@ -1701,6 +1701,20 @@
             "Gargoyle",
             "Mammoth"
           ],
+          "pet": "Woolly Mammoth",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 11,
+          "date": "2026-12-11",
+          "ingredients": [
+            "Lion",
+            "Shark",
+            "Tiger",
+            "Whale",
+            "Sabertooth"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
