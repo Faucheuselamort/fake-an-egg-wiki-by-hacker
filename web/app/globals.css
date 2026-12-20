@@ -513,7 +513,9 @@ html, body { overflow-x: clip; max-width: 100%; }
 .idx-compte { margin-left: auto; font: 800 1rem var(--titre); color: #b6ff3a; -webkit-text-stroke: 4px #000; paint-order: stroke fill; }
 .idx-corps { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; padding: 16px; align-items: start; }
 .idx-corps.sans-fiche { grid-template-columns: minmax(0, 1fr); }
-.idx-contenu { max-height: 72vh; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; padding-right: 6px; display: grid; gap: 14px; align-content: start; }
+.idx-contenu { max-height: 72vh; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; padding-right: 6px; display: grid; gap: 14px; align-content: start; grid-auto-rows: max-content; grid-template-columns: minmax(0, 1fr); }
+/* Le tableau (overflow-x: auto) ne doit pas être écrasé quand la liste est longue */
+.idx-contenu > * { min-height: max-content; }
 .idx-recherche { width: 100%; }
 .idx-section { display: grid; gap: 10px; }
 .idx-bandeau { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border: 4px solid #000; border-radius: 10px; background: linear-gradient(#4dff7c, #1fc24a); font: 800 1.2rem var(--titre); color: #fff; -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
