@@ -543,7 +543,7 @@ function ficheLab(lab, c) {
   const mult = lab.trait ? traitDe(lab.trait).multiplicateur : 1;
   const l = [`${lab.emoji || '🧪'} **${nomLab(lab, c)}**${lab.trait ? ` (${c.t('all pets', 'tous les pets')} ${lab.trait} ${x(mult)})` : ''}`];
   for (const r of lab.recettes) {
-    if (r.pet) l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.ingredients ? r.ingredients.join(' + ') + ' → ' : ''}**${r.pet}** (${r.rarete})${r.valeur != null ? ` ${formater(r.valeur * mult)}/s` : ''}`);
+    if (r.pet) l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.ingredients ? r.ingredients.join(' + ') + ' → ' : ''}**${r.pet}**${r.rarete ? ` (${r.rarete})` : ''}${r.valeur != null ? ` ${formater(r.valeur * mult)}/s` : ''}`);
     else if (r.ingredients?.length) l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.ingredients.join(' + ')} → **?** (${c.t('pet not known yet', 'pet pas encore connu')})`);
     else l.push(`• ${etapeLab(lab, c)} ${r.etape}${c.d} ${r.note ? r.note[c.langue] || r.note.en : c.t('not known yet', 'pas encore connu')}`);
   }

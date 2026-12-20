@@ -1647,21 +1647,22 @@
             "Bull",
             "Elephant"
           ],
-          "pet": null,
+          "pet": "Aurora Fox",
           "rarete": null,
           "valeur": null
         },
         {
           "etape": 7,
           "date": "2026-12-07",
-          "ingredients": null,
+          "ingredients": [
+            "Hyena",
+            "Wolf",
+            "Lion",
+            "Shark"
+          ],
           "pet": null,
           "rarete": null,
-          "valeur": null,
-          "note": {
-            "en": "📭 No news yet",
-            "fr": "📭 Aucune nouvelle pour le moment"
-          }
+          "valeur": null
         }
       ],
       "deblocage": {
