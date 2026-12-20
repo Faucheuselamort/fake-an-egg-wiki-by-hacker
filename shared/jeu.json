@@ -1792,6 +1792,22 @@
             "TRex",
             "Unicorn"
           ],
+          "pet": "American Bison",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 17,
+          "date": "2026-12-17",
+          "ingredients": [
+            "Gargoyle",
+            "Whale",
+            "Velociraptor",
+            "Kitsune",
+            "Megalodon",
+            "Mosasaurus",
+            "Griffin"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
