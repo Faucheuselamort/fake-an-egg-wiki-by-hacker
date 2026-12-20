@@ -1760,6 +1760,22 @@
             "Swordfish",
             "Megalodon"
           ],
+          "pet": "Radiant Stag",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 15,
+          "date": "2026-12-15",
+          "ingredients": [
+            "Bear",
+            "Gargoyle",
+            "Whale",
+            "Sabertooth",
+            "Kitsune",
+            "Triceratops",
+            "Spinosaurus"
+          ],
           "pet": null,
           "rarete": null,
           "valeur": null
