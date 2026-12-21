@@ -1862,6 +1862,24 @@
           "pet": "Coral Leviathan",
           "rarete": "Admin",
           "valeur": 4500000
+        },
+        {
+          "etape": 21,
+          "date": "2026-12-21",
+          "ingredients": [
+            "Triceratops",
+            "TRex",
+            "Mosasaurus",
+            "Cerberus",
+            "Pegasus",
+            "Lizard",
+            "Chupacabra",
+            "Minotaur",
+            "Fenrir"
+          ],
+          "pet": "Abyss Kraken",
+          "rarete": null,
+          "valeur": null
         }
       ],
       "deblocage": {
