@@ -1880,6 +1880,42 @@
           "pet": "Abyss Kraken",
           "rarete": null,
           "valeur": null
+        },
+        {
+          "etape": 22,
+          "date": "2026-12-22",
+          "ingredients": [
+            "Spinosaurus",
+            "Griffin",
+            "Hydra",
+            "Crab",
+            "Mothman",
+            "Chimera",
+            "Manticore",
+            "Stymphalian",
+            "Raiju"
+          ],
+          "pet": "Necro Dragon",
+          "rarete": null,
+          "valeur": null
+        },
+        {
+          "etape": 23,
+          "date": "2026-12-23",
+          "ingredients": [
+            "Cerberus",
+            "Wyvern",
+            "Lizard",
+            "Chupacabra",
+            "Minotaur",
+            "Fenrir",
+            "Kookaburra",
+            "Qilin",
+            "Thunderbird"
+          ],
+          "pet": "Ice Mammoth",
+          "rarete": null,
+          "valeur": null
         }
       ],
       "deblocage": {
